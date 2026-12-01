@@ -1,160 +1,170 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="CyberShield Academy - a practical cyber security course for future defenders."
-    />
-    <title>CyberShield Academy</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore CyberShield Academy's cybersecurity program, hands-on curriculum, learning approach, and admissions information." />
+    <meta name="theme-color" content="#101d1b" />
+    <title>CyberShield Academy | Learn Cybersecurity</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="page-shell">
-      <header class="header">
-        <a class="brand" href="#" aria-label="CyberShield Academy home">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="CyberShield Academy home">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 40 40" role="img">
-              <path d="M20 3 33 8v9c0 8.7-5.2 16.4-13 20C12.2 33.4 7 25.7 7 17V8l13-5Z" />
-              <path d="m13.8 20.1 4.1 4.1 8.7-9" />
-            </svg>
+            <svg viewBox="0 0 32 32"><path d="M16 3 27 7v8c0 7-4.4 12-11 15C9.4 27 5 22 5 15V7l11-4Z"/><path d="m11 16 3.2 3.2L21 12"/></svg>
           </span>
-          <span>CyberShield</span>
+          <span class="brand-name">CyberShield <span>Academy</span></span>
         </a>
-
-        <nav class="nav" aria-label="Main navigation">
-          <a class="active" href="#overview">Overview</a>
-          <a href="#curriculum">Curriculum</a>
-          <a href="#mentors">Mentors</a>
-          <a href="#community">Community</a>
-        </nav>
-
-        <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
           <span></span><span></span>
         </button>
-      </header>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#program">Program</a>
+          <a href="#curriculum">Curriculum</a>
+          <a href="#experience">Student life</a>
+          <a href="#admissions">Admissions</a>
+          <a class="nav-cta" href="#admissions">Explore admissions <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
 
-      <main>
-        <section class="hero" id="overview">
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-grid page-width">
           <div class="hero-copy">
-            <p class="eyebrow"><span></span> ENROLLMENT OPEN</p>
-            <h1>Defend the <span>digital world.</span></h1>
-            <p class="hero-description">
-              Master cyber security through hands-on labs, real-world simulations,
-              and guidance from industry experts.
-            </p>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Cybersecurity education</p>
+            <h1 id="hero-title">Learn to protect <span>what matters.</span></h1>
+            <p class="hero-intro">Build a strong foundation in cybersecurity through guided study, practical exercises, and projects inspired by real security work.</p>
             <div class="hero-actions">
-              <a class="primary-button" href="#curriculum">Explore the course</a>
-              <a class="text-button" href="#curriculum">
-                View curriculum
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M4 10h11M11 6l4 4-4 4" />
-                </svg>
-              </a>
+              <a class="button button-lime" href="#program">Explore the program <span aria-hidden="true">↗</span></a>
+              <a class="button button-outline" href="#curriculum">See the curriculum</a>
             </div>
+            <div class="hero-note"><span class="note-icon" aria-hidden="true">i</span><p>New to the field? Start with the fundamentals and build your skills step by step.</p></div>
           </div>
 
-          <div class="hero-visual" aria-label="Cyber security course illustration">
-            <div class="glow glow-one"></div>
-            <div class="glow glow-two"></div>
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="shield">
-              <svg viewBox="0 0 220 260" role="img" aria-label="Digital shield">
-                <defs>
-                  <linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#dce5e9" />
-                    <stop offset=".55" stop-color="#9caeb5" />
-                    <stop offset="1" stop-color="#66777e" />
-                  </linearGradient>
-                </defs>
-                <path
-                  class="shield-body"
-                  d="M110 12 199 48v65c0 64-36 109-89 135C57 222 21 177 21 113V48l89-36Z"
-                  fill="url(#shieldFill)"
-                />
-                <path
-                  d="M110 35 177 62v53c0 49-27 86-67 108-40-22-67-59-67-108V62l67-27Z"
-                  fill="#dfe7ea"
-                  opacity=".42"
-                />
-                <path
-                  d="m74 131 24 24 49-54"
-                  fill="none"
-                  stroke="#26343a"
-                  stroke-width="13"
-                  stroke-linecap="square"
-                  stroke-linejoin="miter"
-                />
-              </svg>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-grid"></div>
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+            <div class="signal signal-a"></div><div class="signal signal-b"></div>
+            <div class="art-card workspace-card">
+              <div class="workspace-top"><span class="window-dots"><i></i><i></i><i></i></span><span>LEARNING SPACE</span><span class="live-dot"></span></div>
+              <div class="workspace-title"><span class="mini-shield">✓</span><div><small>YOUR PROGRAM</small><strong>Cybersecurity foundations</strong></div></div>
+              <div class="lesson-row"><span class="lesson-check">01</span><div><strong>Networks &amp; systems</strong><small>Understand the building blocks</small></div><span class="lesson-arrow">↗</span></div>
+              <div class="lesson-row lesson-current"><span class="lesson-check">02</span><div><strong>Security principles</strong><small>Learn by doing</small></div><span class="lesson-arrow">→</span></div>
+              <div class="workspace-bottom"><span class="progress-line"><i></i></span><span>ONE STEP AT A TIME</span></div>
+            </div>
+            <div class="floating-label label-top"><span class="label-symbol">⌘</span><span>THINK<br />SECURELY</span></div>
+            <div class="floating-label label-bottom"><span class="label-spark">✳</span><span>CURIOUS<br />BY NATURE</span></div>
+            <span class="art-index">01 <span>—</span> LEARN</span>
+          </div>
+        </div>
+        <div class="hero-edge"><span>FOUNDATIONS</span><span>↓</span><span>FUTURE READY</span></div>
+      </section>
+
+      <section class="intro section-pad" id="program" aria-labelledby="program-title">
+        <div class="page-width intro-layout">
+          <div class="section-kicker"><span>01</span><span>THE PROGRAM</span></div>
+          <div class="intro-content">
+            <h2 id="program-title">A clear path into a complex field.</h2>
+            <p class="intro-lead">Cybersecurity is more than tools. It’s careful thinking, good habits, and knowing how systems fit together. Our program is designed to help you learn those skills in a practical, approachable way.</p>
+            <div class="principles">
+              <article class="principle"><span class="principle-number">A</span><h3>Start with the basics</h3><p>Get comfortable with networks, devices, and the language of security.</p></article>
+              <article class="principle"><span class="principle-number">B</span><h3>Practice with purpose</h3><p>Use guided exercises to apply ideas in safe, learning-focused scenarios.</p></article>
+              <article class="principle"><span class="principle-number">C</span><h3>Build your judgment</h3><p>Learn to investigate carefully, explain your thinking, and keep improving.</p></article>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="course-strip" id="curriculum">
-          <article>
-            <span class="stat-value">12</span>
-            <span class="stat-label">Core modules</span>
-          </article>
-          <article>
-            <span class="stat-value">40+</span>
-            <span class="stat-label">Hands-on labs</span>
-          </article>
-          <article>
-            <span class="stat-value">24/7</span>
-            <span class="stat-label">Learning access</span>
-          </article>
-          <article>
-            <span class="stat-value">6</span>
-            <span class="stat-label">Expert mentors</span>
-          </article>
-        </section>
-
-        <section class="modules" aria-labelledby="modules-title">
+      <section class="curriculum section-pad" id="curriculum" aria-labelledby="curriculum-title">
+        <div class="page-width">
           <div class="section-heading">
-            <div>
-              <p class="eyebrow"><span></span> COURSE CURRICULUM</p>
-              <h2 id="modules-title">Build real defensive skills.</h2>
-            </div>
-            <p>Progress from security foundations to advanced threat detection.</p>
+            <div><div class="section-kicker"><span>02</span><span>WHAT YOU’LL STUDY</span></div><h2 id="curriculum-title">A curriculum that builds<br class="desktop-break" /> from the ground up.</h2></div>
+            <p>Move from core concepts to hands-on practice, then learn how security teams respond when something goes wrong.</p>
           </div>
+          <div class="curriculum-groups">
+            <article class="curriculum-group">
+              <div class="group-heading"><span class="group-index">01</span><div><p>GET ORIENTED</p><h3>Foundations</h3></div><span class="group-count">01 — 04</span></div>
+              <ol class="module-list">
+                <li><span>01</span><h4>Digital safety &amp; security mindset</h4><span class="module-plus" aria-hidden="true">+</span></li>
+                <li><span>02</span><h4>Computer systems &amp; operating systems</h4><span class="module-plus" aria-hidden="true">+</span></li>
+                <li><span>03</span><h4>Networks &amp; how the internet works</h4><span class="module-plus" aria-hidden="true">+</span></li>
+                <li><span>04</span><h4>Identity, access &amp; authentication</h4><span class="module-plus" aria-hidden="true">+</span></li>
+              </ol>
+            </article>
+            <article class="curriculum-group group-dark">
+              <div class="group-heading"><span class="group-index">02</span><div><p>LEARN BY DOING</p><h3>Practice</h3></div><span class="group-count">05 — 08</span></div>
+              <ol class="module-list" start="5">
+                <li><span>05</span><h4>Web security essentials</h4><span class="module-plus" aria-hidden="true">+</span></li>
+                <li><span>06</span><h4>Secure configuration &amp; patching</h4><span class="module-plus" aria-hidden="true">+</span></li>
+                <li><span>07</span><h4>Threats, vulnerabilities &amp; risk</h4><span class="module-plus" aria-hidden="true">+</span></li>
+                <li><span>08</span><h4>Ethical testing in safe lab environments</h4><span class="module-plus" aria-hidden="true">+</span></li>
+              </ol>
+            </article>
+            <article class="curriculum-group">
+              <div class="group-heading"><span class="group-index">03</span><div><p>PUT IT TOGETHER</p><h3>Response</h3></div><span class="group-count">09 — 12</span></div>
+              <ol class="module-list" start="9">
+                <li><span>09</span><h4>Security monitoring &amp; logs</h4><span class="module-plus" aria-hidden="true">+</span></li>
+                <li><span>10</span><h4>Incident response fundamentals</h4><span class="module-plus" aria-hidden="true">+</span></li>
+                <li><span>11</span><h4>Threat intelligence &amp; investigation</h4><span class="module-plus" aria-hidden="true">+</span></li>
+                <li><span>12</span><h4>Capstone: secure a small environment</h4><span class="module-plus" aria-hidden="true">+</span></li>
+              </ol>
+            </article>
+          </div>
+          <p class="curriculum-note"><span aria-hidden="true">✳</span> Curriculum topics shown as a program overview. Ask admissions for current course details and availability.</p>
+        </div>
+      </section>
 
-          <div class="module-grid">
-            <article class="module-card">
-              <span class="module-number">01</span>
-              <div class="module-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.2 8.5-8 10-4.8-1.5-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
-              </div>
-              <h3>Security Foundations</h3>
-              <p>Networks, systems, and core security principles.</p>
-            </article>
-            <article class="module-card">
-              <span class="module-number">02</span>
-              <div class="module-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 5 5M8 11h6M11 8v6"/></svg>
-              </div>
-              <h3>Threat Intelligence</h3>
-              <p>Identify threats, analyze attacks, and track indicators.</p>
-            </article>
-            <article class="module-card">
-              <span class="module-number">03</span>
-              <div class="module-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m7 10 3 3-3 3M12 16h5"/></svg>
-              </div>
-              <h3>Ethical Hacking</h3>
-              <p>Practice penetration testing in safe virtual labs.</p>
-            </article>
+      <section class="experience section-pad" id="experience" aria-labelledby="experience-title">
+        <div class="page-width experience-layout">
+          <div class="experience-visual" aria-hidden="true">
+            <div class="visual-stamp">LEARN<br /><span>·</span><br />TOGETHER</div>
+            <div class="visual-line line-one"></div><div class="visual-line line-two"></div>
+            <div class="visual-orb"><span>CS</span></div>
+            <div class="visual-caption"><span>FIELD NOTES / 01</span><span>ASK · TEST · LEARN</span></div>
           </div>
-        </section>
-      </main>
-    </div>
-    <script src="script.js"></script>
+          <div class="experience-copy">
+            <div class="section-kicker"><span>03</span><span>THE LEARNING EXPERIENCE</span></div>
+            <h2 id="experience-title">Make room for questions.</h2>
+            <p class="experience-lead">Good security work starts with curiosity. Learn to pause, look closer, and explain what you find.</p>
+            <div class="experience-item"><span>01</span><div><h3>Guided practice</h3><p>Work through structured activities that connect lessons to practical security tasks.</p></div></div>
+            <div class="experience-item"><span>02</span><div><h3>Learning with others</h3><p>Share ideas, compare approaches, and build confidence through discussion.</p></div></div>
+            <div class="experience-item"><span>03</span><div><h3>A responsible mindset</h3><p>Practice ethically in authorized learning environments and treat people’s data with care.</p></div></div>
+            <a class="inline-link" href="#admissions">Find out about joining <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="admissions section-pad" id="admissions" aria-labelledby="admissions-title">
+        <div class="page-width admissions-layout">
+          <div class="section-kicker"><span>04</span><span>YOUR NEXT STEP</span></div>
+          <div class="admissions-main">
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-dot" aria-hidden="true"></span> Admissions</p>
+            <h2 id="admissions-title">Start with a conversation.</h2>
+            <p class="admissions-lead">Course dates, fees, and application steps can change. Contact the college to get the latest information and decide whether the program is right for you.</p>
+            <div class="admissions-steps">
+              <div><span>01</span><p>Explore the program and curriculum.</p></div>
+              <div><span>02</span><p>Ask the college about dates and requirements.</p></div>
+              <div><span>03</span><p>Choose your next step with the right information.</p></div>
+            </div>
+            <p class="contact-note">Confirm current dates, fees, and entry requirements with the college before making a decision.</p>
+          </div>
+          <div class="admissions-mark" aria-hidden="true"><span>CS</span><i>ACADEMY</i></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-top">
+        <a class="brand footer-brand" href="#home" aria-label="CyberShield Academy, back to top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 27 7v8c0 7-4.4 12-11 15C9.4 27 5 22 5 15V7l11-4Z"/><path d="m11 16 3.2 3.2L21 12"/></svg></span><span class="brand-name">CyberShield <span>Academy</span></span></a>
+        <p>Curiosity is a good place to start.</p>
+        <a class="back-top" href="#home">Back to top ↑</a>
+      </div>
+      <div class="page-width footer-bottom"><span>© <span id="year">2026</span> CyberShield Academy</span><span>Learn carefully. Build responsibly.</span></div>
+    </footer>
+    <script src="script.js" defer></script>
   </body>
 </html>
