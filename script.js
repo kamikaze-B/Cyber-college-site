@@ -27,3 +27,30 @@ document.addEventListener("click", (event) => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+document.querySelectorAll(".security-toggle").forEach((toggle) => {
+  toggle.addEventListener("click", () => {
+    const details = toggle.nextElementSibling;
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    details.hidden = expanded;
+    toggle.querySelector(".security-chevron").textContent = expanded ? "+" : "−";
+  });
+});
+
+const checker = document.querySelector("#checker-password");
+const checkerFeedback = document.querySelector("#checker-feedback");
+const checkerMeter = document.querySelector(".password-checker .strength-meter");
+if (checker) {
+  checker.addEventListener("input", () => {
+    const result = window.passwordScore(checker.value);
+    checkerMeter.dataset.level = checker.value ? result.level : "";
+    checkerFeedback.textContent = checker.value ? `${result.level[0].toUpperCase()}${result.level.slice(1)}: ${result.recommendations.join(" ")}` : "Start with a long, unique passphrase.";
+  });
+  document.querySelector("#checker-clear").addEventListener("click", () => {
+    checker.value = "";
+    checkerMeter.dataset.level = "";
+    checkerFeedback.textContent = "Start with a long, unique passphrase.";
+    checker.focus();
+  });
+}

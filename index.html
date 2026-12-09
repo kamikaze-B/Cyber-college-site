@@ -26,6 +26,10 @@
           <a href="#curriculum">Curriculum</a>
           <a href="#experience">Student life</a>
           <a href="#admissions">Admissions</a>
+          <a href="#security">Security</a>
+          <a class="auth-nav-link" data-auth-guest href="login.html">Sign in</a>
+          <a class="auth-nav-link" data-auth-guest href="register.html">Sign up</a>
+          <a class="auth-nav-link" data-auth-user href="profile.html" hidden>My profile</a>
           <a class="nav-cta" href="#admissions">Explore admissions <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
@@ -118,6 +122,18 @@
         </div>
       </section>
 
+      <section class="security-awareness section-pad" id="security" aria-labelledby="security-title">
+        <div class="page-width">
+          <div class="section-heading security-heading"><div><div class="section-kicker"><span>03</span><span>EVERYDAY SECURITY</span></div><h2 id="security-title">Security for Everyone</h2></div><p>Learn how to protect yourself and your personal information online.</p></div>
+          <div class="security-cards">
+            <article class="security-card"><button class="security-toggle" type="button" aria-expanded="false"><span class="security-icon" aria-hidden="true">⌁</span><span><strong>Password Security</strong><small>Build safer password habits.</small></span><span class="security-chevron" aria-hidden="true">+</span></button><div class="security-details" hidden><p>Strong passwords are long, unique, and difficult to guess. Reusing a password is risky because one data breach can expose several accounts. A password manager can create and remember unique passwords so you do not have to.</p><ul><li>Prefer a long passphrase you can remember.</li><li>Use a different password for every important account.</li><li>Turn on multi-factor authentication where it is available.</li></ul></div></article>
+            <article class="security-card"><button class="security-toggle" type="button" aria-expanded="false"><span class="security-icon" aria-hidden="true">◌</span><span><strong>Phishing Awareness</strong><small>Pause before you click.</small></span><span class="security-chevron" aria-hidden="true">+</span></button><div class="security-details" hidden><p>Phishing messages impersonate trusted people or services to trick you into sharing information or opening something unsafe. Check the sender, urgency, spelling, link destination, and unexpected attachments through a separate trusted channel.</p><div class="phishing-example"><strong>Fictional example</strong><p>“Your study account will close today. Confirm now at <u>example.invalid/verify</u>.”</p></div><p>Do not reply or click. Report the message, delete it, and contact the organization using an address you already trust.</p></div></article>
+            <article class="security-card"><button class="security-toggle" type="button" aria-expanded="false"><span class="security-icon" aria-hidden="true">◎</span><span><strong>Two-Factor Authentication</strong><small>Add another proof of identity.</small></span><span class="security-chevron" aria-hidden="true">+</span></button><div class="security-details" hidden><p>Two-factor authentication (2FA) asks for a password plus a separate factor, such as something you have. Authenticator apps and security keys make it harder for someone with only your password to sign in.</p><p>Email verification during registration confirms that you control an email address; it is not the same as ongoing two-factor authentication for every sign-in.</p></div></article>
+          </div>
+          <div class="password-checker" aria-labelledby="checker-title"><div><p class="eyebrow eyebrow-light"><span class="eyebrow-dot" aria-hidden="true"></span> Private, local analysis</p><h3 id="checker-title">Try the password strength checker</h3><p>Use a fictional test password. This tool never sends, logs, or stores what you type.</p></div><div class="checker-controls"><label for="checker-password">Test password</label><div class="password-input"><input id="checker-password" type="password" autocomplete="off" placeholder="Type a fictional password" /><button type="button" data-toggle-password="checker-password" aria-label="Show password">Show</button></div><div class="strength-meter" aria-live="polite"><span></span><span></span><span></span></div><div class="strength-labels"><span>Weak</span><span>Medium</span><span>Strong</span></div><p id="checker-feedback" class="checker-feedback">Start with a long, unique passphrase.</p><button class="button button-outline checker-clear" type="button" id="checker-clear">Clear</button></div></div>
+        </div>
+      </section>
+
       <section class="experience section-pad" id="experience" aria-labelledby="experience-title">
         <div class="page-width experience-layout">
           <div class="experience-visual" aria-hidden="true">
@@ -165,6 +181,9 @@
       </div>
       <div class="page-width footer-bottom"><span>© <span id="year">2026</span> CyberShield Academy</span><span>Learn carefully. Build responsibly.</span></div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="auth.js" defer></script>
     <script src="script.js" defer></script>
   </body>
 </html>
