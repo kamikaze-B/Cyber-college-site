@@ -109,7 +109,7 @@
       setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
     });
     nav.addEventListener("click", (event) => {
-      if (event.target.closest("a")) setMenuOpen(false);
+      if (event.target && typeof event.target.closest === "function" && event.target.closest("a")) setMenuOpen(false);
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
@@ -120,6 +120,44 @@
     document.addEventListener("click", (event) => {
       if (!nav.contains(event.target) && !menuButton.contains(event.target)) setMenuOpen(false);
     });
+  }
+
+  document.querySelectorAll(".security-toggle").forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const details = toggle.nextElementSibling;
+      if (!details) return;
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      details.hidden = expanded;
+      const chevron = toggle.querySelector(".security-chevron");
+      if (chevron) chevron.textContent = expanded ? "+" : "?";
+    });
+  });
+
+  const checker = document.querySelector("#checker-password");
+  const checkerFeedback = document.querySelector("#checker-feedback");
+  const checkerMeter = document.querySelector(".password-checker .strength-meter");
+  const checkerClear = document.querySelector("#checker-clear");
+  const checkerStartText = "Start with a long, unique passphrase.";
+
+  if (checker && checkerFeedback && checkerMeter && typeof window.passwordScore === "function") {
+    checker.addEventListener("input", () => {
+      const result = window.passwordScore(checker.value);
+      if (!result || !result.level || !Array.isArray(result.recommendations)) return;
+      checkerMeter.dataset.level = checker.value ? result.level : "";
+      checkerFeedback.textContent = checker.value
+        ? `${result.level[0].toUpperCase()}${result.level.slice(1)}: ${result.recommendations.join(" ")}`
+        : checkerStartText;
+    });
+
+    if (checkerClear) {
+      checkerClear.addEventListener("click", () => {
+        checker.value = "";
+        checkerMeter.dataset.level = "";
+        checkerFeedback.textContent = checkerStartText;
+        checker.focus();
+      });
+    }
   }
 
   const year = document.querySelector("#year");
