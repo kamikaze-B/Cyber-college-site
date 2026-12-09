@@ -151,6 +151,21 @@ h1, h2, h3 { text-wrap: balance; }
 .curriculum-note { display: flex; align-items: start; gap: 10px; margin: 19px 0 0; color: #b6c2b9; font-size: 10px; }
 .curriculum-note span { color: var(--lime); }
 
+/* Faculty */
+.faculty { background: var(--paper); }
+.faculty-heading { margin-bottom: 34px; }
+.faculty-card { display: grid; grid-template-columns: minmax(230px, .72fr) 1fr; max-width: 920px; margin-inline: auto; overflow: hidden; color: var(--white); background: var(--green-deep); }
+.faculty-card + .faculty-card { margin-top: 20px; }
+.faculty-photo { width: 100%; height: 100%; min-height: 390px; object-fit: cover; object-position: center 38%; filter: grayscale(1); }
+.faculty-monogram { display: grid; min-height: 300px; place-items: center; color: var(--green-deep); background: var(--lime); font-size: clamp(70px, 11vw, 120px); font-weight: 750; letter-spacing: -.1em; }
+.faculty-info { align-self: center; padding: clamp(28px, 5vw, 58px); }
+.faculty-label { margin: 0 0 15px; color: var(--lime); font-size: 9px; font-weight: 750; letter-spacing: .16em; }
+.faculty-info h3 { margin: 0; font-size: clamp(28px, 4vw, 43px); letter-spacing: -.06em; }
+.faculty-role { margin: 9px 0 22px; color: #c4d0c6; font-size: 13px; }
+.faculty-bio { max-width: 480px; margin: 0; color: #d6dfd7; font-size: 12px; line-height: 1.8; }
+.faculty-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.faculty-tags span { padding: 8px 10px; border: 1px solid rgba(255,255,255,.2); color: #e0e8df; font-size: 9px; }
+
 /* Learning experience */
 .experience { background: #e8ece3; }
 .experience-layout { display: grid; grid-template-columns: .93fr 1fr; align-items: center; gap: clamp(55px, 9vw, 125px); }
@@ -258,6 +273,10 @@ h1, h2, h3 { text-wrap: balance; }
   .module-list li { min-height: 55px; }
   .module-list h4 { font-size: 11px; }
   .experience-layout { grid-template-columns: 1fr; gap: 35px; }
+  .faculty-card { grid-template-columns: 1fr; max-width: 460px; }
+  .faculty-photo { height: 360px; min-height: 0; object-position: center 32%; }
+  .faculty-monogram { min-height: 190px; font-size: 76px; }
+  .faculty-info { padding: 28px; }
   .experience-visual { min-height: 340px; }
   .experience-visual::before { width: 330px; height: 330px; }
   .experience-visual::after { width: 235px; height: 235px; }
