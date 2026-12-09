@@ -1,0 +1,138 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Визуальная справка по дизайн-токенам Cyber Security / Кибербезопасность." />
+  <title>Style guide — Cyber Security</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--cs-ink); background: var(--cs-paper); font: var(--cs-text-base)/1.6 var(--cs-font-sans); }
+    a { color: var(--cs-brand); }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { padding: var(--cs-space-7) 0; color: var(--cs-white); background: var(--cs-brand-deep); }
+    header p { max-width: 680px; color: var(--cs-on-dark-muted); }
+    h1,h2,h3 { line-height: 1.15; }
+    h1 { margin: 0 0 var(--cs-space-3); font: 400 clamp(2.5rem, 6vw, 4.5rem)/1.05 var(--cs-font-display); }
+    h2 { margin: 0 0 var(--cs-space-4); font-size: var(--cs-text-xl); }
+    h3 { margin: 0 0 var(--cs-space-2); font-size: var(--cs-text-lg); }
+    main { padding: var(--cs-space-7) 0; }
+    section { margin-bottom: var(--cs-space-7); }
+    .eyebrow { color: var(--cs-muted); font-size: var(--cs-text-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cs-space-4); }
+    .swatch { overflow: hidden; border: 1px solid var(--cs-border); border-radius: var(--cs-radius-md); background: var(--cs-surface); }
+    .swatch-color { min-height: 92px; padding: var(--cs-space-3); }
+    .swatch-info { padding: var(--cs-space-3); font-size: var(--cs-text-sm); }
+    .swatch-info strong,.swatch-info code { display: block; }
+    .contrast { display: inline-block; margin-top: var(--cs-space-2); padding: 3px 7px; border-radius: var(--cs-radius-sm); color: var(--cs-white); background: var(--cs-brand-deep); font-size: var(--cs-text-xs); }
+    .type-row { display: grid; grid-template-columns: 100px 1fr; align-items: baseline; gap: var(--cs-space-4); padding: var(--cs-space-3) 0; border-bottom: 1px solid var(--cs-border); }
+    .type-label { color: var(--cs-muted); font-size: var(--cs-text-xs); }
+    .space-list { display: grid; gap: var(--cs-space-3); }
+    .space-row { display: grid; grid-template-columns: 90px minmax(40px, 1fr) 64px; align-items: center; gap: var(--cs-space-3); font-size: var(--cs-text-sm); }
+    .space-bar { height: 14px; border-radius: var(--cs-radius-sm); background: var(--cs-brand); }
+    .radius-samples { display: flex; flex-wrap: wrap; gap: var(--cs-space-3); }
+    .radius-sample { display: grid; width: 110px; height: 72px; place-items: center; border: 1px solid var(--cs-brand); background: var(--cs-surface); font-size: var(--cs-text-xs); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cs-space-3); }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 var(--cs-space-4); border: 2px solid transparent; border-radius: var(--cs-radius-sm); font: 700 var(--cs-text-sm)/1 var(--cs-font-sans); text-decoration: none; cursor: pointer; }
+    .button-primary { color: var(--cs-ink); background: var(--cs-accent); }
+    .button-secondary { border-color: var(--cs-brand); color: var(--cs-brand); background: transparent; }
+    .button-dark { color: var(--cs-white); background: var(--cs-brand-deep); }
+    .button:focus-visible { outline: 3px solid var(--cs-focus); outline-offset: 3px; }
+    .button:disabled { color: var(--cs-muted); background: var(--cs-border); cursor: not-allowed; }
+    .card { max-width: 440px; padding: var(--cs-space-5); border: 1px solid var(--cs-border); border-radius: var(--cs-radius-md); background: var(--cs-surface); box-shadow: var(--cs-shadow-card); }
+    .card-dark { color: var(--cs-white); border-color: var(--cs-brand-deep); background: var(--cs-brand-deep); }
+    .card-dark p { color: var(--cs-on-dark-muted); }
+    .status { display: inline-block; padding: var(--cs-space-2) var(--cs-space-3); border-radius: var(--cs-radius-sm); color: var(--cs-white); font-size: var(--cs-text-sm); font-weight: 700; }
+    .status-error { background: var(--cs-danger); }
+    .status-success { background: var(--cs-success); }
+    .note { padding: var(--cs-space-4); border-left: 4px solid var(--cs-accent-dark); background: var(--cs-surface); }
+    footer { padding: var(--cs-space-4) 0; border-top: 1px solid var(--cs-border); color: var(--cs-muted); font-size: var(--cs-text-sm); }
+    @media (max-width: 560px) { .type-row { grid-template-columns: 1fr; gap: var(--cs-space-1); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--cs-accent)">Engineering College LA · Reference only</p>
+      <h1>Cyber Security<br />Кибербезопасность</h1>
+      <p>Визуальная справка по цветам, шрифтам, размерам, отступам, кнопкам и карточкам. Она подключает <code>tokens.css</code> и не изменяет существующий <code>styles.css</code>.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="colors-title">
+      <p class="eyebrow">01 · Palette</p><h2 id="colors-title">Цвета и контраст</h2>
+      <div class="grid">
+        <article class="swatch"><div class="swatch-color" style="background:var(--cs-brand-deep);color:var(--cs-white)">Текст на основном фоне</div><div class="swatch-info"><strong>Brand deep · --cs-brand-deep</strong><code>#101D1B</code><span class="contrast">white · 17.30:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:var(--cs-brand);color:var(--cs-white)">Основной зелёный</div><div class="swatch-info"><strong>Brand · --cs-brand</strong><code>#225D4E</code><span class="contrast">white · 7.65:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:var(--cs-accent);color:var(--cs-ink)">Акцентная кнопка</div><div class="swatch-info"><strong>Accent · --cs-accent</strong><code>#D6F36B</code><span class="contrast">ink · 12.76:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:var(--cs-accent-dark);color:var(--cs-ink)">Акцент для границ</div><div class="swatch-info"><strong>Accent dark · --cs-accent-dark</strong><code>#A9C941</code><span class="contrast">ink · 8.40:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:var(--cs-white);color:var(--cs-ink)">Чистый белый</div><div class="swatch-info"><strong>White · --cs-white</strong><code>#FFFFFF</code><span class="contrast">ink · 15.86:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:var(--cs-ink);color:var(--cs-white)">Основной текст</div><div class="swatch-info"><strong>Ink · --cs-ink</strong><code>#172522</code><span class="contrast">white · 15.86:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:var(--cs-ink-soft);color:var(--cs-white)">Мягкий тёмный</div><div class="swatch-info"><strong>Ink soft · --cs-ink-soft</strong><code>#31413C</code><span class="contrast">white · 10.76:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:var(--cs-muted);color:var(--cs-white)">Вторичный текст</div><div class="swatch-info"><strong>Muted · --cs-muted</strong><code>#65736D</code><span class="contrast">white · 4.97:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:var(--cs-brand-deep);color:var(--cs-on-dark-muted)">Вторичный текст на тёмном</div><div class="swatch-info"><strong>On dark muted · --cs-on-dark-muted</strong><code>#D6E0D8</code><span class="contrast">on brand deep · 12.78:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:var(--cs-paper);color:var(--cs-ink)">Фон страницы</div><div class="swatch-info"><strong>Paper · --cs-paper</strong><code>#F6F6F0</code><span class="contrast">ink · 14.62:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:var(--cs-surface);color:var(--cs-muted)">Карточка · вторичный текст</div><div class="swatch-info"><strong>Surface · --cs-surface</strong><code>#FFFEFA</code><span class="contrast">muted · 4.92:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="background:var(--cs-border);color:var(--cs-ink)">Разделитель</div><div class="swatch-info"><strong>Border · --cs-border</strong><code>#DCE1D8</code><span class="contrast">ink · 11.94:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="display:grid;place-items:center;background:var(--cs-danger);color:var(--cs-white)">Ошибка: проверьте поле</div><div class="swatch-info"><strong>Danger · --cs-danger</strong><code>#A12B24</code><span class="contrast">white · 7.28:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="display:grid;place-items:center;background:var(--cs-success);color:var(--cs-white)">Заявка отправлена</div><div class="swatch-info"><strong>Success · --cs-success</strong><code>#1F6B45</code><span class="contrast">white · 6.47:1</span></div></article>
+        <article class="swatch"><div class="swatch-color" style="display:grid;place-items:center;background:var(--cs-paper);box-shadow:inset 0 0 0 5px var(--cs-focus)">Фокус клавиатуры</div><div class="swatch-info"><strong>Focus · --cs-focus</strong><code>#225D4E</code><span class="contrast">focus / paper · 7.65:1</span></div></article>
+      </div>
+      <p class="note">WCAG 2.1 AA: минимум 4.5:1 для обычного текста и 3:1 для крупного текста. Значения выше рассчитаны для указанных пар; проверяйте каждый новый foreground/background.</p>
+    </section>
+    <section aria-labelledby="type-title">
+      <p class="eyebrow">02 · Type</p><h2 id="type-title">Типографика с поддержкой кириллицы</h2>
+      <p style="font-family:var(--cs-font-sans)">Aptos · Segoe UI · Noto Sans · Arial — Cyber Security / Кибербезопасность</p>
+      <p style="font-family:var(--cs-font-display)">Georgia · Noto Serif — Cyber Security / Кибербезопасность</p>
+      <div class="type-row"><span class="type-label">12 px · XS</span><span style="font-size:var(--cs-text-xs)">Подпись и вспомогательный текст</span></div>
+      <div class="type-row"><span class="type-label">14 px · SM</span><span style="font-size:var(--cs-text-sm)">Вторичный текст и навигация</span></div>
+      <div class="type-row"><span class="type-label">16 px · Base</span><span style="font-size:var(--cs-text-base)">Основной текст: сети, системы и защита данных</span></div>
+      <div class="type-row"><span class="type-label">18 px · LG</span><span style="font-size:var(--cs-text-lg)">Вводный текст</span></div>
+      <div class="type-row"><span class="type-label">24 px · XL</span><span style="font-size:var(--cs-text-xl)">Заголовок карточки</span></div>
+      <div class="type-row"><span class="type-label">32 px · 2XL</span><span style="font-size:var(--cs-text-2xl)">Заголовок секции</span></div>
+      <div class="type-row"><span class="type-label">40 px · 3XL</span><span style="font-size:var(--cs-text-3xl)">Заголовок страницы</span></div>
+      <div class="type-row"><span class="type-label">56 px · 4XL</span><span style="font-size:var(--cs-text-4xl)">Крупный заголовок</span></div>
+      <div class="type-row"><span class="type-label">72 px · 5XL</span><span style="font-size:var(--cs-text-5xl)">Hero</span></div>
+    </section>
+    <section aria-labelledby="spacing-title">
+      <p class="eyebrow">03 · Space &amp; radius</p><h2 id="spacing-title">Отступы и скругления</h2>
+      <div class="space-list">
+        <div class="space-row"><code>space-1</code><div class="space-bar" style="width:var(--cs-space-1)"></div><span>4 px</span></div>
+        <div class="space-row"><code>space-2</code><div class="space-bar" style="width:var(--cs-space-2)"></div><span>8 px</span></div>
+        <div class="space-row"><code>space-3</code><div class="space-bar" style="width:var(--cs-space-3)"></div><span>12 px</span></div>
+        <div class="space-row"><code>space-4</code><div class="space-bar" style="width:var(--cs-space-4)"></div><span>16 px</span></div>
+        <div class="space-row"><code>space-5</code><div class="space-bar" style="width:var(--cs-space-5)"></div><span>24 px</span></div>
+        <div class="space-row"><code>space-6</code><div class="space-bar" style="width:var(--cs-space-6)"></div><span>32 px</span></div>
+        <div class="space-row"><code>space-7</code><div class="space-bar" style="width:var(--cs-space-7)"></div><span>48 px</span></div>
+        <div class="space-row"><code>space-8</code><div class="space-bar" style="width:var(--cs-space-8)"></div><span>64 px</span></div>
+        <div class="space-row"><code>space-9</code><div class="space-bar" style="width:var(--cs-space-9)"></div><span>96 px</span></div>
+      </div>
+      <div class="radius-samples" style="margin-top:var(--cs-space-5)">
+        <div class="radius-sample" style="border-radius:var(--cs-radius-0)">0 px</div>
+        <div class="radius-sample" style="border-radius:var(--cs-radius-sm)">4 px</div>
+        <div class="radius-sample" style="border-radius:var(--cs-radius-md)">8 px</div>
+        <div class="radius-sample" style="border-radius:var(--cs-radius-lg)">16 px</div>
+        <div class="radius-sample" style="border-radius:var(--cs-radius-pill)">999 px</div>
+      </div>
+    </section>
+    <section aria-labelledby="components-title">
+      <p class="eyebrow">04 · Components</p><h2 id="components-title">Кнопки и карточки</h2>
+      <div class="actions">
+        <button class="button button-primary" type="button">Оставить заявку</button>
+        <button class="button button-secondary" type="button">Программа обучения</button>
+        <button class="button button-dark" type="button">Войти в кабинет</button>
+        <button class="button" type="button" disabled>Недоступно</button>
+      </div>
+      <div class="grid" style="margin-top:var(--cs-space-5)">
+        <article class="card"><p class="eyebrow">Курс · Cyber Security</p><h3>Основы сетевой защиты</h3><p>Изучайте архитектуру сетей и способы защиты систем.</p><a href="#colors-title">Подробнее →</a></article>
+        <article class="card card-dark"><p class="eyebrow" style="color:var(--cs-accent)">Личный кабинет</p><h3>Практическая работа</h3><p>Прикрепите ссылку на результат и отправьте работу на проверку.</p><a href="#type-title" style="color:var(--cs-accent)">Открыть задание →</a></article>
+      </div>
+      <div class="actions" style="margin-top:var(--cs-space-4)"><span class="status status-error">Ошибка</span><span class="status status-success">Успешно</span></div>
+    </section>
+  </main>
+  <footer><div class="wrap">Reference page · tokens.css · Cyber Security / Кибербезопасность</div></footer>
+</body>
+</html>
+
+
