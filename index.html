@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Explore CyberShield Academy's cybersecurity program, hands-on curriculum, learning approach, and admissions information." />
     <meta name="theme-color" content="#101d1b" />
     <title>CyberShield Academy | Learn Cybersecurity</title>
+    <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -27,6 +28,10 @@
           <a href="#experience">Student life</a>
           <a href="#admissions">Admissions</a>
           <a class="nav-cta" href="#admissions">Explore admissions <span aria-hidden="true">↗</span></a>
+          <div class="language-switch" role="group" aria-label="Language">
+            <button type="button" data-language="ru" aria-pressed="true">RU</button>
+            <button type="button" data-language="en" aria-pressed="false">EN</button>
+          </div>
         </nav>
       </div>
     </header>
@@ -165,6 +170,7 @@
       </div>
       <div class="page-width footer-bottom"><span>© <span id="year">2026</span> CyberShield Academy</span><span>Learn carefully. Build responsibly.</span></div>
     </footer>
+    <script src="translations.js" defer></script>
     <script src="script.js" defer></script>
   </body>
 </html>

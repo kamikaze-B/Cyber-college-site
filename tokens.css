@@ -1,0 +1,55 @@
+﻿/* Cyber Security design tokens. Reference layer for new UI; styles.css is not modified. */
+:root {
+  color-scheme: light;
+
+  /* Brand and surfaces */
+  --cs-brand-deep: #101D1B;
+  --cs-brand: #225D4E;
+  --cs-accent: #D6F36B;
+  --cs-accent-dark: #A9C941;
+  --cs-white: #FFFFFF;
+  --cs-ink: #172522;
+  --cs-ink-soft: #31413C;
+  --cs-muted: #65736D;
+  --cs-on-dark-muted: #D6E0D8;
+  --cs-paper: #F6F6F0;
+  --cs-surface: #FFFEFA;
+  --cs-border: #DCE1D8;
+  --cs-danger: #A12B24;
+  --cs-success: #1F6B45;
+  --cs-focus: #225D4E;
+  --cs-shadow-card: 0 8px 24px rgb(16 29 27 / 7%);
+
+  /* Cyrillic-capable system stacks */
+  --cs-font-sans: Aptos, "Segoe UI", "Noto Sans", Arial, sans-serif;
+  --cs-font-display: Georgia, "Noto Serif", serif;
+
+  /* Type scale */
+  --cs-text-xs: 0.75rem;   /* 12px */
+  --cs-text-sm: 0.875rem;  /* 14px */
+  --cs-text-base: 1rem;    /* 16px */
+  --cs-text-lg: 1.125rem;  /* 18px */
+  --cs-text-xl: 1.5rem;    /* 24px */
+  --cs-text-2xl: 2rem;     /* 32px */
+  --cs-text-3xl: 2.5rem;   /* 40px */
+  --cs-text-4xl: 3.5rem;   /* 56px */
+  --cs-text-5xl: 4.5rem;   /* 72px */
+
+  /* Spacing scale */
+  --cs-space-1: 0.25rem;  /* 4px */
+  --cs-space-2: 0.5rem;   /* 8px */
+  --cs-space-3: 0.75rem;  /* 12px */
+  --cs-space-4: 1rem;     /* 16px */
+  --cs-space-5: 1.5rem;   /* 24px */
+  --cs-space-6: 2rem;     /* 32px */
+  --cs-space-7: 3rem;     /* 48px */
+  --cs-space-8: 4rem;     /* 64px */
+  --cs-space-9: 6rem;     /* 96px */
+
+  /* Radius scale */
+  --cs-radius-0: 0;
+  --cs-radius-sm: 0.25rem;  /* 4px */
+  --cs-radius-md: 0.5rem;   /* 8px */
+  --cs-radius-lg: 1rem;     /* 16px */
+  --cs-radius-pill: 999px;
+}
