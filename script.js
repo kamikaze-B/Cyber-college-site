@@ -3,113 +3,54 @@
 
   const dictionaries = window.CYBER_TRANSLATIONS || {};
   const supportedLanguages = ["ru", "en"];
-  const originals = new WeakMap();
-  const originalAttributes = new WeakMap();
-  const nav = document.querySelector(".primary-nav");
-  const menuButton = document.querySelector(".menu-button");
   const languageButtons = document.querySelectorAll("[data-language]");
-
-  function safeStoredLanguage() {
+  const safeStoredLanguage = () => {
     try {
       const saved = window.localStorage.getItem("cyber-security-language");
       return supportedLanguages.includes(saved) ? saved : "ru";
-    } catch (_error) {
-      return "ru";
-    }
-  }
-
-  function currentLanguage() {
-    const current = document.documentElement?.lang;
-    return supportedLanguages.includes(current) ? current : "ru";
-  }
-
-  function translateTextNode(node, language) {
-    if (!originals.has(node)) originals.set(node, node.nodeValue);
-    const original = originals.get(node);
-    const trimmed = original.trim();
-    if (!trimmed) return;
-    const translated = dictionaries[language]?.[trimmed]
-      || dictionaries.ru?.[trimmed]
-      || dictionaries.en?.[trimmed]
-      || trimmed;
-    const start = original.match(/^\s*/)?.[0] || "";
-    const end = original.match(/\s*$/)?.[0] || "";
-    node.nodeValue = `${start}${translated}${end}`;
-  }
-
-  function setLanguage(requestedLanguage) {
-    const language = supportedLanguages.includes(requestedLanguage) ? requestedLanguage : "ru";
-    if (document.body && typeof NodeFilter !== "undefined") {
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      let textNode = walker.nextNode();
-      while (textNode) {
-        translateTextNode(textNode, language);
-        textNode = walker.nextNode();
-      }
-    }
-
-    document.querySelectorAll("[aria-label], [alt], [placeholder]").forEach((element) => {
-      ["aria-label", "alt", "placeholder"].forEach((attribute) => {
-        if (!element.hasAttribute(attribute)) return;
-        let values = originalAttributes.get(element);
-        if (!values) {
-          values = {};
-          originalAttributes.set(element, values);
-        }
-        if (!(attribute in values)) values[attribute] = element.getAttribute(attribute);
-        const original = values[attribute];
-        const translated = dictionaries[language]?.[original]
-          || dictionaries.ru?.[original]
-          || dictionaries.en?.[original]
-          || original;
-        element.setAttribute(attribute, translated);
-      });
-    });
-
-    if (document.documentElement) document.documentElement.lang = language;
-    const titleMap = dictionaries.meta || {};
-    document.title = titleMap[language]?.title || titleMap.ru?.title || titleMap.en?.title || document.title;
-    const description = document.querySelector('meta[name="description"]');
-    if (description) {
-      description.setAttribute("content", titleMap[language]?.description || titleMap.ru?.description || titleMap.en?.description || description.getAttribute("content") || "");
-    }
-
-    languageButtons.forEach((button) => {
-      const isCurrent = button.getAttribute("data-language") === language;
-      button.setAttribute("aria-pressed", String(isCurrent));
-    });
-
-    try {
-      window.localStorage.setItem("cyber-security-language", language);
-    } catch (_error) {
-      // Language switching still works when browser storage is unavailable.
-    }
-  }
-
-  window.CyberI18n = {
-    setLanguage,
-    getLanguage: currentLanguage,
-    text: (key, language = currentLanguage()) => dictionaries.keys?.[language]?.[key] || dictionaries.keys?.ru?.[key] || dictionaries.keys?.en?.[key] || key,
+    } catch (_error) { return "ru"; }
   };
 
-  languageButtons.forEach((button) => {
-    button.addEventListener("click", () => setLanguage(button.getAttribute("data-language")));
-  });
+  const getLanguage = () => supportedLanguages.includes(document.documentElement.lang) ? document.documentElement.lang : "ru";
+  const lookup = (key, language) => dictionaries[language]?.[key] ?? dictionaries.ru?.[key] ?? dictionaries.en?.[key] ?? key;
 
-  function setMenuOpen(isOpen) {
-    if (!nav || !menuButton) return;
-    nav.classList.toggle("is-open", isOpen);
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-    const label = dictionaries.keys?.[currentLanguage()]?.[isOpen ? "closeNavigation" : "openNavigation"];
-    if (label) menuButton.setAttribute("aria-label", label);
+  function setLanguage(requested) {
+    const language = supportedLanguages.includes(requested) ? requested : "ru";
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.getAttribute("data-i18n");
+      // This one static, developer-authored title intentionally retains its language-neutral parenthetical.
+      if (key === "heroTitle" && language === "ru") element.innerHTML = lookup(key, language);
+      else element.textContent = lookup(key, language);
+    });
+    document.querySelectorAll("[data-i18n-aria], [data-i18n-alt]").forEach((element) => {
+      ["aria-label", "alt"].forEach((attribute) => {
+        const key = element.getAttribute(`data-i18n-${attribute === "aria-label" ? "aria" : "alt"}`);
+        if (key) element.setAttribute(attribute, lookup(key, language));
+      });
+    });
+    if (document.documentElement) document.documentElement.lang = language;
+    const meta = dictionaries.meta?.[language] || dictionaries.meta?.ru || {};
+    if (meta.title) document.title = meta.title;
+    const description = document.querySelector('meta[name="description"]');
+    if (description && meta.description) description.setAttribute("content", meta.description);
+    languageButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.language === language)));
+    try { window.localStorage.setItem("cyber-security-language", language); } catch (_error) { /* Storage is optional. */ }
   }
 
-  if (menuButton && nav) {
-    menuButton.addEventListener("click", () => {
-      setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
-    });
+  window.CyberI18n = { setLanguage, getLanguage, text: (key, language = getLanguage()) => lookup(key, language) };
+  languageButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language)));
+
+  const nav = document.querySelector("#site-nav");
+  const menuButton = document.querySelector(".cs-menu-button");
+  if (nav && menuButton) {
+    const setMenuOpen = (open) => {
+      nav.classList.toggle("is-open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", lookup(open ? "closeNavLabel" : "openNavLabel", getLanguage()));
+    };
+    menuButton.addEventListener("click", () => setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true"));
     nav.addEventListener("click", (event) => {
-      if (event.target && typeof event.target.closest === "function" && event.target.closest("a")) setMenuOpen(false);
+      if (event.target instanceof Element && event.target.closest("a")) setMenuOpen(false);
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
@@ -117,52 +58,94 @@
         menuButton.focus();
       }
     });
-    document.addEventListener("click", (event) => {
-      if (!nav.contains(event.target) && !menuButton.contains(event.target)) setMenuOpen(false);
-    });
-  }
-
-  document.querySelectorAll(".security-toggle").forEach((toggle) => {
-    toggle.addEventListener("click", () => {
-      const details = toggle.nextElementSibling;
-      if (!details) return;
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      details.hidden = expanded;
-      const chevron = toggle.querySelector(".security-chevron");
-      if (chevron) chevron.textContent = expanded ? "+" : "?";
-    });
-  });
-
-  const checker = document.querySelector("#checker-password");
-  const checkerFeedback = document.querySelector("#checker-feedback");
-  const checkerMeter = document.querySelector(".password-checker .strength-meter");
-  const checkerClear = document.querySelector("#checker-clear");
-  const checkerStartText = "Start with a long, unique passphrase.";
-
-  if (checker && checkerFeedback && checkerMeter && typeof window.passwordScore === "function") {
-    checker.addEventListener("input", () => {
-      const result = window.passwordScore(checker.value);
-      if (!result || !result.level || !Array.isArray(result.recommendations)) return;
-      checkerMeter.dataset.level = checker.value ? result.level : "";
-      checkerFeedback.textContent = checker.value
-        ? `${result.level[0].toUpperCase()}${result.level.slice(1)}: ${result.recommendations.join(" ")}`
-        : checkerStartText;
-    });
-
-    if (checkerClear) {
-      checkerClear.addEventListener("click", () => {
-        checker.value = "";
-        checkerMeter.dataset.level = "";
-        checkerFeedback.textContent = checkerStartText;
-        checker.focus();
-      });
-    }
   }
 
   const year = document.querySelector("#year");
   if (year) year.textContent = String(new Date().getFullYear());
 
+  document.querySelectorAll(".cs-security-toggle").forEach((button) => {
+    button.addEventListener("click", () => {
+      const panelId = button.getAttribute("aria-controls");
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (!panel) return;
+      const expanded = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!expanded));
+      panel.hidden = expanded;
+    });
+  });
+
+  const checker = document.querySelector("#checker-password");
+  const checkerFeedback = document.querySelector("#checker-feedback");
+  const checkerClear = document.querySelector("#checker-clear");
+  if (checker && checkerFeedback && typeof window.passwordScore === "function") {
+    const updateChecker = () => {
+      if (!checker.value) {
+        checkerFeedback.textContent = lookup("checkerStart", getLanguage());
+        return;
+      }
+      const result = window.passwordScore(checker.value);
+      if (!result || !["weak", "medium", "strong"].includes(result.level)) return;
+      const key = result.level === "weak" ? "checkerWeak" : result.level === "medium" ? "checkerMedium" : "checkerStrong";
+      checkerFeedback.textContent = `${lookup(key, getLanguage())} ${lookup("checkerRecommendation", getLanguage())}`;
+    };
+    checker.addEventListener("input", updateChecker);
+    if (checkerClear) checkerClear.addEventListener("click", () => {
+      checker.value = "";
+      checkerFeedback.textContent = lookup("checkerStart", getLanguage());
+      checker.focus();
+    });
+  }
+
+  const form = document.querySelector("#inquiry-form");
+  const message = document.querySelector("#inquiry-message");
+  const submit = document.querySelector("#inquiry-submit");
+  if (form && message && submit) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const language = getLanguage();
+      const name = form.querySelector('[name="name"]');
+      const phone = form.querySelector('[name="phone"]');
+      const purpose = form.querySelector('[name="purpose"]');
+      const consent = form.querySelector('[name="consent"]');
+      if (!name || !phone || !purpose || !consent) return;
+      const phoneDigits = phone.value.replace(/\D/g, "");
+      const invalid = !name.value.trim() ? [name, "errorName"]
+        : (phoneDigits.length < 7 || phoneDigits.length > 15) ? [phone, "errorPhone"]
+        : !purpose.value ? [purpose, "errorPurpose"]
+        : !consent.checked ? [consent, "errorConsent"] : null;
+      message.classList.remove("is-error", "is-success");
+      if (invalid) {
+        message.textContent = lookup(invalid[1], language);
+        message.classList.add("is-error");
+        invalid[0].focus();
+        return;
+      }
+      const auth = window.cyberShieldAuth;
+      if (!auth?.configured || !auth.client) {
+        message.textContent = lookup("errorSend", language);
+        message.classList.add("is-error");
+        return;
+      }
+      submit.disabled = true;
+      try {
+        const { error } = await auth.client.from("inquiries").insert({
+          applicant_name: name.value.trim(),
+          phone: phone.value.trim(),
+          purpose: purpose.value,
+          messenger: form.querySelector('[name="messenger"]')?.value || null,
+          consent_given: true
+        });
+        if (error) throw error;
+        message.textContent = lookup("successSend", language);
+        message.classList.add("is-success");
+        form.reset();
+      } catch (_error) {
+        message.textContent = lookup("errorSend", language);
+        message.classList.add("is-error");
+      } finally { submit.disabled = false; }
+    });
+  }
+
   setLanguage(safeStoredLanguage());
-  if (menuButton && nav) setMenuOpen(false);
 })();

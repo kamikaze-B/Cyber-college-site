@@ -1,6 +1,6 @@
-# CyberShield Academy
+# Cyber Security — Engineering College Light Academy
 
-Static CyberShield Academy website with public cybersecurity education content and Supabase Auth preparation.
+Static Cyber Security — Engineering College Light Academy website with public cybersecurity education content and Supabase Auth preparation.
 
 ## Local setup
 
