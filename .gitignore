@@ -1,0 +1,4 @@
+supabase/functions/.env
+supabase/.env
+.env
+.env.*.local

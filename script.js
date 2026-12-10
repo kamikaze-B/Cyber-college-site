@@ -100,9 +100,10 @@
   const message = document.querySelector("#inquiry-message");
   const submit = document.querySelector("#inquiry-submit");
   if (form && message && submit) {
+    let isSubmitting = false;
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (submit.disabled) return;
+      if (submit.disabled || isSubmitting) return;
       const language = getLanguage();
       const name = form.querySelector('[name="name"]');
       const phone = form.querySelector('[name="phone"]');
@@ -121,29 +122,65 @@
         invalid[0].focus();
         return;
       }
+      isSubmitting = true;
+      submit.disabled = true;
       const auth = window.cyberShieldAuth;
       if (!auth?.configured || !auth.client) {
-        message.textContent = lookup("errorSend", language);
-        message.classList.add("is-error");
+        try {
+          const storageKey = "cyber-security-applications";
+          const previous = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
+          const sameRecentSubmission = previous.some((item) => item.full_name === name.value.trim() &&
+            item.phone === phone.value.trim() && item.purpose === purpose.value &&
+            Date.now() - Date.parse(item.created_at) < 30000);
+          if (sameRecentSubmission) {
+            message.textContent = lookup("successLocal", language);
+            message.classList.add("is-success");
+            form.reset();
+            return;
+          }
+          const application = {
+            id: window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+            full_name: name.value.trim(),
+            phone: phone.value.trim(),
+            purpose: purpose.value,
+            preferred_contact: form.querySelector('[name="messenger"]')?.value || null,
+            consent_given: true,
+            status: "new",
+            created_at: new Date().toISOString(),
+            delivery: "local-demo"
+          };
+          window.localStorage.setItem(storageKey, JSON.stringify([application, ...previous].slice(0, 100)));
+          message.textContent = lookup("successLocal", language);
+          message.classList.add("is-success");
+          form.reset();
+        } catch (_error) {
+          message.textContent = lookup("errorSend", language);
+          message.classList.add("is-error");
+        } finally {
+          submit.disabled = false;
+          isSubmitting = false;
+        }
         return;
       }
-      submit.disabled = true;
       try {
-        const { error } = await auth.client.from("inquiries").insert({
-          applicant_name: name.value.trim(),
-          phone: phone.value.trim(),
+        const { data, error } = await auth.client.functions.invoke("submit-application", { body: {
+          full_name: name.value.trim(),
           purpose: purpose.value,
-          messenger: form.querySelector('[name="messenger"]')?.value || null,
-          consent_given: true
-        });
+          preferred_contact: form.querySelector('[name="messenger"]')?.value || null,
+          consent_given: true,
+          website: form.querySelector('[name="website"]')?.value || ""
+        } });
         if (error) throw error;
-        message.textContent = lookup("successSend", language);
+        message.textContent = data?.emailSent === false ? lookup("successEmailPartial", language) : lookup("successSend", language);
         message.classList.add("is-success");
         form.reset();
       } catch (_error) {
         message.textContent = lookup("errorSend", language);
         message.classList.add("is-error");
-      } finally { submit.disabled = false; }
+      } finally {
+        submit.disabled = false;
+        isSubmitting = false;
+      }
     });
   }
 
