@@ -24,9 +24,8 @@
         </a>
         <button class="cs-menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n-aria="openNav"><span aria-hidden="true">☰</span></button>
         <nav class="cs-nav" id="site-nav" aria-label="Основная навигация" data-i18n-aria="mainNav">
-          <a href="#top" data-i18n="home">Главная</a>
+          <a href="#about" data-i18n="aboutNav">О направлении</a>
           <a href="#program" data-i18n="programNav">Программа</a>
-          <a href="#security" data-i18n="securityNav">Безопасность</a>
           <a href="#faculty" data-i18n="facultyNav">Преподаватели</a>
           <a href="#admissions" data-i18n="admissionsNav">Поступление и FAQ</a>
           <a href="#contacts" data-i18n="contactsNav">Контакты</a>
@@ -48,9 +47,46 @@
             <h1 id="hero-title" data-i18n="heroTitle">Кибербезопасность <span>(Cyber Security)</span></h1>
             <p class="cs-lead" data-i18n="heroLead">Научитесь находить уязвимости, защищать сети и веб-приложения и разбирать инциденты информационной безопасности.</p>
             <p class="cs-support" data-i18n="heroSupport">Практическая подготовка для начинающих: от основ компьютеров и сетей к задачам защиты цифровых систем.</p>
-            <a class="cs-button" href="#inquiry" data-i18n="heroCta">Оставить заявку</a>
+            <div class="cs-hero-actions">
+              <a class="cs-button" href="#inquiry" data-i18n="heroCta">Оставить заявку</a>
+              <a class="cs-button cs-button-secondary" href="#program" data-i18n="programCta">Смотреть программу</a>
+            </div>
           </div>
-          <aside class="cs-hero-note"><strong data-i18n="practiceTitle">Учёба через практику</strong><p data-i18n="practiceCopy">До 70% практики в лабораторных средах; Red Team и Blue Team помогают изучать логику атак и защиты.</p></aside>
+          <aside class="cs-hero-outcomes" aria-labelledby="outcomes-title">
+            <p class="cs-eyebrow" data-i18n="outcomesEyebrow">Профессиональные направления</p>
+            <h2 id="outcomes-title" data-i18n="outcomesTitle">Стартовые роли выпускника</h2>
+            <ul>
+              <li data-i18n="rolePentester">Pentester</li>
+              <li data-i18n="roleSoc">SOC-аналитик</li>
+              <li data-i18n="roleNetwork">Инженер по сетевой безопасности</li>
+              <li data-i18n="roleForensics">Специалист по форензике</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="cs-section cs-section-muted" id="about" aria-labelledby="about-title">
+        <div class="cs-wrap">
+          <p class="cs-eyebrow" data-i18n="aboutEyebrow">О направлении</p>
+          <h2 id="about-title" data-i18n="aboutTitle">Практическое обучение защите цифровых систем</h2>
+          <p class="cs-section-lead" data-i18n="aboutLead">Осваивайте основы и применяйте их в лабораторных заданиях, чтобы понимать, как находить уязвимости и защищать системы.</p>
+          <div class="cs-feature-grid">
+            <article class="cs-feature-card"><span class="cs-feature-index" aria-hidden="true">01</span><h3 data-i18n="featurePracticeTitle">Лабораторная практика</h3><p data-i18n="featurePracticeCopy">До 70% обучения — практика в лабораторных средах на инструментах и учебных кейсах.</p></article>
+            <article class="cs-feature-card"><span class="cs-feature-index" aria-hidden="true">02</span><h3 data-i18n="featureTeamsTitle">Red Team и Blue Team</h3><p data-i18n="featureTeamsCopy">Изучайте логику поиска уязвимостей и подходы к защите сетей и приложений.</p></article>
+            <article class="cs-feature-card"><span class="cs-feature-index" aria-hidden="true">03</span><h3 data-i18n="featureFoundationTitle">Последовательная основа</h3><p data-i18n="featureFoundationCopy">Программа начинается с операционных систем и сетей и постепенно переходит к профильным задачам.</p></article>
+          </div>
+          <div class="cs-security-tools">
+            <p class="cs-eyebrow" data-i18n="securityEyebrow">Цифровая безопасность</p>
+            <h3 data-i18n="securityTitle">Базовые привычки защиты</h3>
+            <div class="cs-security-grid">
+              <article><button class="cs-security-toggle" type="button" aria-expanded="false" aria-controls="security-password" data-i18n="passwordTitle">Надёжные пароли</button><div id="security-password" hidden><p data-i18n="passwordCopy">Используйте длинные уникальные пароли и включайте многофакторную аутентификацию, где она доступна.</p></div></article>
+              <article><button class="cs-security-toggle" type="button" aria-expanded="false" aria-controls="security-phishing" data-i18n="phishingTitle">Защита от фишинга</button><div id="security-phishing" hidden><p data-i18n="phishingCopy">Проверяйте отправителя и адрес ссылки; подозрительные сообщения уточняйте через отдельный доверенный канал.</p></div></article>
+              <article><button class="cs-security-toggle" type="button" aria-expanded="false" aria-controls="security-mfa" data-i18n="mfaTitle">Многофакторная аутентификация</button><div id="security-mfa" hidden><p data-i18n="mfaCopy">Дополнительный фактор, например приложение-аутентификатор или ключ безопасности, затрудняет вход с одним только паролем.</p></div></article>
+            </div>
+            <div class="cs-checker"><div><h4 data-i18n="checkerTitle">Проверка вымышленной парольной фразы</h4><p data-i18n="checkerCopy">Проверка выполняется в браузере. Не вводите пароль от своей учётной записи.</p></div>
+              <div class="cs-field"><label for="checker-password" data-i18n="checkerLabel">Тестовая парольная фраза</label><input id="checker-password" type="password" autocomplete="off" /><p id="checker-feedback" aria-live="polite" data-i18n="checkerStart">Введите вымышленную парольную фразу.</p><button class="cs-button cs-button-secondary-dark" id="checker-clear" type="button" data-i18n="checkerClear">Очистить</button></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -69,51 +105,45 @@
         </div>
       </section>
 
-      <section class="cs-section cs-section-muted" id="security" aria-labelledby="security-title">
-        <div class="cs-wrap">
-          <p class="cs-eyebrow" data-i18n="securityEyebrow">Цифровая безопасность</p>
-          <h2 id="security-title" data-i18n="securityTitle">Базовые привычки защиты</h2>
-          <div class="cs-security-grid">
-            <article><button class="cs-security-toggle" type="button" aria-expanded="false" aria-controls="security-password" data-i18n="passwordTitle">Надёжные пароли</button><div id="security-password" hidden><p data-i18n="passwordCopy">Используйте длинные уникальные пароли и включайте многофакторную аутентификацию, где она доступна.</p></div></article>
-            <article><button class="cs-security-toggle" type="button" aria-expanded="false" aria-controls="security-phishing" data-i18n="phishingTitle">Защита от фишинга</button><div id="security-phishing" hidden><p data-i18n="phishingCopy">Проверяйте отправителя и адрес ссылки; подозрительные сообщения уточняйте через отдельный доверенный канал.</p></div></article>
-            <article><button class="cs-security-toggle" type="button" aria-expanded="false" aria-controls="security-mfa" data-i18n="mfaTitle">Многофакторная аутентификация</button><div id="security-mfa" hidden><p data-i18n="mfaCopy">Дополнительный фактор, например приложение-аутентификатор или ключ безопасности, затрудняет вход с одним только паролем.</p></div></article>
-          </div>
-          <div class="cs-checker"><div><h3 data-i18n="checkerTitle">Проверка вымышленной парольной фразы</h3><p data-i18n="checkerCopy">Проверка выполняется в браузере. Не вводите пароль от своей учётной записи.</p></div>
-            <div class="cs-field"><label for="checker-password" data-i18n="checkerLabel">Тестовая парольная фраза</label><input id="checker-password" type="password" autocomplete="off" /><p id="checker-feedback" aria-live="polite" data-i18n="checkerStart">Введите вымышленную парольную фразу.</p><button class="cs-button" id="checker-clear" type="button" data-i18n="checkerClear">Очистить</button></div>
-          </div>
-        </div>
-      </section>
-
       <section class="cs-section cs-section-muted" id="faculty" aria-labelledby="faculty-title">
         <div class="cs-wrap">
           <p class="cs-eyebrow" data-i18n="facultyEyebrow">Преподаватели</p>
           <h2 id="faculty-title" data-i18n="facultyTitle">Опыт и предметы</h2>
-          <article class="cs-faculty">
-            <img src="assets/dastanbek-mazhitov.jpg" alt="Дастанбек Мажитов" data-i18n-alt="dastanAlt" />
-            <div><p class="cs-eyebrow">Introduction to Cyber Security</p><h3>Дастанбек Мажитов</h3><p data-i18n="dastanRole">Инженер по безопасности, EPAM Systems</p><p data-i18n="dastanBio">Эксперт по кибербезопасности и сооснователь сообщества Kyrgyz Cybersec. Ранее занимал должности менеджера и главного специалиста по информационной безопасности; работал в VEON, Hayot Bank / Birja и CQR.</p></div>
-          </article>
-          <article class="cs-faculty cs-faculty-text">
-            <div><p class="cs-eyebrow">Python</p><h3>Бердибекова Айзада Бердибековна</h3><p data-i18n="aizadaBio">Выпускница программы FLEX; работала в стартапе в Лондоне, проходила стажировку и работала в посольстве США.</p></div>
-          </article>
-          <article class="cs-faculty cs-faculty-text">
-            <div><p class="cs-eyebrow">Computer Network · Operating System</p><h3>Доолос Айбек уулу</h3><p data-i18n="doolosRole">Заместитель директора по учебной части, Engineering College Light Academy</p><p data-i18n="doolosBio">PhD в области электротехники и компьютерной инженерии, KAUST; магистр материаловедения и нанотехнологий, Bilkent University; бакалавр физики, METU. Преподавал и проводил исследования в UCA, преподавал физику, математику и астрономию, готовил студентов к SAT Math.</p></div>
-          </article>
+          <div class="cs-faculty-grid">
+            <article class="cs-faculty-card">
+              <img src="assets/dastanbek-mazhitov.jpg" alt="Дастанбек Мажитов" data-i18n-alt="dastanAlt" />
+              <p class="cs-faculty-subject">Introduction to Cyber Security</p>
+              <h3>Дастанбек Мажитов</h3>
+              <p class="cs-faculty-role" data-i18n="dastanRole">Инженер по безопасности, EPAM Systems</p>
+              <p data-i18n="dastanBio">Эксперт по кибербезопасности и сооснователь сообщества Kyrgyz Cybersec. Ранее занимал должности менеджера и главного специалиста по информационной безопасности; работал в VEON, Hayot Bank / Birja и CQR.</p>
+            </article>
+            <article class="cs-faculty-card">
+              <p class="cs-faculty-subject">Python</p>
+              <h3>Бердибекова Айзада Бердибековна</h3>
+              <p data-i18n="aizadaBio">Выпускница программы FLEX; работала в стартапе в Лондоне, проходила стажировку и работала в посольстве США.</p>
+            </article>
+            <article class="cs-faculty-card">
+              <p class="cs-faculty-subject">Computer Network · Operating System</p>
+              <h3>Доолос Айбек уулу</h3>
+              <p class="cs-faculty-role" data-i18n="doolosRole">Заместитель директора по учебной части, Engineering College Light Academy</p>
+              <p data-i18n="doolosBio">PhD в области электротехники и компьютерной инженерии, KAUST; магистр материаловедения и нанотехнологий, Bilkent University; бакалавр физики, METU. Преподавал и проводил исследования в UCA, преподавал физику, математику и астрономию, готовил студентов к SAT Math.</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="cs-section" id="admissions" aria-labelledby="admissions-title">
         <div class="cs-wrap cs-admissions-grid">
-          <div><p class="cs-eyebrow" data-i18n="admissionsEyebrow">Поступление</p><h2 id="admissions-title" data-i18n="admissionsTitle">Обсудите следующий шаг</h2><p data-i18n="admissionsCopy">Направление подходит выпускникам 9, 10 и 11 классов, новичкам в IT и тем, кому важна безопасность систем. Начать можно с нуля при интересе к технологиям.</p><p data-i18n="admissionsUnknown">Точные сроки набора, стоимость и условия поступления: Неизвестно. Оставьте заявку, чтобы запросить консультацию.</p></div>
+          <div class="cs-admissions-copy"><p class="cs-eyebrow" data-i18n="admissionsEyebrow">Поступление</p><h2 id="admissions-title" data-i18n="admissionsTitle">Обсудите следующий шаг</h2><p data-i18n="admissionsCopy">Направление подходит выпускникам 9, 10 и 11 классов, новичкам в IT и тем, кому важна безопасность систем. Начать можно с нуля при интересе к технологиям.</p><p data-i18n="admissionsContact">Оставьте заявку на консультацию, чтобы обсудить поступление с приёмной комиссией.</p><a class="cs-button cs-button-dark" href="#inquiry" data-i18n="admissionsCta">Обсудить поступление</a></div>
           <div class="cs-faq"><h3 data-i18n="faqTitle">Частые вопросы</h3>
             <details><summary data-i18n="faqWhoQ">Кому подойдёт направление?</summary><p data-i18n="faqWhoA">Выпускникам 9–11 классов, новичкам в IT, будущим системным администраторам и разработчикам, а также родителям абитуриентов.</p></details>
             <details><summary data-i18n="faqStartQ">Нужен ли опыт в IT?</summary><p data-i18n="faqStartA">Нет. Программа начинается с основ операционных систем и сетей.</p></details>
-            <details><summary data-i18n="faqTermsQ">Каковы стоимость и даты набора?</summary><p data-i18n="unknown">Неизвестно. Уточните у колледжа через форму заявки.</p></details>
           </div>
         </div>
       </section>
 
       <section class="cs-section cs-section-muted" id="contacts" aria-labelledby="contacts-title">
-        <div class="cs-wrap cs-contact-grid"><div><p class="cs-eyebrow" data-i18n="contactsNav">Контакты</p><h2 id="contacts-title" data-i18n="collegeFull">Инженерный колледж Light Academy</h2><p><span data-i18n="addressLabel">Адрес:</span> <span data-i18n="addressValue">г. Бишкек, 6-й мкр., ул. Саякбая Каралаева, 7а/1 (ориентир: ул. Сухэ-Батора, 23)</span></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=6th+microdistrict%2C+Sayakbay+Karalaev+Street+7a%2F1%2C+Bishkek%2C+Kyrgyzstan" target="_blank" rel="noopener noreferrer" data-i18n="mapLink">Открыть карту</a></p><p><span data-i18n="phoneLabelContact">Телефон:</span> <a href="tel:+996500154419">+996 500 154 419</a></p><p><a href="https://wa.me/996500154419" target="_blank" rel="noopener noreferrer" data-i18n="whatsappLink">Написать в WhatsApp</a></p><p><span data-i18n="websiteLabel">Сайт:</span> <a href="https://lace.edupage.org" target="_blank" rel="noopener noreferrer">lace.edupage.org</a></p><p><span data-i18n="emailLabel">Email:</span> <a href="mailto:info@college.edu.kg">info@college.edu.kg</a></p></div>
+        <div class="cs-wrap cs-contact-grid"><div class="cs-contact-card"><p class="cs-eyebrow" data-i18n="contactsNav">Контакты</p><h2 id="contacts-title" data-i18n="collegeFull">Инженерный колледж Light Academy</h2><p><span data-i18n="addressLabel">Адрес:</span> <span data-i18n="addressValue">г. Бишкек, 6-й мкр., ул. Саякбая Каралаева, 7а/1 (ориентир: ул. Сухэ-Батора, 23)</span></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=6th+microdistrict%2C+Sayakbay+Karalaev+Street+7a%2F1%2C+Bishkek%2C+Kyrgyzstan" target="_blank" rel="noopener noreferrer" data-i18n="mapLink">Открыть карту</a></p><p><span data-i18n="phoneLabelContact">Телефон:</span> <a href="tel:+996500154419">+996 500 154 419</a></p><p><a href="https://wa.me/996500154419" target="_blank" rel="noopener noreferrer" data-i18n="whatsappLink">Написать в WhatsApp</a></p><p><span data-i18n="websiteLabel">Сайт:</span> <a href="https://lace.edupage.org" target="_blank" rel="noopener noreferrer">lace.edupage.org</a></p><p><span data-i18n="emailLabel">Email:</span> <a href="mailto:info@college.edu.kg">info@college.edu.kg</a></p></div>
           <div class="cs-inquiry" id="inquiry"><p class="cs-eyebrow" data-i18n="inquiryEyebrow">Связаться с приёмной комиссией</p><h2 data-i18n="inquiryTitle">Заявка на консультацию</h2>
             <form id="inquiry-form" novalidate>
               <div class="cs-honeypot" aria-hidden="true"><label for="application-website">Website</label><input id="application-website" name="website" tabindex="-1" autocomplete="off" /></div>
@@ -130,6 +160,18 @@
       </section>
     </main>
 
-    <footer class="cs-footer"><div class="cs-wrap cs-footer-inner"><a class="cs-brand" href="#top" data-i18n-aria="brandHome"><svg class="cs-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8c0 7-4.4 12-11 15C9.4 27 5 22 5 15V7l11-4Z"/><path d="m11 16 3.2 3.2L21 12"/></svg><span data-i18n="brandShort">Cyber Security</span></a><a href="#top" data-i18n="backHome">На главную ↑</a><span>© <span id="year"></span> <span data-i18n="footerName">Кибербезопасность (Cyber Security) — Инженерный колледж Light Academy</span></span></div></footer>
+    <footer class="cs-footer">
+      <div class="cs-wrap cs-footer-main">
+        <a class="cs-brand" href="#top" data-i18n-aria="brandHome"><svg class="cs-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8c0 7-4.4 12-11 15C9.4 27 5 22 5 15V7l11-4Z"/><path d="m11 16 3.2 3.2L21 12"/></svg><span data-i18n="brandShort">Кибербезопасность (Cyber Security) — Инженерный колледж Light Academy</span></a>
+        <nav class="cs-footer-nav" aria-label="Навигация в подвале" data-i18n-aria="footerNav">
+          <a href="#program" data-i18n="programNav">Программа</a><a href="#faculty" data-i18n="facultyNav">Преподаватели</a><a href="#admissions" data-i18n="admissionsNav">Поступление и FAQ</a><a href="#contacts" data-i18n="contactsNav">Контакты</a>
+        </nav>
+        <div class="cs-footer-tools">
+          <div class="cs-languages" role="group" aria-label="Язык интерфейса" data-i18n-aria="language"><button type="button" data-language="ru" aria-pressed="true">RU</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
+          <a href="#top" data-i18n="backHome">На главную ↑</a>
+        </div>
+      </div>
+      <div class="cs-wrap cs-footer-bottom"><span>© <span id="year"></span> <span data-i18n="footerName">Кибербезопасность (Cyber Security) — Инженерный колледж Light Academy</span></span></div>
+    </footer>
   </body>
 </html>
