@@ -382,7 +382,6 @@ h1, h2, h3 { text-wrap: balance; }
 .cs-admissions-process { padding: var(--cs-space-5); border: 1px solid var(--cs-border); border-radius: var(--cs-radius-md); background: var(--cs-white); }
 .cs-admissions-process ol { display: grid; gap: var(--cs-space-3); margin: 0; padding-left: var(--cs-space-5); }
 .cs-admissions-process li { padding-left: var(--cs-space-1); color: var(--cs-ink-soft); }
-.cs-admissions-grid > .cs-faq { grid-column: 1 / -1; }
 .cs-security-tools { margin-top: var(--cs-space-8); padding-top: var(--cs-space-6); border-top: 1px solid var(--cs-border); }
 .cs-security-tools > h3 { margin: 0 0 var(--cs-space-4); font-size: var(--cs-text-xl); }
 .cs-security-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cs-space-4); }
@@ -410,11 +409,6 @@ h1, h2, h3 { text-wrap: balance; }
 .cs-admissions-grid, .cs-contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .85fr); gap: var(--cs-space-7); align-items: start; }
 .cs-admissions-grid > div > p:not(.cs-eyebrow), .cs-contact-grid > div > p:not(.cs-eyebrow) { max-width: 720px; color: var(--cs-ink-soft); }
 .cs-admissions-copy .cs-button { margin-top: var(--cs-space-2); }
-.cs-faq { padding: var(--cs-space-5); border: 1px solid var(--cs-border); border-radius: var(--cs-radius-md); background: var(--cs-white); }
-.cs-faq h3 { margin: 0 0 var(--cs-space-3); font-size: var(--cs-text-xl); }
-.cs-faq details { border-top: 1px solid var(--cs-border); }
-.cs-faq summary { padding: var(--cs-space-3) 0; font-weight: 700; cursor: pointer; }
-.cs-faq details p { margin: 0 0 var(--cs-space-4); color: var(--cs-ink-soft); }
 .cs-inquiry { padding: var(--cs-space-5); border: 1px solid var(--cs-border); border-radius: var(--cs-radius-md); background: var(--cs-paper); }
 .cs-contact-card { padding: var(--cs-space-5); border: 1px solid var(--cs-border); border-radius: var(--cs-radius-md); background: var(--cs-white); }
 .cs-contact-card h2 { font-size: var(--cs-text-2xl); }
@@ -475,7 +469,7 @@ h1, h2, h3 { text-wrap: balance; }
   .cs-header-inner { width: calc(100% - var(--cs-space-4)); }
   .cs-brand { min-width: 0; max-width: calc(100% - 56px); font-size: var(--cs-text-xs); }
   .cs-wrap { width: calc(100% - var(--cs-space-4)); }
-  .cs-inquiry, .cs-faq, .cs-contact-card, .cs-faculty-card, .cs-feature-card { padding: var(--cs-space-4); }
+  .cs-inquiry, .cs-contact-card, .cs-faculty-card, .cs-feature-card { padding: var(--cs-space-4); }
   .cs-hero h1 { font-size: var(--cs-text-2xl); }
   .cs-hero-actions { align-items: stretch; flex-direction: column; }
   .cs-hero-actions .cs-button { width: 100%; }
