@@ -100,6 +100,21 @@
   const message = document.querySelector("#inquiry-message");
   const submit = document.querySelector("#inquiry-submit");
   if (form && message && submit) {
+    async function logSubmissionFailure(error) {
+      console.error("[application] Supabase submission failed:", error);
+      const response = error?.context;
+      if (response && typeof response.clone === "function") {
+        try {
+          const details = await response.clone().text();
+          console.error("[application] Supabase response:", response.status, details || response.statusText);
+          return;
+        } catch (readError) {
+          console.error("[application] Could not read Supabase error response:", readError);
+        }
+      }
+      if (error?.message) console.error("[application] Error message:", error.message);
+    }
+
     let isSubmitting = false;
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -174,7 +189,8 @@
         message.textContent = data?.emailSent === false ? lookup("successEmailPartial", language) : lookup("successSend", language);
         message.classList.add("is-success");
         form.reset();
-      } catch (_error) {
+      } catch (error) {
+        await logSubmissionFailure(error);
         message.textContent = lookup("errorSend", language);
         message.classList.add("is-error");
       } finally {
