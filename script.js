@@ -190,6 +190,47 @@
     }
   }
 
+  const butterfly = document.querySelector("[data-butterfly]");
+  if (butterfly) {
+    const butterflyMotionPreference = typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
+    let flapTimeoutId = 0;
+    const clearButterflyMotion = () => {
+      window.clearTimeout(flapTimeoutId);
+      butterfly.classList.remove("is-hovering", "is-flapping");
+    };
+    const triggerButterflyFlap = () => {
+      if (butterflyMotionPreference?.matches) return;
+      butterfly.classList.remove("is-flapping");
+      void butterfly.getBoundingClientRect();
+      butterfly.classList.add("is-flapping");
+      window.clearTimeout(flapTimeoutId);
+      flapTimeoutId = window.setTimeout(() => {
+        butterfly.classList.remove("is-flapping");
+      }, 2200);
+    };
+    butterfly.addEventListener("pointerenter", () => {
+      if (!butterflyMotionPreference?.matches) butterfly.classList.add("is-hovering");
+    });
+    butterfly.addEventListener("pointerleave", () => {
+      butterfly.classList.remove("is-hovering");
+    });
+    butterfly.addEventListener("pointercancel", () => {
+      butterfly.classList.remove("is-hovering");
+    });
+    butterfly.addEventListener("click", triggerButterflyFlap);
+    if (butterflyMotionPreference?.addEventListener) {
+      butterflyMotionPreference.addEventListener("change", (event) => {
+        if (event.matches) clearButterflyMotion();
+      });
+    } else if (butterflyMotionPreference?.addListener) {
+      butterflyMotionPreference.addListener((event) => {
+        if (event.matches) clearButterflyMotion();
+      });
+    }
+  }
+
   const studentPath = document.querySelector("[data-student-path]");
   if (studentPath) {
     const pathSteps = Array.from(studentPath.querySelectorAll("[data-path-step]"));

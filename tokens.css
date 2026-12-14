@@ -14,19 +14,25 @@
   --cs-brand-hover: #367D79;
   --cs-brand: var(--color-veranda-blue);
   --cs-accent: var(--color-cupid-pink);
-  --cs-accent-dark: #A33C56;
+  --cs-accent-dark: #8C2D46;
   --cs-white: #FFFFFF;
   --cs-ink: #102E32;
-  --cs-ink-soft: #354F51;
-  --cs-muted: #40595A;
-  --cs-on-dark-muted: #354F51;
+  --cs-ink-soft: #264043;
+  --cs-muted: #2F494B;
+  --cs-on-dark-muted: #264043;
   --cs-paper: var(--color-lychee);
   --cs-surface: var(--color-lychee);
   --cs-border: var(--color-sky-cloud);
-  --cs-danger: #A33C56;
-  --cs-success: #376E70;
+  --cs-danger: #8C2D46;
+  --cs-success: #26595B;
   --cs-focus: #102E32;
   --cs-shadow-card: 0 8px 24px rgb(16 46 50 / 12%);
+  --cs-glass-surface: color-mix(in srgb, var(--color-lychee) 84%, transparent);
+  --cs-glass-border: color-mix(in srgb, var(--cs-white) 76%, var(--color-sky-cloud));
+  --cs-glow-veranda: color-mix(in srgb, var(--color-veranda-blue) 34%, transparent);
+  --cs-glow-melon: color-mix(in srgb, var(--color-melon) 32%, transparent);
+  --cs-glow-cupid: color-mix(in srgb, var(--color-cupid-pink) 24%, transparent);
+  --cs-visual-butterfly: clamp(24rem, 42vw, 39rem);
 
   /* Cyrillic-capable system stacks */
   --cs-font-sans: Aptos, "Segoe UI", "Noto Sans", Arial, sans-serif;

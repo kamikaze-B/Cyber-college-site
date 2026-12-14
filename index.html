@@ -41,6 +41,68 @@
     </header>
 
     <main id="main">
+      <div class="cs-butterfly-stage" aria-hidden="true">
+        <svg class="cs-butterfly" data-butterfly viewBox="0 0 420 320" role="presentation" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="cs-wing-glass-top" x1="0" y1="0" x2="1" y2="1">
+              <stop class="cs-wing-stop-veranda" offset="0" stop-opacity=".68" />
+              <stop class="cs-wing-stop-lychee" offset=".48" stop-opacity=".76" />
+              <stop class="cs-wing-stop-cupid" offset="1" stop-opacity=".56" />
+            </linearGradient>
+            <linearGradient id="cs-wing-glass-bottom" x1="0" y1="0" x2="1" y2="1">
+              <stop class="cs-wing-stop-sky" offset="0" stop-opacity=".66" />
+              <stop class="cs-wing-stop-melon" offset=".52" stop-opacity=".64" />
+              <stop class="cs-wing-stop-veranda" offset="1" stop-opacity=".54" />
+            </linearGradient>
+            <linearGradient id="cs-wing-cell-cupid" x1="0" y1="0" x2="1" y2="1">
+              <stop class="cs-wing-stop-cupid" offset="0" stop-opacity=".54" />
+              <stop class="cs-wing-stop-lychee" offset="1" stop-opacity=".72" />
+            </linearGradient>
+            <linearGradient id="cs-wing-cell-veranda" x1="0" y1="0" x2="1" y2="1">
+              <stop class="cs-wing-stop-veranda" offset="0" stop-opacity=".56" />
+              <stop class="cs-wing-stop-sky" offset="1" stop-opacity=".64" />
+            </linearGradient>
+            <linearGradient id="cs-wing-cell-melon" x1="0" y1="0" x2="1" y2="1">
+              <stop class="cs-wing-stop-melon" offset="0" stop-opacity=".58" />
+              <stop class="cs-wing-stop-lychee" offset="1" stop-opacity=".72" />
+            </linearGradient>
+          </defs>
+          <g class="cs-butterfly-drift">
+            <g class="cs-butterfly-wing cs-butterfly-wing-left">
+              <path class="cs-wing-glass-top" d="M208 144C176 96 114 38 52 44 30 46 26 76 44 106c-8 16 0 40 24 52 42 18 100 14 140 4Z" />
+              <path class="cs-wing-glass-bottom" d="M208 162c-44 6-100 14-132 46-20 20-18 54 8 66 22 10 50-6 68-28 22-24 42-48 56-62Z" />
+              <path class="cs-wing-cell cs-wing-cell-cupid" d="M156 102c-34-30-74-48-100-44-10 8-4 30 16 46 30 0 58 0 84-2Z" />
+              <path class="cs-wing-cell cs-wing-cell-veranda" d="M196 146c-24-26-54-42-100-38-20 8-18 30 0 40 38 8 72 6 100-2Z" />
+              <path class="cs-wing-cell cs-wing-cell-melon" d="M86 112c-24 2-36 18-20 34 18 8 40 6 48-4-10-14-18-22-28-30Z" />
+              <path class="cs-wing-cell cs-wing-cell-melon" d="M190 176c-38 8-76 22-98 48-12 16-8 32 6 36 20 2 44-22 68-48 12-14 20-26 24-36Z" />
+              <path class="cs-wing-cell cs-wing-cell-veranda" d="M136 220c-22 14-40 30-44 44 14 4 32-8 46-26 6-8 4-14-2-18Z" />
+              <path class="cs-butterfly-wing-vein" d="M206 148c-40-32-90-74-154-90M204 154c-44-18-92-28-148-24M198 159c-44-1-86-1-120-7M134 94c-10 20-16 40-12 62M92 72c0 22-4 46-14 72M204 170c-42 14-84 38-120 86M204 176c-32 22-60 46-84 80M154 194c-20 8-38 12-60 12" />
+              <path class="cs-butterfly-glint" d="M56 64c26 6 50 18 72 34M84 128c22-4 44-4 68 2M92 238c14-20 34-36 60-48" />
+              <path class="cs-butterfly-sparkle" d="M72 78l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM114 226l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" />
+            </g>
+            <g transform="translate(420 0) scale(-1 1)">
+              <g class="cs-butterfly-wing cs-butterfly-wing-right">
+                <path class="cs-wing-glass-top" d="M208 144C176 96 114 38 52 44 30 46 26 76 44 106c-8 16 0 40 24 52 42 18 100 14 140 4Z" />
+                <path class="cs-wing-glass-bottom" d="M208 162c-44 6-100 14-132 46-20 20-18 54 8 66 22 10 50-6 68-28 22-24 42-48 56-62Z" />
+                <path class="cs-wing-cell cs-wing-cell-cupid" d="M156 102c-34-30-74-48-100-44-10 8-4 30 16 46 30 0 58 0 84-2Z" />
+                <path class="cs-wing-cell cs-wing-cell-veranda" d="M196 146c-24-26-54-42-100-38-20 8-18 30 0 40 38 8 72 6 100-2Z" />
+                <path class="cs-wing-cell cs-wing-cell-melon" d="M86 112c-24 2-36 18-20 34 18 8 40 6 48-4-10-14-18-22-28-30Z" />
+                <path class="cs-wing-cell cs-wing-cell-melon" d="M190 176c-38 8-76 22-98 48-12 16-8 32 6 36 20 2 44-22 68-48 12-14 20-26 24-36Z" />
+                <path class="cs-wing-cell cs-wing-cell-veranda" d="M136 220c-22 14-40 30-44 44 14 4 32-8 46-26 6-8 4-14-2-18Z" />
+                <path class="cs-butterfly-wing-vein" d="M206 148c-40-32-90-74-154-90M204 154c-44-18-92-28-148-24M198 159c-44-1-86-1-120-7M134 94c-10 20-16 40-12 62M92 72c0 22-4 46-14 72M204 170c-42 14-84 38-120 86M204 176c-32 22-60 46-84 80M154 194c-20 8-38 12-60 12" />
+                <path class="cs-butterfly-glint" d="M56 64c26 6 50 18 72 34M84 128c22-4 44-4 68 2M92 238c14-20 34-36 60-48" />
+                <path class="cs-butterfly-sparkle" d="M72 78l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM114 226l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" />
+              </g>
+            </g>
+            <path class="cs-butterfly-antenna" d="M207 122c-6-18-16-30-28-36m34 36c6-18 16-30 28-36" />
+            <circle class="cs-butterfly-body" cx="179" cy="86" r="2.2" />
+            <circle class="cs-butterfly-body" cx="241" cy="86" r="2.2" />
+            <circle class="cs-butterfly-body" cx="210" cy="126" r="5" />
+            <ellipse class="cs-butterfly-body" cx="210" cy="152" rx="6" ry="18" />
+            <path class="cs-butterfly-body" d="M210 168c-4.5 14-4 38 0 58 4-20 4.5-44 0-58Z" />
+          </g>
+        </svg>
+      </div>
       <div class="cs-view-screen" id="home" data-view="home">
       <section class="cs-hero" aria-labelledby="hero-title">
         <div class="cs-wrap cs-hero-grid">
@@ -58,28 +120,6 @@
           <figure class="cs-network-concept" aria-labelledby="network-title" aria-describedby="network-copy">
             <figcaption class="cs-network-heading">
               <div class="cs-network-copy"><p class="cs-eyebrow" data-i18n="networkEyebrow">Инженерная схема</p><h3 id="network-title" data-i18n="networkTitle">Defense in Depth: многоуровневая защита</h3><p id="network-copy" data-i18n="networkDescription">Упрощённая схема показывает, как устройство, узел проверки и защищённая сеть связаны между собой.</p></div>
-              <svg class="cs-butterfly" data-butterfly viewBox="0 0 180 120" role="presentation" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="cs-wing-glass-top" x1="0" y1="0" x2="1" y2="1"><stop class="cs-wing-stop-veranda" offset="0" stop-opacity=".72"/><stop class="cs-wing-stop-lychee" offset=".52" stop-opacity=".82"/><stop class="cs-wing-stop-cupid" offset="1" stop-opacity=".58"/></linearGradient>
-                  <linearGradient id="cs-wing-glass-bottom" x1="0" y1="0" x2="1" y2="1"><stop class="cs-wing-stop-sky" offset="0" stop-opacity=".7"/><stop class="cs-wing-stop-melon" offset=".55" stop-opacity=".68"/><stop class="cs-wing-stop-veranda" offset="1" stop-opacity=".56"/></linearGradient>
-                </defs>
-                <g class="cs-butterfly-drift">
-                  <g class="cs-butterfly-wing-left">
-                    <path class="cs-wing-glass-top" d="M90 62C74 38 48 10 25 9 7 8 2 25 13 42c13 20 40 23 77 20Z"/>
-                    <path class="cs-wing-glass-bottom" d="M90 62C62 65 32 69 22 88c-8 15 4 27 19 21 20-7 36-28 49-47Z"/>
-                    <path class="cs-butterfly-wing-vein" d="M88 61C65 45 43 26 13 18M84 63C58 63 39 70 24 87M45 18c7 13 9 24 8 38M31 82c15-4 26-9 36-18"/>
-                    <path class="cs-butterfly-glint" d="M20 20c18 4 31 15 41 28M29 91c12-8 23-15 35-20"/>
-                  </g>
-                  <g transform="translate(180 0) scale(-1 1)"><g class="cs-butterfly-wing-right">
-                    <path class="cs-wing-glass-top" d="M90 62C74 38 48 10 25 9 7 8 2 25 13 42c13 20 40 23 77 20Z"/>
-                    <path class="cs-wing-glass-bottom" d="M90 62C62 65 32 69 22 88c-8 15 4 27 19 21 20-7 36-28 49-47Z"/>
-                    <path class="cs-butterfly-wing-vein" d="M88 61C65 45 43 26 13 18M84 63C58 63 39 70 24 87M45 18c7 13 9 24 8 38M31 82c15-4 26-9 36-18"/>
-                    <path class="cs-butterfly-glint" d="M20 20c18 4 31 15 41 28M29 91c12-8 23-15 35-20"/>
-                  </g></g>
-                  <path class="cs-butterfly-antenna" d="M90 52c-5 8-5 25 0 39 5-14 5-31 0-39Zm-2 4c-8-13-15-19-22-23m24 23c8-13 15-19 22-23"/>
-                  <circle class="cs-butterfly-body" cx="90" cy="51" r="3"/>
-                </g>
-              </svg>
             </figcaption>
             <div class="cs-network-surface" data-network-diagram role="img" aria-label="Схема сетевого соединения с узлом проверки и контурами защиты" data-i18n-aria="networkDiagramLabel">
               <svg class="cs-network-visual" viewBox="0 0 720 360" aria-hidden="true" focusable="false">
