@@ -98,6 +98,39 @@
     });
   }
 
+  const networkDiagram = document.querySelector("[data-network-diagram]");
+  if (networkDiagram) {
+    const networkVisual = networkDiagram.querySelector(".cs-network-visual");
+    const networkMotionPreference = typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
+    if (networkVisual) {
+      const resetNetworkVisual = () => {
+        networkVisual.style.removeProperty("--network-dx");
+        networkVisual.style.removeProperty("--network-dy");
+      };
+      networkDiagram.addEventListener("pointermove", (event) => {
+        if (networkMotionPreference?.matches || event.pointerType === "touch") return;
+        const bounds = networkDiagram.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        const dx = ((event.clientX - bounds.left) / bounds.width - 0.5) * 1.5;
+        const dy = ((event.clientY - bounds.top) / bounds.height - 0.5) * 1.5;
+        networkVisual.style.setProperty("--network-dx", `${dx.toFixed(2)}px`);
+        networkVisual.style.setProperty("--network-dy", `${dy.toFixed(2)}px`);
+      });
+      networkDiagram.addEventListener("pointerleave", resetNetworkVisual);
+      if (networkMotionPreference?.addEventListener) {
+        networkMotionPreference.addEventListener("change", (event) => {
+          if (event.matches) resetNetworkVisual();
+        });
+      } else if (networkMotionPreference?.addListener) {
+        networkMotionPreference.addListener((event) => {
+          if (event.matches) resetNetworkVisual();
+        });
+      }
+    }
+  }
+
   const journey = document.querySelector("#admission-journey");
   if (journey) {
     const journeyTabs = Array.from(journey.querySelectorAll("[data-journey-tab]"));

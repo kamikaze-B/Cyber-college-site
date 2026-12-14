@@ -79,6 +79,24 @@
             <article class="cs-detail-card"><p class="cs-eyebrow" data-i18n="learningEyebrow">Формат и результаты</p><h3 data-i18n="learningTitle">От разбора сценария к учебной работе</h3><p data-i18n="learningCopy">Студенты разбирают учебные сценарии, работают с сетями, операционными системами и кодом, выполняют лабораторные и другие учебные задания. Работы оцениваются по 100-балльной системе.</p><p data-i18n="submissionCopy">Результат сдают обязательной ссылкой с адресом, начинающимся на http:// или https://; к ней можно добавить комментарий. Загрузка файлов в кабинете не предусмотрена.</p></article>
             <article class="cs-detail-card"><p class="cs-eyebrow" data-i18n="fitEyebrow">Кому подойдёт</p><h3 data-i18n="fitTitle">Интерес к тому, как устроены системы</h3><p data-i18n="fitIntro">Направление может подойти тем, кто:</p><ul><li data-i18n="fitItem1">любит разбираться в компьютерах, сетях и программном обеспечении;</li><li data-i18n="fitItem2">предпочитает искать причину проблемы по шагам и проверять гипотезы;</li><li data-i18n="fitItem3">готов регулярно выполнять практические задания и документировать результат.</li></ul><p data-i18n="fitNoExperience">Начать можно без предварительного опыта в IT: программа начинается с основ.</p></article>
           </div>
+          <figure class="cs-network-concept" aria-labelledby="network-title" aria-describedby="network-copy">
+            <figcaption class="cs-network-heading"><p class="cs-eyebrow" data-i18n="networkEyebrow">Инженерная схема</p><h3 id="network-title" data-i18n="networkTitle">Defense in Depth: многоуровневая защита</h3><p id="network-copy" data-i18n="networkDescription">Упрощённая схема показывает, как устройство, узел проверки и защищённая сеть связаны между собой.</p></figcaption>
+            <div class="cs-network-surface" data-network-diagram role="img" aria-label="Схема сетевого соединения с узлом проверки и контурами защиты" data-i18n-aria="networkDiagramLabel">
+              <svg class="cs-network-visual" viewBox="0 0 720 360" aria-hidden="true" focusable="false">
+                <path class="cs-network-link" d="M90 180H360M360 180H620M620 180 545 95M620 180 545 265" />
+                <path class="cs-network-branch" d="M545 95V265M545 95H640M545 265H640" />
+                <circle class="cs-defense-ring cs-defense-ring-outer" cx="360" cy="180" r="112" />
+                <circle class="cs-defense-ring cs-defense-ring-mid" cx="360" cy="180" r="84" />
+                <circle class="cs-defense-ring cs-defense-ring-inner" cx="360" cy="180" r="57" />
+                <g class="cs-net-node cs-net-device"><circle class="cs-net-halo" cx="90" cy="180" r="28" /><circle class="cs-net-point" cx="90" cy="180" r="10" /></g>
+                <g class="cs-net-node cs-net-server"><circle class="cs-net-halo" cx="545" cy="95" r="22" /><circle class="cs-net-point" cx="545" cy="95" r="8" /><circle class="cs-net-halo" cx="545" cy="265" r="22" /><circle class="cs-net-point" cx="545" cy="265" r="8" /><circle class="cs-net-halo" cx="640" cy="95" r="22" /><circle class="cs-net-point" cx="640" cy="95" r="8" /><circle class="cs-net-halo" cx="640" cy="265" r="22" /><circle class="cs-net-point" cx="640" cy="265" r="8" /></g>
+                <g class="cs-net-gateway"><rect x="330" y="150" width="60" height="60" rx="8" /><path d="M348 178v-7a12 12 0 0 1 24 0v7m-27 0h30v20h-30z" /></g>
+                <circle class="cs-network-check-ring" cx="360" cy="180" r="11" />
+                <circle class="cs-network-packet" r="5"><animateMotion dur="8s" repeatCount="indefinite" path="M90 180H360L620 180" /></circle>
+              </svg>
+              <div class="cs-network-legend" aria-hidden="true"><span data-i18n="networkDevice">Устройство</span><span data-i18n="networkGateway">Узел проверки</span><span data-i18n="networkProtected">Защищённая сеть</span></div>
+            </div>
+          </figure>
           <div class="cs-security-tools">
             <p class="cs-eyebrow" data-i18n="securityEyebrow">Цифровая безопасность</p>
             <h3 data-i18n="securityTitle">Базовые привычки защиты</h3>
