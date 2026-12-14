@@ -4,6 +4,36 @@
   const client = configured && window.supabase ? window.supabase.createClient(config.url, config.anonKey) : null;
   window.cyberShieldAuth = { client, configured };
 
+  if (config.turnstileSiteKey && !window.turnstile) {
+    const turnstileScript = document.createElement("script");
+    turnstileScript.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    turnstileScript.defer = true;
+    document.head.appendChild(turnstileScript);
+  }
+
+  window.cyberShieldAuth.mountTurnstile = function mountTurnstile(container, onChange) {
+    if (!container || !config.turnstileSiteKey) return Promise.resolve(false);
+    return new Promise((resolve) => {
+      const startedAt = Date.now();
+      const tryRender = () => {
+        if (window.turnstile) {
+          const widgetId = window.turnstile.render(container, {
+            sitekey: config.turnstileSiteKey,
+            callback: (token) => onChange(token),
+            "expired-callback": () => onChange(""),
+            "error-callback": () => onChange("")
+          });
+          container.dataset.widgetId = widgetId;
+          resolve(true);
+          return;
+        }
+        if (Date.now() - startedAt >= 10000) { resolve(false); return; }
+        window.setTimeout(tryRender, 100);
+      };
+      tryRender();
+    });
+  };
+
   const guestLinks = document.querySelectorAll("[data-auth-guest]");
   const userLinks = document.querySelectorAll("[data-auth-user]");
   async function syncNavigation() {
@@ -37,6 +67,7 @@
   document.querySelectorAll("[data-toggle-password]").forEach((button) => {
     button.addEventListener("click", () => {
       const input = document.getElementById(button.dataset.togglePassword);
+      if (!input) return;
       const visible = input.type === "text";
       input.type = visible ? "password" : "text";
       button.textContent = visible ? "Show" : "Hide";
@@ -45,7 +76,10 @@
   });
 
   window.requireAuth = async function requireAuth() {
-    if (!client) return null;
+    if (!client) {
+      window.location.replace("login.html?next=profile.html");
+      return null;
+    }
     const { data } = await client.auth.getUser();
     if (!data.user) { window.location.href = "login.html?next=profile.html"; return null; }
     if (!data.user.email_confirmed_at) { window.location.href = "verify.html"; return null; }
