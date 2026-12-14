@@ -4,6 +4,11 @@
   const client = configured && window.supabase ? window.supabase.createClient(config.url, config.anonKey) : null;
   window.cyberShieldAuth = { client, configured };
 
+  window.cyberShieldAuth.getSafeNextPath = function getSafeNextPath(value) {
+    if (typeof value !== "string" || !value || value.startsWith("//") || /^[a-z][a-z\d+.-]*:/i.test(value)) return "profile.html";
+    return value.replace(/^\/+/, "") || "profile.html";
+  };
+
   if (config.turnstileSiteKey && !window.turnstile) {
     const turnstileScript = document.createElement("script");
     turnstileScript.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -83,6 +88,15 @@
     const { data } = await client.auth.getUser();
     if (!data.user) { window.location.href = "login.html?next=profile.html"; return null; }
     if (!data.user.email_confirmed_at) { window.location.href = "verify.html"; return null; }
+    const { data: mfaAccess, error: mfaError } = await client
+      .from("email_mfa_access")
+      .select("verified_until")
+      .eq("user_id", data.user.id)
+      .maybeSingle();
+    if (mfaError || !mfaAccess || Date.parse(mfaAccess.verified_until) <= Date.now()) {
+      window.location.replace(`mfa.html?next=${encodeURIComponent(window.cyberShieldAuth.getSafeNextPath(window.location.pathname.split("/").pop()))}`);
+      return null;
+    }
     return data.user;
   };
 })();

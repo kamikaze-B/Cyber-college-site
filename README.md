@@ -13,6 +13,7 @@ Serve this folder from a local web server (for example, VS Code Live Server). Op
 5. Configure a custom SMTP provider in Supabase Auth settings. Without SMTP, email delivery may be limited to Supabase's development email service.
 6. Configure the Supabase email confirmation template to display the six-digit `{{ .Token }}` value. The verification page uses Supabase's `verifyOtp` flow; Supabase generates, expires, rate-limits, and consumes the code.
 7. Configure Cloudflare Turnstile in Supabase Auth CAPTCHA settings with the same public site key from `supabase-config.js`. The login and registration forms render the widget and pass its short-lived token as `captchaToken`; the Turnstile secret key must stay in Supabase/Cloudflare server configuration and must never be added to this repository. A site key that is invalid for the current hostname will produce a Cloudflare widget error and block the auth request.
+8. Apply `supabase/migrations/202612140001_email_mfa.sql` to the project. Deploy both Edge Functions from `supabase/functions/`.
 
 ## Test the flow
 
@@ -25,6 +26,7 @@ Serve this folder from a local web server (for example, VS Code Live Server). Op
 - Test password recovery from `reset.html` and set a new strong password through `update-password.html`.
 - Test the responsive navigation, expandable Security cards, and local password checker. Use fictional passwords in the public checker.
 - Serve the folder with `python -m http.server 8000`, open `tests/auth-tests.html`, and confirm every test is marked `PASS`.
+- Open `tests/mfa-tests.html` and confirm the successful, wrong, expired, and reused-code tests are marked `PASS`. For the real integration, use a test account and verify that profile access is denied before `/mfa.html`, then allowed only after the code is accepted.
 
 ## Deployment through GitHub and Cloudflare
 
@@ -54,4 +56,15 @@ and personal data protection.
 
 ## Authentication scope and MFA note
 
-The six-digit code on `verify.html` is Supabase email **address confirmation** after registration. It is not a second factor after a successful password login. The current static client architecture does not implement secure email-based post-password MFA: doing so would require a server-controlled challenge, expiry, attempt limit, and trusted delivery path (for example a Supabase Edge Function plus a server-side data store). Do not describe the current email confirmation flow as MFA. Supabase's native MFA factors (such as TOTP) should be enabled and enforced from a trusted application policy before claiming full MFA support.
+The six-digit code on `verify.html` is Supabase email **address confirmation** after registration. The password-login flow now uses a separate server-controlled email challenge at `mfa.html`. It generates a code in `email-mfa-start`, stores only an HMAC hash, expires after five minutes, allows five attempts, rate-limits sends to five per hour with a 30-second cooldown, and consumes the code atomically in `email-mfa-verify`. The browser stores only a challenge ID in `sessionStorage`, never the OTP. Protected tables must include `public.has_email_mfa_access()` in their RLS policies; a frontend redirect alone is not authorization.
+
+This custom email challenge is an application-level second step, not Supabase's native AAL2 MFA factor. Supabase's native MFA currently supports TOTP and phone factors. If formal AAL2 enforcement is required, add the native TOTP flow and require `aal2` in the protected-data policies.
+
+### Edge Function and email setup
+
+1. In Supabase SQL Editor, apply `supabase/migrations/202612140001_email_mfa.sql`.
+2. In Resend (or an equivalent transactional email provider), verify the sending domain and create an API key.
+3. In Supabase **Edge Functions → Secrets**, set `RESEND_API_KEY`, `MFA_EMAIL_FROM`, `OTP_HASH_SECRET` (a long random value), and `ALLOWED_ORIGIN` (the exact HTTPS site origin). Supabase provides the project URL and server key to Edge Functions; never copy the server key into browser files.
+4. Deploy `email-mfa-start` and `email-mfa-verify` with the Supabase CLI. Do not use `--no-verify-jwt` for these functions; they require the user's `Authorization` JWT.
+5. Enable the Email provider, confirm the site URL/redirect URLs, and configure Turnstile CAPTCHA in Supabase Auth. The existing Turnstile public key must be valid for the deployed hostname; replace it in `supabase-config.js` if Cloudflare reports error `110200`.
+6. Add `public.has_email_mfa_access()` to RLS policies for every private table. Without that policy, an authenticated AAL1 session could still query data directly even if the UI shows the MFA screen.
