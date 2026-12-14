@@ -12,6 +12,7 @@ Serve this folder from a local web server (for example, VS Code Live Server). Op
 4. Set the Site URL and redirect URLs to the deployed origin plus `/verify.html`, `/update-password.html`, and `/profile.html` as needed.
 5. Configure a custom SMTP provider in Supabase Auth settings. Without SMTP, email delivery may be limited to Supabase's development email service.
 6. Configure the Supabase email confirmation template to display the six-digit `{{ .Token }}` value. The verification page uses Supabase's `verifyOtp` flow; Supabase generates, expires, rate-limits, and consumes the code.
+7. Configure Cloudflare Turnstile in Supabase Auth CAPTCHA settings with the same public site key from `supabase-config.js`. The login and registration forms render the widget and pass its short-lived token as `captchaToken`; the Turnstile secret key must stay in Supabase/Cloudflare server configuration and must never be added to this repository. A site key that is invalid for the current hostname will produce a Cloudflare widget error and block the auth request.
 
 ## Test the flow
 
@@ -20,8 +21,10 @@ Serve this folder from a local web server (for example, VS Code Live Server). Op
 - Use the six-digit code from the email once, then confirm that an incorrect or expired code is rejected.
 - Sign out and sign back in with the same email/password without repeating registration verification.
 - Open `profile.html` while signed out and confirm it redirects to `login.html`.
+- Open `profile.html` with Supabase unavailable and confirm it also redirects to `login.html` (protected pages fail closed).
 - Test password recovery from `reset.html` and set a new strong password through `update-password.html`.
 - Test the responsive navigation, expandable Security cards, and local password checker. Use fictional passwords in the public checker.
+- Serve the folder with `python -m http.server 8000`, open `tests/auth-tests.html`, and confirm every test is marked `PASS`.
 
 ## Deployment through GitHub and Cloudflare
 
@@ -48,3 +51,7 @@ and personal data protection.
 - Supabase Authentication
 - Cloudflare Turnstile
 - Git version control
+
+## Authentication scope and MFA note
+
+The six-digit code on `verify.html` is Supabase email **address confirmation** after registration. It is not a second factor after a successful password login. The current static client architecture does not implement secure email-based post-password MFA: doing so would require a server-controlled challenge, expiry, attempt limit, and trusted delivery path (for example a Supabase Edge Function plus a server-side data store). Do not describe the current email confirmation flow as MFA. Supabase's native MFA factors (such as TOTP) should be enabled and enforced from a trusted application policy before claiming full MFA support.

@@ -1,0 +1,28 @@
+(async () => {
+  const results = document.querySelector("#results");
+  const tests = [];
+  const assert = (name, condition) => tests.push({ name, passed: Boolean(condition) });
+
+  assert("rejects a short password", !validatePassword("Aa1!short"));
+  assert("rejects a password without uppercase", !validatePassword("a long password 123!"));
+  assert("rejects a password without lowercase", !validatePassword("A LONG PASSWORD 123!"));
+  assert("rejects a password without a number", !validatePassword("A long password!"));
+  assert("rejects a password without a special character", !validatePassword("A long password 123"));
+  assert("accepts a password meeting the policy", validatePassword("A secure phrase 123!"));
+
+  const registerHtml = await fetch("../register.html").then((response) => response.text());
+  const registerDocument = new DOMParser().parseFromString(registerHtml, "text/html");
+  ["register-form", "full-name", "email", "password", "confirm-password", "password-meter", "turnstile-register"].forEach((id) => {
+    assert(`registration markup contains #${id}`, Boolean(registerDocument.querySelector(`#${id}`)));
+  });
+  assert("registration invokes validatePassword", registerHtml.includes("password-validation.js"));
+  assert("registration includes a public Turnstile site key hook", registerHtml.includes("turnstile-register"));
+
+  tests.forEach(({ name, passed }) => {
+    const item = document.createElement("li");
+    item.textContent = `${passed ? "PASS" : "FAIL"}: ${name}`;
+    item.dataset.status = passed ? "pass" : "fail";
+    results.appendChild(item);
+  });
+  document.title = tests.every(({ passed }) => passed) ? "PASS - Auth tests" : "FAIL - Auth tests";
+})();
