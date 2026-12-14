@@ -39,6 +39,20 @@
     });
   };
 
+  window.cyberShieldAuth.resetTurnstile = function resetTurnstile(container) {
+    const widgetId = container?.dataset.widgetId;
+    if (widgetId && window.turnstile) window.turnstile.reset(widgetId);
+  };
+
+  window.cyberShieldAuth.describeAuthError = function describeAuthError(error, fallback) {
+    const code = error?.code || error?.name || "";
+    if (code === "captcha_failed") return "The security check was rejected by Supabase. Verify the Turnstile secret and site key match in Supabase Auth settings.";
+    if (code === "redirect_not_allowed") return "The recovery redirect is not allowlisted in Supabase Auth URL Configuration.";
+    if (code === "email_address_invalid") return "This email address cannot receive mail from the configured provider.";
+    if (code === "over_request_rate_limit" || code === "over_email_send_rate_limit") return "Too many requests. Wait a few minutes and try again.";
+    return fallback;
+  };
+
   const guestLinks = document.querySelectorAll("[data-auth-guest]");
   const userLinks = document.querySelectorAll("[data-auth-user]");
   async function syncNavigation() {
