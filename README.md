@@ -68,3 +68,7 @@ This custom email challenge is an application-level second step, not Supabase's 
 4. Deploy `email-mfa-start` and `email-mfa-verify` with the Supabase CLI. Do not use `--no-verify-jwt` for these functions; they require the user's `Authorization` JWT.
 5. Enable the Email provider, confirm the site URL/redirect URLs, and configure Turnstile CAPTCHA in Supabase Auth. The existing Turnstile public key must be valid for the deployed hostname; replace it in `supabase-config.js` if Cloudflare reports error `110200`.
 6. Add `public.has_email_mfa_access()` to RLS policies for every private table. Without that policy, an authenticated AAL1 session could still query data directly even if the UI shows the MFA screen.
+
+### Release parity check
+
+Before publishing, verify that the deployed static assets include the latest authentication fixes. In particular, `register.js`, `reset.js`, `verify.js`, and `auth.js` must be from the same revision as the local checkout. `signUp`, `resetPasswordForEmail`, and verification-code resend must pass the short-lived Turnstile `captchaToken`; otherwise Supabase Auth rejects the request when CAPTCHA is enabled. Compare the deployed asset contents or deployment source revision with `git rev-parse HEAD` after every publish.
