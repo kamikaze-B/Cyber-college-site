@@ -1,24 +1,32 @@
-﻿/* Cyber Security design tokens. Reference layer for new UI; styles.css is not modified. */
+/* Cyber Security design tokens shared by the public site and account screens. */
 :root {
   color-scheme: light;
 
-  /* Brand and surfaces */
-  --cs-brand-deep: #101D1B;
-  --cs-brand: #225D4E;
-  --cs-accent: #D6F36B;
-  --cs-accent-dark: #A9C941;
+  /* Source palette from the approved visual reference */
+  --color-veranda-blue: #6BB1AD;
+  --color-sky-cloud: #A7BCBD;
+  --color-lychee: #EDECDB;
+  --color-melon: #E5A9A9;
+  --color-cupid-pink: #E6748E;
+
+  /* Contrast and interaction shades derived from the source palette */
+  --cs-brand-deep: #102E32;
+  --cs-brand-hover: #367D79;
+  --cs-brand: var(--color-veranda-blue);
+  --cs-accent: var(--color-cupid-pink);
+  --cs-accent-dark: #A33C56;
   --cs-white: #FFFFFF;
-  --cs-ink: #172522;
-  --cs-ink-soft: #31413C;
-  --cs-muted: #65736D;
-  --cs-on-dark-muted: #D6E0D8;
-  --cs-paper: #F6F6F0;
-  --cs-surface: #FFFEFA;
-  --cs-border: #DCE1D8;
-  --cs-danger: #A12B24;
-  --cs-success: #1F6B45;
-  --cs-focus: #225D4E;
-  --cs-shadow-card: 0 8px 24px rgb(16 29 27 / 7%);
+  --cs-ink: #102E32;
+  --cs-ink-soft: #354F51;
+  --cs-muted: #40595A;
+  --cs-on-dark-muted: #354F51;
+  --cs-paper: var(--color-lychee);
+  --cs-surface: var(--color-lychee);
+  --cs-border: var(--color-sky-cloud);
+  --cs-danger: #A33C56;
+  --cs-success: #376E70;
+  --cs-focus: #102E32;
+  --cs-shadow-card: 0 8px 24px rgb(16 46 50 / 12%);
 
   /* Cyrillic-capable system stacks */
   --cs-font-sans: Aptos, "Segoe UI", "Noto Sans", Arial, sans-serif;
