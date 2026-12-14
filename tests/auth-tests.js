@@ -18,15 +18,20 @@
   assert("registration invokes validatePassword", registerHtml.includes("password-validation.js"));
   assert("registration includes a public Turnstile site key hook", registerHtml.includes("turnstile-register"));
 
-  const [resetHtml, resetSource, registerSource] = await Promise.all([
+  const [resetHtml, resetSource, registerSource, verifyHtml, verifySource] = await Promise.all([
     fetch("../reset.html").then((response) => response.text()),
     fetch("../reset.js").then((response) => response.text()),
-    fetch("../register.js").then((response) => response.text())
+    fetch("../register.js").then((response) => response.text()),
+    fetch("../verify.html").then((response) => response.text()),
+    fetch("../verify.js").then((response) => response.text())
   ]);
   assert("password reset markup contains a Turnstile hook", resetHtml.includes("turnstile-reset"));
   assert("password reset passes captchaToken", resetSource.includes("captchaToken"));
   assert("registration passes captchaToken directly to signUp", registerSource.includes("captchaToken: captchaToken || undefined"));
   assert("auth errors have a CAPTCHA diagnostic", (await fetch("../auth.js").then((response) => response.text())).includes("captcha_failed"));
+  assert("email verification has a Turnstile hook", verifyHtml.includes("turnstile-verify"));
+  assert("resend uses signup confirmation, not passwordless login", verifySource.includes('auth.resend({') && verifySource.includes('type: "signup"') && !verifySource.includes("signInWithOtp"));
+  assert("resend passes captchaToken", verifySource.includes("captchaToken: captchaToken || undefined"));
 
   tests.forEach(({ name, passed }) => {
     const item = document.createElement("li");
