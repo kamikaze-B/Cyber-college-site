@@ -30,3 +30,21 @@ Commit the site without secrets and push it to GitHub. Create a Cloudflare Pages
 ## Security notes
 
 Passwords are handled only by Supabase Auth and are never written to localStorage, sessionStorage, logs, or custom profile fields. The public checker analyzes input in the browser only. The profile page uses the Supabase session and user object; frontend redirects improve UX, while Supabase remains responsible for authentication and authorization. No email delivery or external configuration is claimed until the owner tests it with their own Supabase and SMTP settings.
+## Security
+
+The project focuses on secure user authentication
+and personal data protection.
+
+### Security requirements
+
+- Strong password policy.
+- Two-factor authentication.
+- Protection against automated login attempts.
+- Secure password recovery.
+- Protection of sensitive configuration files.
+
+### Security technologies
+
+- Supabase Authentication
+- Cloudflare Turnstile
+- Git version control
