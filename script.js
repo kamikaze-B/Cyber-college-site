@@ -4,6 +4,7 @@
   const dictionaries = window.CYBER_TRANSLATIONS || {};
   const supportedLanguages = ["ru", "en"];
   const languageButtons = document.querySelectorAll("[data-language]");
+  let refreshJourneyLanguage = () => {};
   const safeStoredLanguage = () => {
     try {
       const saved = window.localStorage.getItem("cyber-security-language");
@@ -35,6 +36,7 @@
     if (description && meta.description) description.setAttribute("content", meta.description);
     languageButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.language === language)));
     try { window.localStorage.setItem("cyber-security-language", language); } catch (_error) { /* Storage is optional. */ }
+    refreshJourneyLanguage();
   }
 
   window.CyberI18n = { setLanguage, getLanguage, text: (key, language = getLanguage()) => lookup(key, language) };
@@ -94,6 +96,123 @@
       checkerFeedback.textContent = lookup("checkerStart", getLanguage());
       checker.focus();
     });
+  }
+
+  const journey = document.querySelector("#admission-journey");
+  if (journey) {
+    const journeyTabs = Array.from(journey.querySelectorAll("[data-journey-tab]"));
+    const journeyScenes = Array.from(journey.querySelectorAll("[data-journey-scene]"));
+    const journeyTitle = journey.querySelector("#journey-scene-title");
+    const journeyCopy = journey.querySelector("#journey-scene-copy");
+    const journeyCurrentStep = journey.querySelector("#journey-current-step");
+    const journeyPanel = journey.querySelector("#journey-panel");
+    const journeyProgress = journey.querySelector(".cs-journey-progress");
+    const journeyProgressFill = journeyProgress?.querySelector("span");
+    const journeyPrevious = journey.querySelector("[data-journey-prev]");
+    const journeyNext = journey.querySelector("[data-journey-next]");
+    const journeyToggle = journey.querySelector("[data-journey-toggle]");
+    const reducedMotion = typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
+
+    if (journeyTabs.length === 5 && journeyScenes.length === 5 && journeyTitle && journeyCopy &&
+        journeyCurrentStep && journeyPanel && journeyProgress && journeyProgressFill &&
+        journeyPrevious && journeyNext && journeyToggle) {
+      const duration = 5000;
+      let currentStep = 0;
+      let timer = null;
+      let manuallyPaused = false;
+      let hoverPaused = false;
+      let focusPaused = false;
+
+      function updateJourneyLabels() {
+        journeyToggle.textContent = reducedMotion?.matches
+          ? lookup("journeyReducedMotion", getLanguage())
+          : lookup(manuallyPaused ? "journeyContinue" : "journeyPause", getLanguage());
+        journeyToggle.disabled = Boolean(reducedMotion?.matches);
+        journeyToggle.setAttribute("aria-pressed", String(manuallyPaused));
+      }
+
+      function canAutoplay() {
+        const explicitKeyboardResume = document.activeElement === journeyToggle && !manuallyPaused;
+        return !manuallyPaused && !hoverPaused && (!focusPaused || explicitKeyboardResume) && !reducedMotion?.matches;
+      }
+
+      function syncPlayback() {
+        if (timer !== null) window.clearTimeout(timer);
+        timer = null;
+        journeyProgressFill.classList.remove("is-running");
+        if (!canAutoplay()) return;
+        // Restart the CSS progress animation with the next interval.
+        void journeyProgressFill.offsetWidth;
+        journeyProgressFill.classList.add("is-running");
+        timer = window.setTimeout(() => setJourneyStep((currentStep + 1) % journeyTabs.length), duration);
+      }
+
+      function setJourneyStep(step) {
+        currentStep = (step + journeyTabs.length) % journeyTabs.length;
+        const sceneTitleKey = `journeyScene${currentStep + 1}Title`;
+        const sceneCopyKey = `journeyScene${currentStep + 1}Copy`;
+        journeyTitle.textContent = lookup(sceneTitleKey, getLanguage());
+        journeyCopy.textContent = lookup(sceneCopyKey, getLanguage());
+        journeyCurrentStep.textContent = String(currentStep + 1);
+        journeyProgress.setAttribute("aria-valuenow", String(currentStep + 1));
+        journeyTabs.forEach((tab, index) => {
+          const isCurrent = index === currentStep;
+          tab.setAttribute("aria-selected", String(isCurrent));
+          tab.tabIndex = isCurrent ? 0 : -1;
+          if (isCurrent) journeyPanel.setAttribute("aria-labelledby", tab.id);
+        });
+        journeyScenes.forEach((scene, index) => scene.classList.toggle("is-active", index === currentStep));
+        syncPlayback();
+      }
+
+      journeyTabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => setJourneyStep(index));
+        tab.addEventListener("keydown", (event) => {
+          let destination = null;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") destination = (currentStep + 1) % journeyTabs.length;
+          if (event.key === "ArrowLeft" || event.key === "ArrowUp") destination = (currentStep + journeyTabs.length - 1) % journeyTabs.length;
+          if (event.key === "Home") destination = 0;
+          if (event.key === "End") destination = journeyTabs.length - 1;
+          if (destination === null) return;
+          event.preventDefault();
+          setJourneyStep(destination);
+          journeyTabs[destination]?.focus();
+        });
+      });
+      journeyPrevious.addEventListener("click", () => setJourneyStep(currentStep - 1));
+      journeyNext.addEventListener("click", () => setJourneyStep(currentStep + 1));
+      journeyToggle.addEventListener("click", () => {
+        manuallyPaused = !manuallyPaused;
+        updateJourneyLabels();
+        syncPlayback();
+      });
+      journey.addEventListener("mouseenter", () => { hoverPaused = true; syncPlayback(); });
+      journey.addEventListener("mouseleave", () => { hoverPaused = false; syncPlayback(); });
+      journey.addEventListener("focusin", () => { focusPaused = true; syncPlayback(); });
+      journey.addEventListener("focusout", (event) => {
+        if (event.relatedTarget instanceof Node && journey.contains(event.relatedTarget)) return;
+        focusPaused = false;
+        syncPlayback();
+      });
+      if (reducedMotion?.addEventListener) reducedMotion.addEventListener("change", () => {
+        updateJourneyLabels();
+        syncPlayback();
+      });
+      else if (reducedMotion?.addListener) reducedMotion.addListener(() => {
+        updateJourneyLabels();
+        syncPlayback();
+      });
+
+      refreshJourneyLanguage = () => {
+        updateJourneyLabels();
+        journeyTitle.textContent = lookup(`journeyScene${currentStep + 1}Title`, getLanguage());
+        journeyCopy.textContent = lookup(`journeyScene${currentStep + 1}Copy`, getLanguage());
+      };
+      setJourneyStep(0);
+      refreshJourneyLanguage();
+    }
   }
 
   const form = document.querySelector("#inquiry-form");

@@ -139,7 +139,47 @@
       <section class="cs-section" id="admissions" aria-labelledby="admissions-title">
         <div class="cs-wrap cs-admissions-grid">
           <div class="cs-admissions-copy"><p class="cs-eyebrow" data-i18n="admissionsEyebrow">Поступление</p><h2 id="admissions-title" data-i18n="admissionsTitle">Обсудите следующий шаг</h2><p data-i18n="admissionsCopy">Направление подходит выпускникам 9, 10 и 11 классов, новичкам в IT и тем, кому важна безопасность систем. Начать можно с нуля при интересе к технологиям.</p><p data-i18n="admissionsContact">Оставьте заявку на консультацию, чтобы обсудить поступление с приёмной комиссией.</p><a class="cs-button cs-button-dark" href="#inquiry" data-i18n="admissionsCta">Обсудить поступление</a></div>
-          <div class="cs-admissions-process"><h3 data-i18n="journeyTitle">Путь от заявки к обучению</h3><ol><li data-i18n="journey1">Отправьте заявку на сайте, выбрав цель обращения.</li><li data-i18n="journey2">Обсудите поступление с приёмной комиссией; уточните требования и дальнейшие шаги.</li><li data-i18n="journey3">После зачисления администратор создаёт аккаунт и назначает роль.</li><li data-i18n="journey4">Войдите в кабинет: студент работает с материалами и заданиями; преподаватель ведёт назначенные дисциплины и проверяет сдачи; администратор управляет доступом и заявками.</li><li data-i18n="journey5">В кабинете студент сдаёт задания ссылкой, получает результаты проверки и видит учебные уведомления.</li></ol></div>
+          <div class="cs-journey" id="admission-journey" aria-label="Путь от заявки к обучению" data-i18n-aria="journeyTitle">
+            <div class="cs-journey-heading"><p class="cs-eyebrow" data-i18n="journeyEyebrow">Путь абитуриента</p><h3 data-i18n="journeyTitle">Путь от заявки к обучению</h3></div>
+            <div class="cs-journey-scene" aria-hidden="true">
+              <svg viewBox="0 0 420 230" focusable="false">
+                <g class="cs-journey-art is-active" data-journey-scene="0">
+                  <rect class="cs-art-paper" x="88" y="22" width="244" height="184" rx="8"/><path class="cs-art-line" d="M88 57h244M109 42h1m17 0h1m17 0h1"/><path class="cs-art-accent-line" d="M112 83h83m-83 17h141m-141 17h111"/><path class="cs-art-line" d="M112 151h74m-74 17h112"/><path class="cs-art-brand-fill" d="m282 91 25 9v18c0 16-10 28-25 35-15-7-25-19-25-35v-18z"/><path class="cs-art-white-line" d="m271 117 8 8 15-17"/>
+                </g>
+                <g class="cs-journey-art" data-journey-scene="1">
+                  <rect class="cs-art-paper" x="96" y="19" width="228" height="190" rx="8"/><path class="cs-art-line" d="M119 49h182"/><path class="cs-art-accent-line" d="M121 78h118m-118 28h154m-154 28h103"/><rect class="cs-art-surface" x="121" y="156" width="128" height="29" rx="4"/><path class="cs-art-brand-line" d="M278 161h33m-10-10 10 10-10 10"/><path class="cs-art-brand-fill" d="m279 89 14 14-14 14-14-14z"/>
+                </g>
+                <g class="cs-journey-art" data-journey-scene="2">
+                  <path class="cs-art-line" d="M78 181h264m-230 0v18m196-18v18M112 199h196"/><rect class="cs-art-surface" x="139" y="132" width="142" height="18" rx="4"/><circle class="cs-art-brand-fill" cx="133" cy="79" r="20"/><path class="cs-art-brand-line" d="M98 130c3-22 16-34 35-34s32 12 35 34"/><circle class="cs-art-accent-fill" cx="287" cy="79" r="20"/><path class="cs-art-accent-line" d="M252 130c3-22 16-34 35-34s32 12 35 34"/><path class="cs-art-line" d="M175 159v15m70-15v15"/>
+                </g>
+                <g class="cs-journey-art" data-journey-scene="3">
+                  <rect class="cs-art-paper" x="103" y="28" width="214" height="174" rx="8"/><path class="cs-art-line" d="M128 61h164"/><circle class="cs-art-brand-fill" cx="158" cy="104" r="20"/><path class="cs-art-brand-line" d="M126 159c3-21 15-32 32-32s29 11 32 32"/><path class="cs-art-accent-fill" d="m245 93 17 7v13c0 13-7 22-17 27-10-5-17-14-17-27v-13z"/><path class="cs-art-brand-line" d="m239 109 5 5 9-10"/><path class="cs-art-line" d="M214 151h57m-57 15h44"/>
+                </g>
+                <g class="cs-journey-art" data-journey-scene="4">
+                  <path class="cs-art-brand-fill" d="M96 35h228a8 8 0 0 1 8 8v124H88V43a8 8 0 0 1 8-8"/><path class="cs-art-white-line" d="M102 58h216"/><path class="cs-art-accent-line" d="M112 82h81m-81 22h117m-117 22h68"/><circle class="cs-art-accent-fill" cx="282" cy="105" r="19"/><path class="cs-art-brand-line" d="m273 105 6 6 12-14"/><path class="cs-art-line" d="M70 181h280l-18 17H88z"/><path class="cs-art-accent-line" d="M215 188h-9"/>
+                </g>
+              </svg>
+            </div>
+            <div class="cs-journey-progress" role="progressbar" aria-label="Прогресс истории" data-i18n-aria="journeyProgress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span></span></div>
+            <div class="cs-journey-panel" id="journey-panel" role="tabpanel" aria-labelledby="journey-tab-0" aria-live="polite" aria-atomic="true">
+              <p class="cs-journey-count"><span data-i18n="journeyStep">Шаг</span> <span id="journey-current-step">1</span> / 5</p>
+              <h4 id="journey-scene-title" data-i18n="journeyScene1Title">Знакомство с программой</h4>
+              <p id="journey-scene-copy" data-i18n="journeyScene1Copy">Абитуриент изучает предметы Cyber Security и узнаёт, как устроена лабораторная практика.</p>
+              <a class="cs-button cs-button-dark cs-journey-cta" href="#inquiry" data-i18n="journeyCta">Записаться на консультацию</a>
+            </div>
+            <div class="cs-journey-tabs" role="tablist" aria-label="Шаги поступления" data-i18n-aria="journeyStepsLabel">
+              <button id="journey-tab-0" type="button" role="tab" aria-selected="true" aria-controls="journey-panel" data-journey-tab="0"><span>01</span><span data-i18n="journeyTab1">Программа</span></button>
+              <button id="journey-tab-1" type="button" role="tab" aria-selected="false" aria-controls="journey-panel" tabindex="-1" data-journey-tab="1"><span>02</span><span data-i18n="journeyTab2">Заявка</span></button>
+              <button id="journey-tab-2" type="button" role="tab" aria-selected="false" aria-controls="journey-panel" tabindex="-1" data-journey-tab="2"><span>03</span><span data-i18n="journeyTab3">Консультация</span></button>
+              <button id="journey-tab-3" type="button" role="tab" aria-selected="false" aria-controls="journey-panel" tabindex="-1" data-journey-tab="3"><span>04</span><span data-i18n="journeyTab4">Зачисление</span></button>
+              <button id="journey-tab-4" type="button" role="tab" aria-selected="false" aria-controls="journey-panel" tabindex="-1" data-journey-tab="4"><span>05</span><span data-i18n="journeyTab5">Обучение</span></button>
+            </div>
+            <div class="cs-journey-controls">
+              <button class="cs-journey-control" type="button" data-journey-prev data-i18n="journeyPrevious">Назад</button>
+              <button class="cs-journey-control" type="button" data-journey-toggle aria-pressed="false" data-i18n="journeyPause">Пауза</button>
+              <button class="cs-journey-control" type="button" data-journey-next data-i18n="journeyNext">Вперёд</button>
+            </div>
+          </div>
         </div>
       </section>
 
