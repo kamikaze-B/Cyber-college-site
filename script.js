@@ -58,6 +58,69 @@
     });
   }
 
+  const viewScreens = Array.from(document.querySelectorAll("[data-view]"));
+  const viewLinks = Array.from(document.querySelectorAll(".cs-nav [data-view-link]"));
+  if (viewScreens.length) {
+    const syncViewFromHash = () => {
+      const hashId = window.location.hash.slice(1);
+      const hashTarget = hashId ? document.getElementById(hashId) : null;
+      const targetView = hashTarget?.closest("[data-view]")
+        || (hashId === "" || hashId === "top" ? document.querySelector('[data-view="home"]') || viewScreens[0] : null);
+      if (!targetView) return;
+      viewScreens.forEach((screen) => {
+        const active = screen === targetView;
+        screen.hidden = !active;
+        screen.setAttribute("aria-hidden", String(!active));
+      });
+      const activeView = targetView.getAttribute("data-view");
+      viewLinks.forEach((link) => {
+        if (link.getAttribute("data-view-link") === activeView) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      if (hashTarget && typeof hashTarget.scrollIntoView === "function") hashTarget.scrollIntoView({ block: "start" });
+    };
+    window.addEventListener("hashchange", syncViewFromHash);
+    syncViewFromHash();
+  }
+
+  const eventList = document.querySelector("[data-events-list]");
+  const eventEmpty = document.querySelector("[data-events-empty]");
+  const eventFilters = Array.from(document.querySelectorAll("[data-event-filter]"));
+  if (eventList && eventEmpty && eventFilters.length) {
+    const eventCatalog = [
+      { category: "event", titleKey: "eventMobileTitle", copyKey: "eventMobileCopy", sourceKey: "eventSource", url: "https://lace.edupage.org/news/?gtnid=7" }
+    ];
+    const eventCards = eventCatalog.map((record) => {
+      const card = document.createElement("article");
+      card.className = "cs-event-card";
+      card.dataset.eventCategory = record.category;
+      const title = document.createElement("h3");
+      title.setAttribute("data-i18n", record.titleKey);
+      const copy = document.createElement("p");
+      copy.setAttribute("data-i18n", record.copyKey);
+      const source = document.createElement("a");
+      source.href = record.url;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.setAttribute("data-i18n", record.sourceKey);
+      card.append(title, copy, source);
+      eventList.append(card);
+      return card;
+    });
+    const setEventFilter = (category) => {
+      let visibleCount = 0;
+      eventCards.forEach((card) => {
+        const visible = category === "all" || card.dataset.eventCategory === category;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+      eventEmpty.hidden = visibleCount !== 0;
+      eventFilters.forEach((filter) => filter.setAttribute("aria-pressed", String(filter.dataset.eventFilter === category)));
+    };
+    eventFilters.forEach((filter) => filter.addEventListener("click", () => setEventFilter(filter.dataset.eventFilter)));
+    setEventFilter("all");
+  }
+
   const year = document.querySelector("#year");
   if (year) year.textContent = String(new Date().getFullYear());
 
