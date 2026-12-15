@@ -8,14 +8,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const config = window.CYBERSHIELD_SUPABASE || {};
   let captchaToken = "";
 
-  email.value = sessionStorage.getItem("cybershield_pending_email") || "";
+  email.value = auth.normalizeEmail(sessionStorage.getItem("cybershield_pending_email") || "");
   auth.mountTurnstile(turnstile, (token) => { captchaToken = token; });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!auth.configured) { message.textContent = "Supabase is not configured yet."; return; }
+    if (!auth.isValidEmail(auth.normalizeEmail(email.value))) { message.textContent = "Enter a valid email address."; return; }
     const { error } = await auth.client.auth.verifyOtp({
-      email: email.value.trim(),
+      email: auth.normalizeEmail(email.value),
       token: document.querySelector("#code").value.trim(),
       type: "email"
     });
@@ -35,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     resend.disabled = true;
     const { error } = await auth.client.auth.resend({
       type: "signup",
-      email: email.value.trim(),
+      email: auth.normalizeEmail(email.value),
       options: {
         emailRedirectTo: `${window.location.origin}/verify.html`,
         captchaToken: captchaToken || undefined

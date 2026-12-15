@@ -15,7 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const button = form.querySelector("button[type=submit]");
     button.disabled = true;
-    const email = document.querySelector("#email").value.trim();
+    const email = auth.normalizeEmail(document.querySelector("#email").value);
+    if (!auth.isValidEmail(email)) { button.disabled = false; message.textContent = "Enter a valid email address."; return; }
     const { error } = await auth.client.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/update-password.html`,
       captchaToken: captchaToken || undefined

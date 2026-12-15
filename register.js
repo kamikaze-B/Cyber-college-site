@@ -26,10 +26,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     const name = document.querySelector("#full-name").value.trim();
-    const email = document.querySelector("#email").value.trim();
+    const email = auth.normalizeEmail(document.querySelector("#email").value);
     const confirm = document.querySelector("#confirm-password").value;
     const result = window.passwordScore(password.value);
     if (!auth.configured) { message.textContent = "Supabase is not configured yet."; return; }
+    if (!auth.isValidDisplayName(name)) { message.textContent = "Enter a name between 1 and 120 characters."; return; }
+    if (!auth.isValidEmail(email)) { message.textContent = "Enter a valid email address."; return; }
     if (config.turnstileSiteKey && !captchaToken) { message.textContent = "Complete the security check before creating an account."; return; }
     if (result.level === "weak" || password.value.length < 15) { message.textContent = "Choose a stronger password with at least 15 characters."; return; }
     if (password.value !== confirm) { message.textContent = "Passwords do not match."; return; }

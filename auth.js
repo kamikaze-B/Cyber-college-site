@@ -9,6 +9,18 @@
     return value.replace(/^\/+/, "") || "profile.html";
   };
 
+  window.cyberShieldAuth.normalizeEmail = function normalizeEmail(value) {
+    return typeof value === "string" ? value.trim().toLowerCase() : "";
+  };
+
+  window.cyberShieldAuth.isValidEmail = function isValidEmail(value) {
+    return typeof value === "string" && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  };
+
+  window.cyberShieldAuth.isValidDisplayName = function isValidDisplayName(value) {
+    return typeof value === "string" && value.length >= 1 && value.length <= 120 && !/[\u0000-\u001f\u007f]/.test(value);
+  };
+
   if (config.turnstileSiteKey && !window.turnstile) {
     const turnstileScript = document.createElement("script");
     turnstileScript.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -111,6 +123,35 @@
       window.location.replace(`mfa.html?next=${encodeURIComponent(window.cyberShieldAuth.getSafeNextPath(window.location.pathname.split("/").pop()))}`);
       return null;
     }
+    window.cyberShieldAuth.startSessionTimeout();
     return data.user;
+  };
+
+  const SESSION_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+  let sessionTimeoutId = null;
+  let activityHandler = null;
+
+  window.cyberShieldAuth.stopSessionTimeout = function stopSessionTimeout() {
+    if (sessionTimeoutId !== null) window.clearTimeout(sessionTimeoutId);
+    sessionTimeoutId = null;
+    if (activityHandler) {
+      ["pointerdown", "keydown", "touchstart", "scroll"].forEach((eventName) => window.removeEventListener(eventName, activityHandler));
+      activityHandler = null;
+    }
+  };
+
+  window.cyberShieldAuth.startSessionTimeout = function startSessionTimeout() {
+    if (!client || sessionTimeoutId !== null) return;
+    const expireSession = async () => {
+      window.cyberShieldAuth.stopSessionTimeout();
+      await client.auth.signOut();
+      window.location.replace("login.html?timeout=1");
+    };
+    activityHandler = () => {
+      if (sessionTimeoutId !== null) window.clearTimeout(sessionTimeoutId);
+      sessionTimeoutId = window.setTimeout(expireSession, SESSION_IDLE_TIMEOUT_MS);
+    };
+    ["pointerdown", "keydown", "touchstart", "scroll"].forEach((eventName) => window.addEventListener(eventName, activityHandler, { passive: true }));
+    activityHandler();
   };
 })();

@@ -38,6 +38,10 @@ $auth = Get-Content -Raw (Join-Path $root 'auth.js')
 $mfaMigration = Get-Content -Raw (Join-Path $root 'supabase/migrations/202612140001_email_mfa.sql')
 Assert-Contains 'safe redirect validation' $auth 'getSafeNextPath'
 Assert-Contains 'MFA access check' $auth 'email_mfa_access'
+Assert-Contains 'session idle timeout' $auth 'SESSION_IDLE_TIMEOUT_MS'
+Assert-Contains 'email normalization' $auth 'normalizeEmail'
+Assert-Contains 'email validation' $auth 'isValidEmail'
+Assert-Contains 'display name validation' $auth 'isValidDisplayName'
 Assert-Contains 'MFA cooldown' $mfaMigration 'otp_cooldown'
 Assert-Contains 'MFA hourly rate limit' $mfaMigration 'otp_rate_limited'
 Assert-Contains 'MFA table RLS' $mfaMigration 'enable row level security'

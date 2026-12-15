@@ -20,8 +20,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (config.turnstileSiteKey && !captchaToken) { message.textContent = "Complete the security check before signing in."; return; }
 
     const button = form.querySelector("button[type=submit]");
-    const email = document.querySelector("#email").value.trim();
+    const email = auth.normalizeEmail(document.querySelector("#email").value);
     const password = document.querySelector("#password").value;
+    if (!auth.isValidEmail(email)) { message.textContent = "Enter a valid email address."; return; }
     const next = auth.getSafeNextPath(new URLSearchParams(window.location.search).get("next"));
     button.disabled = true;
     button.textContent = "Signing in…";
