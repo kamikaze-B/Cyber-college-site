@@ -22,10 +22,11 @@
   verify(reused, "123456");
   assert("verified code cannot be reused", verify(reused, "123456") === "code_already_used");
 
-  const [startSource, verifySource, migration] = await Promise.all([
+  const [startSource, verifySource, migration, accountLimitMigration] = await Promise.all([
     fetch("../supabase/functions/email-mfa-start/index.ts").then((response) => response.text()),
     fetch("../supabase/functions/email-mfa-verify/index.ts").then((response) => response.text()),
-    fetch("../supabase/migrations/202612140001_email_mfa.sql").then((response) => response.text())
+    fetch("../supabase/migrations/202612140001_email_mfa.sql").then((response) => response.text()),
+    fetch("../supabase/migrations/202612160001_email_mfa_account_rate_limit.sql").then((response) => response.text())
   ]);
   assert("server generates a six-digit OTP", startSource.includes("generateOtp()"));
   assert("server hashes OTP before storage", startSource.includes("hashOtp(otp, otpSecret)"));
@@ -34,6 +35,8 @@
   assert("database expires challenges after server-provided expiry", migration.includes("expires_at timestamptz"));
   assert("database consumes a code once", migration.includes("consumed_at = now()"));
   assert("database limits attempts", migration.includes("max_attempts"));
+  assert("account-wide OTP rate limit is server-side", accountLimitMigration.includes("otp_account_rate_limited") && accountLimitMigration.includes("current_account_count"));
+  assert("OTP issue function remains service-role-only", accountLimitMigration.includes("grant execute on function public.issue_email_mfa_challenge") && accountLimitMigration.includes("to service_role"));
 
   tests.forEach(({ name, passed }) => {
     const item = document.createElement("li");

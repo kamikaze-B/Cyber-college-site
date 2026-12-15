@@ -56,13 +56,13 @@ and personal data protection.
 
 ## Authentication scope and MFA note
 
-The six-digit code on `verify.html` is Supabase email **address confirmation** after registration. The password-login flow now uses a separate server-controlled email challenge at `mfa.html`. It generates a code in `email-mfa-start`, stores only an HMAC hash, expires after five minutes, allows five attempts, rate-limits sends to five per hour with a 30-second cooldown, and consumes the code atomically in `email-mfa-verify`. The browser stores only a challenge ID in `sessionStorage`, never the OTP. Protected tables must include `public.has_email_mfa_access()` in their RLS policies; a frontend redirect alone is not authorization.
+The six-digit code on `verify.html` is Supabase email **address confirmation** after registration. The password-login flow now uses a separate server-controlled email challenge at `mfa.html`. It generates a code in `email-mfa-start`, stores only an HMAC hash, expires after five minutes, allows five attempts, limits sends to five per hour per session and ten per hour per account with a 30-second cooldown, and consumes the code atomically in `email-mfa-verify`. The browser stores only a challenge ID in `sessionStorage`, never the OTP. Protected tables must include `public.has_email_mfa_access()` in their RLS policies; a frontend redirect alone is not authorization.
 
 This custom email challenge is an application-level second step, not Supabase's native AAL2 MFA factor. Supabase's native MFA currently supports TOTP and phone factors. If formal AAL2 enforcement is required, add the native TOTP flow and require `aal2` in the protected-data policies.
 
 ### Edge Function and email setup
 
-1. In Supabase SQL Editor, apply `supabase/migrations/202612140001_email_mfa.sql`.
+1. In Supabase SQL Editor, apply `supabase/migrations/202612140001_email_mfa.sql`, then `202612160001_email_mfa_account_rate_limit.sql` (after the security/profile migrations or as the latest migration).
 2. In Resend (or an equivalent transactional email provider), verify the sending domain and create an API key.
 3. In Supabase **Edge Functions → Secrets**, set `RESEND_API_KEY`, `MFA_EMAIL_FROM`, `OTP_HASH_SECRET` (a long random value), and `ALLOWED_ORIGIN` (the exact origin, without a path). For the current local server use `http://127.0.0.1:5500`; use the exact HTTPS origin for production. Supabase provides the project URL and server key to Edge Functions; never copy the server key into browser files.
 4. From `Cyber-college-site`, link the existing project and deploy both functions:

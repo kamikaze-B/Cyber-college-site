@@ -39,7 +39,9 @@ Deno.serve(async (request) => {
   const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();
   const { data: challengeId, error: issueError } = await admin.rpc("issue_email_mfa_challenge", { p_user_id: userData.user.id, p_session_id: sessionId, p_otp_hash: otpHash, p_expires_at: expiresAt });
   if (issueError || !challengeId) {
-    const limited = issueError?.message?.includes("otp_cooldown") || issueError?.message?.includes("otp_rate_limited");
+    const limited = issueError?.message?.includes("otp_cooldown")
+      || issueError?.message?.includes("otp_rate_limited")
+      || issueError?.message?.includes("otp_account_rate_limited");
     return json({ error: limited ? "rate_limited" : "challenge_unavailable" }, limited ? 429 : 503);
   }
 
