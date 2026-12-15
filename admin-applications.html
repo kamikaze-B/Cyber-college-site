@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Заявки — Cyber Security</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="auth-pages.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="admin-applications.js" defer></script>
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell cs-admin-shell">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✓</span><span class="brand-name">Cyber Security <span>Light Academy</span></span></a>
+      <h1>Заявки абитуриентов</h1>
+      <p class="auth-lead" id="admin-message" role="status" aria-live="polite">Загрузка…</p>
+      <p class="cs-admin-notice" id="local-notice" hidden>Демо-режим: эти записи хранятся только в localStorage этого браузера. Доступ к этому браузеру не равен проверке роли администратора; для реальных заявок подключите Supabase.</p>
+      <div class="cs-admin-table-wrap" id="applications-wrap" hidden>
+        <table class="cs-admin-table">
+          <thead><tr><th>Дата</th><th>Имя</th><th>Телефон</th><th>Цель</th><th>Связь</th><th>Статус</th><th>Действие</th></tr></thead>
+          <tbody id="applications-list"></tbody>
+        </table>
+      </div>
+      <a class="back-home" href="index.html">← На главную</a>
+    </main>
+  </body>
+</html>

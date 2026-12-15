@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const config = window.CYBERSHIELD_SUPABASE || {};
   const originalSignIn = auth.client?.auth.signInWithPassword?.bind(auth.client.auth);
 
-  auth.mountTurnstile(form, (token) => { captchaToken = token; });
+  auth.mountTurnstile(document.querySelector("#login-captcha") || form, (token) => { captchaToken = token; });
   if (originalSignIn) {
     auth.client.auth.signInWithPassword = (credentials) => originalSignIn({
       ...credentials,

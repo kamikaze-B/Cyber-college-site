@@ -10,6 +10,8 @@ create table if not exists public.user_roles (
 );
 
 alter table public.user_roles enable row level security;
+alter table public.user_roles add column if not exists assigned_by uuid references auth.users(id) on delete set null;
+alter table public.user_roles add column if not exists created_at timestamptz not null default now();
 
 create or replace function public.has_role(required_role text)
 returns boolean
@@ -28,6 +30,7 @@ revoke all on function public.has_role(text) from public, anon;
 grant execute on function public.has_role(text) to authenticated;
 
 drop policy if exists "users can read their own roles after MFA" on public.user_roles;
+drop policy if exists "Users can read their own role" on public.user_roles;
 create policy "users can read their own roles after MFA"
   on public.user_roles for select to authenticated
   using (user_id = auth.uid() and public.has_email_mfa_access());
@@ -40,6 +43,19 @@ create policy "admins can manage roles after MFA"
 
 revoke all on public.user_roles from anon;
 grant select on public.user_roles to authenticated;
+
+-- The applications migration may already have created these policies. Recreate them
+-- with the same role check plus the existing email-MFA authorization gate.
+drop policy if exists "Admins can read applications" on public.applications;
+create policy "Admins can read applications"
+  on public.applications for select to authenticated
+  using (public.has_role('admin') and public.has_email_mfa_access());
+
+drop policy if exists "Admins can update application status" on public.applications;
+create policy "Admins can update application status"
+  on public.applications for update to authenticated
+  using (public.has_role('admin') and public.has_email_mfa_access())
+  with check (public.has_role('admin') and public.has_email_mfa_access());
 
 create table if not exists public.security_audit_log (
   id bigint generated always as identity primary key,

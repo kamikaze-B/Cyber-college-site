@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("#reset-form");
   const message = document.querySelector("#form-message");
-  const turnstile = document.querySelector("#turnstile-reset");
+  const turnstile = document.querySelector("#turnstile-reset") || document.querySelector("#reset-captcha");
   const auth = window.cyberShieldAuth;
   const config = window.CYBERSHIELD_SUPABASE || {};
   let captchaToken = "";

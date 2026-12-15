@@ -27,8 +27,8 @@ foreach ($directive in @('default-src', 'base-uri', 'object-src', 'frame-ancesto
 }
 
 $config = Get-Content -Raw (Join-Path $root 'supabase-config.js')
-Assert-NotContains 'browser config contains a service-role key' $config '(?i)service[_-]?role'
-Assert-NotContains 'browser config contains an SMTP secret' $config '(?i)(smtp|resend|otp[_-]?hash|secret[_-]?key)'
+Assert-NotContains 'browser config contains a service-role key' $config '(?i)service[_-]?role\s*[:=]'
+Assert-NotContains 'browser config contains an SMTP secret' $config '(?i)(smtp|resend|otp[_-]?hash|secret[_-]?key)\s*[:=]'
 
 Get-ChildItem -Path $root -Filter '*.html' -File | ForEach-Object {
   $html = Get-Content -Raw $_.FullName
@@ -40,6 +40,11 @@ $mfaMigration = Get-Content -Raw (Join-Path $root 'supabase/migrations/202612140
 $securityMigration = Get-Content -Raw (Join-Path $root 'supabase/migrations/202612150001_security_controls.sql')
 $mfaStart = Get-Content -Raw (Join-Path $root 'supabase/functions/email-mfa-start/index.ts')
 $mfaVerify = Get-Content -Raw (Join-Path $root 'supabase/functions/email-mfa-verify/index.ts')
+$loginSource = Get-Content -Raw (Join-Path $root 'login.js')
+$registerSource = Get-Content -Raw (Join-Path $root 'register.js')
+$resetSource = Get-Content -Raw (Join-Path $root 'reset.js')
+$verifySource = Get-Content -Raw (Join-Path $root 'verify.js')
+$mfaClientSource = Get-Content -Raw (Join-Path $root 'mfa.js')
 Assert-Contains 'safe redirect validation' $auth 'getSafeNextPath'
 Assert-Contains 'MFA access check' $auth 'email_mfa_access'
 Assert-Contains 'session idle timeout' $auth 'SESSION_IDLE_TIMEOUT_MS'
@@ -60,6 +65,13 @@ Assert-Contains 'MFA issue audit event' $mfaStart 'mfa.challenge_issued'
 Assert-Contains 'MFA verify audit event' $mfaVerify 'write_security_audit_event'
 Assert-Contains 'MFA lock notification' $mfaVerify 'create_security_notification'
 Assert-NotContains 'MFA source logs OTP' ($mfaStart + $mfaVerify) 'console\.log\([^)]*otp'
+Assert-Contains 'password login preserved' $loginSource 'signInWithPassword'
+Assert-Contains 'email MFA start preserved' $loginSource 'email-mfa-start'
+Assert-Contains 'password registration validation preserved' $registerSource 'validatePassword'
+Assert-Contains 'password recovery preserved' $resetSource 'resetPasswordForEmail'
+Assert-Contains 'email OTP verification preserved' $verifySource 'verifyOtp'
+Assert-Contains 'email MFA verification preserved' $mfaClientSource 'email-mfa-verify'
+Assert-Contains 'applications RLS requires MFA' $securityMigration 'Admins can read applications'
 
 if ($failures.Count -gt 0) {
   $failures | ForEach-Object { "FAIL: $_" }

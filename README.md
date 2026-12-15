@@ -1,6 +1,6 @@
-# CyberShield Academy
+# Cyber Security — Engineering College Light Academy
 
-Static CyberShield Academy website with public cybersecurity education content and Supabase Auth preparation.
+Static Cyber Security — Engineering College Light Academy website with public cybersecurity education content and Supabase Auth preparation.
 
 ## Local setup
 
@@ -72,3 +72,7 @@ This custom email challenge is an application-level second step, not Supabase's 
 ### Release parity check
 
 Before publishing, verify that the deployed static assets include the latest authentication fixes. In particular, `register.js`, `reset.js`, `verify.js`, and `auth.js` must be from the same revision as the local checkout. `signUp`, `resetPasswordForEmail`, and verification-code resend must pass the short-lived Turnstile `captchaToken`; otherwise Supabase Auth rejects the request when CAPTCHA is enabled. Compare the deployed asset contents or deployment source revision with `git rev-parse HEAD` after every publish.
+
+## Integration branch security note
+
+The Kamila design is merged with the existing email OTP/MFA implementation. The native TOTP-only login flow from the design branch is not used for sign-in, so `email-mfa-start`, `email-mfa-verify`, RLS/RBAC, session timeout, audit logging, and recovery remain active. Do not apply Supabase migrations or deploy Edge Functions until the integration branch has been reviewed and approved.

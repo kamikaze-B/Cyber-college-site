@@ -1,39 +1,38 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Explore CyberShield Academy's cybersecurity program, hands-on curriculum, learning approach, and admissions information." />
-    <meta name="theme-color" content="#101d1b" />
-    <title>CyberShield Academy | Learn Cybersecurity</title>
+    <meta name="description" content="Кибербезопасность (Cyber Security) — Инженерный колледж Light Academy. Практическая программа обучения в Бишкеке." />
+    <meta name="theme-color" content="#EDECDB" />
+    <title>Кибербезопасность (Cyber Security) — Инженерный колледж Light Academy</title>
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="translations.js" defer></script>
+    <script src="script.js" defer></script>
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="#home" aria-label="CyberShield Academy home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32"><path d="M16 3 27 7v8c0 7-4.4 12-11 15C9.4 27 5 22 5 15V7l11-4Z"/><path d="m11 16 3.2 3.2L21 12"/></svg>
-          </span>
-          <span class="brand-name">CyberShield <span>Academy</span></span>
+  <body class="cs-site">
+    <a class="cs-skip" href="#main" data-i18n="skip">Перейти к основному содержанию</a>
+    <header class="cs-header" id="top">
+      <div class="cs-wrap cs-header-inner">
+        <a class="cs-brand" href="#home" aria-label="Кибербезопасность — на главную" data-i18n-aria="brandHome">
+          <svg class="cs-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8c0 7-4.4 12-11 15C9.4 27 5 22 5 15V7l11-4Z"/><path d="m11 16 3.2 3.2L21 12"/></svg>
+          <span data-i18n="brandShort">Инженерный колледж Light Academy | Cyber Security</span>
         </a>
-        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
-          <span></span><span></span>
-        </button>
-        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-          <a href="#program">Program</a>
-          <a href="#curriculum">Curriculum</a>
-          <a href="#faculty">Faculty</a>
-          <a href="#experience">Student life</a>
-          <a href="#admissions">Admissions</a>
-          <a href="#security">Security</a>
-          <a class="auth-nav-link" data-auth-guest href="login.html">Sign in</a>
-          <a class="auth-nav-link" data-auth-guest href="register.html">Sign up</a>
-          <a class="auth-nav-link" data-auth-user href="profile.html" hidden>My profile</a>
-          <a class="nav-cta" href="#admissions">Explore admissions <span aria-hidden="true">↗</span></a>
-          <div class="language-switch" role="group" aria-label="Language">
+        <button class="cs-menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n-aria="openNav"><span aria-hidden="true">☰</span></button>
+        <nav class="cs-nav" id="site-nav" aria-label="Основная навигация" data-i18n-aria="mainNav">
+          <a href="#home" data-view-link="home" aria-current="page" data-i18n="navHome">Главная</a>
+          <a href="#about" data-view-link="about" data-i18n="aboutNav">О направлении</a>
+          <a href="#program" data-view-link="program" data-i18n="programNav">Программа</a>
+          <a href="#career" data-view-link="career" data-i18n="navCareer">Карьера и практика</a>
+          <a href="#events" data-view-link="events" data-i18n="navEvents">События</a>
+          <a href="#apply" data-view-link="apply" data-i18n="navApply">Заявка и контакты</a>
+          <a class="cs-login" href="login.html" data-auth-guest data-i18n="signIn">Войти</a>
+          <a class="cs-login" href="profile.html" data-auth-user hidden data-i18n="cabinet">Кабинет</a>
+          <div class="cs-languages" role="group" aria-label="Язык интерфейса" data-i18n-aria="language">
             <button type="button" data-language="ru" aria-pressed="true">RU</button>
             <button type="button" data-language="en" aria-pressed="false">EN</button>
           </div>
@@ -42,194 +41,289 @@
     </header>
 
     <main id="main">
-      <section class="hero" id="home" aria-labelledby="hero-title">
-        <div class="hero-grid page-width">
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Cybersecurity education</p>
-            <h1 id="hero-title">Learn to protect <span>what matters.</span></h1>
-            <p class="hero-intro">Build a strong foundation in cybersecurity through guided study, practical exercises, and projects inspired by real security work.</p>
-            <div class="hero-actions">
-              <a class="button button-lime" href="#program">Explore the program <span aria-hidden="true">↗</span></a>
-              <a class="button button-outline" href="#curriculum">See the curriculum</a>
+      <div class="cs-butterfly-stage" aria-hidden="true">
+        <svg class="cs-butterfly" data-butterfly viewBox="0 0 420 320" role="presentation" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="cs-wing-glass-top" x1="0" y1="0" x2="1" y2="1">
+              <stop class="cs-wing-stop-veranda" offset="0" stop-opacity=".68" />
+              <stop class="cs-wing-stop-lychee" offset=".48" stop-opacity=".76" />
+              <stop class="cs-wing-stop-cupid" offset="1" stop-opacity=".56" />
+            </linearGradient>
+            <linearGradient id="cs-wing-glass-bottom" x1="0" y1="0" x2="1" y2="1">
+              <stop class="cs-wing-stop-sky" offset="0" stop-opacity=".66" />
+              <stop class="cs-wing-stop-melon" offset=".52" stop-opacity=".64" />
+              <stop class="cs-wing-stop-veranda" offset="1" stop-opacity=".54" />
+            </linearGradient>
+            <linearGradient id="cs-wing-cell-cupid" x1="0" y1="0" x2="1" y2="1">
+              <stop class="cs-wing-stop-cupid" offset="0" stop-opacity=".54" />
+              <stop class="cs-wing-stop-lychee" offset="1" stop-opacity=".72" />
+            </linearGradient>
+            <linearGradient id="cs-wing-cell-veranda" x1="0" y1="0" x2="1" y2="1">
+              <stop class="cs-wing-stop-veranda" offset="0" stop-opacity=".56" />
+              <stop class="cs-wing-stop-sky" offset="1" stop-opacity=".64" />
+            </linearGradient>
+            <linearGradient id="cs-wing-cell-melon" x1="0" y1="0" x2="1" y2="1">
+              <stop class="cs-wing-stop-melon" offset="0" stop-opacity=".58" />
+              <stop class="cs-wing-stop-lychee" offset="1" stop-opacity=".72" />
+            </linearGradient>
+          </defs>
+          <g class="cs-butterfly-drift">
+            <g class="cs-butterfly-wing cs-butterfly-wing-left">
+              <path class="cs-wing-glass-top" d="M208 144C176 96 114 38 52 44 30 46 26 76 44 106c-8 16 0 40 24 52 42 18 100 14 140 4Z" />
+              <path class="cs-wing-glass-bottom" d="M208 162c-44 6-100 14-132 46-20 20-18 54 8 66 22 10 50-6 68-28 22-24 42-48 56-62Z" />
+              <path class="cs-wing-cell cs-wing-cell-cupid" d="M156 102c-34-30-74-48-100-44-10 8-4 30 16 46 30 0 58 0 84-2Z" />
+              <path class="cs-wing-cell cs-wing-cell-veranda" d="M196 146c-24-26-54-42-100-38-20 8-18 30 0 40 38 8 72 6 100-2Z" />
+              <path class="cs-wing-cell cs-wing-cell-melon" d="M86 112c-24 2-36 18-20 34 18 8 40 6 48-4-10-14-18-22-28-30Z" />
+              <path class="cs-wing-cell cs-wing-cell-melon" d="M190 176c-38 8-76 22-98 48-12 16-8 32 6 36 20 2 44-22 68-48 12-14 20-26 24-36Z" />
+              <path class="cs-wing-cell cs-wing-cell-veranda" d="M136 220c-22 14-40 30-44 44 14 4 32-8 46-26 6-8 4-14-2-18Z" />
+              <path class="cs-butterfly-wing-vein" d="M206 148c-40-32-90-74-154-90M204 154c-44-18-92-28-148-24M198 159c-44-1-86-1-120-7M134 94c-10 20-16 40-12 62M92 72c0 22-4 46-14 72M204 170c-42 14-84 38-120 86M204 176c-32 22-60 46-84 80M154 194c-20 8-38 12-60 12" />
+              <path class="cs-butterfly-glint" d="M56 64c26 6 50 18 72 34M84 128c22-4 44-4 68 2M92 238c14-20 34-36 60-48" />
+              <path class="cs-butterfly-sparkle" d="M72 78l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM114 226l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" />
+            </g>
+            <g transform="translate(420 0) scale(-1 1)">
+              <g class="cs-butterfly-wing cs-butterfly-wing-right">
+                <path class="cs-wing-glass-top" d="M208 144C176 96 114 38 52 44 30 46 26 76 44 106c-8 16 0 40 24 52 42 18 100 14 140 4Z" />
+                <path class="cs-wing-glass-bottom" d="M208 162c-44 6-100 14-132 46-20 20-18 54 8 66 22 10 50-6 68-28 22-24 42-48 56-62Z" />
+                <path class="cs-wing-cell cs-wing-cell-cupid" d="M156 102c-34-30-74-48-100-44-10 8-4 30 16 46 30 0 58 0 84-2Z" />
+                <path class="cs-wing-cell cs-wing-cell-veranda" d="M196 146c-24-26-54-42-100-38-20 8-18 30 0 40 38 8 72 6 100-2Z" />
+                <path class="cs-wing-cell cs-wing-cell-melon" d="M86 112c-24 2-36 18-20 34 18 8 40 6 48-4-10-14-18-22-28-30Z" />
+                <path class="cs-wing-cell cs-wing-cell-melon" d="M190 176c-38 8-76 22-98 48-12 16-8 32 6 36 20 2 44-22 68-48 12-14 20-26 24-36Z" />
+                <path class="cs-wing-cell cs-wing-cell-veranda" d="M136 220c-22 14-40 30-44 44 14 4 32-8 46-26 6-8 4-14-2-18Z" />
+                <path class="cs-butterfly-wing-vein" d="M206 148c-40-32-90-74-154-90M204 154c-44-18-92-28-148-24M198 159c-44-1-86-1-120-7M134 94c-10 20-16 40-12 62M92 72c0 22-4 46-14 72M204 170c-42 14-84 38-120 86M204 176c-32 22-60 46-84 80M154 194c-20 8-38 12-60 12" />
+                <path class="cs-butterfly-glint" d="M56 64c26 6 50 18 72 34M84 128c22-4 44-4 68 2M92 238c14-20 34-36 60-48" />
+                <path class="cs-butterfly-sparkle" d="M72 78l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM114 226l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" />
+              </g>
+            </g>
+            <path class="cs-butterfly-antenna" d="M207 122c-6-18-16-30-28-36m34 36c6-18 16-30 28-36" />
+            <circle class="cs-butterfly-body" cx="179" cy="86" r="2.2" />
+            <circle class="cs-butterfly-body" cx="241" cy="86" r="2.2" />
+            <circle class="cs-butterfly-body" cx="210" cy="126" r="5" />
+            <ellipse class="cs-butterfly-body" cx="210" cy="152" rx="6" ry="18" />
+            <path class="cs-butterfly-body" d="M210 168c-4.5 14-4 38 0 58 4-20 4.5-44 0-58Z" />
+          </g>
+        </svg>
+      </div>
+      <div class="cs-view-screen" id="home" data-view="home">
+      <section class="cs-hero" aria-labelledby="hero-title">
+        <div class="cs-wrap cs-hero-grid">
+          <div>
+            <p class="cs-hero-badge" data-i18n="heroBadge">Практическое направление</p>
+            <h1 id="hero-title" data-i18n="heroTitle">Кибербезопасность / Cyber Security</h1>
+            <p class="cs-hero-college" data-i18n="college">Инженерный колледж Light Academy · Бишкек</p>
+            <p class="cs-lead" data-i18n="heroLead">Научитесь находить уязвимости, защищать сети и веб-приложения и разбирать инциденты информационной безопасности.</p>
+            <p class="cs-support" data-i18n="heroSupport">Практическая подготовка для начинающих: от основ компьютеров и сетей к задачам защиты цифровых систем.</p>
+            <div class="cs-hero-actions">
+              <a class="cs-button" href="#inquiry" data-i18n="heroCta">Оставить заявку</a>
+              <a class="cs-button cs-button-secondary" href="#program" data-i18n="programCta">Смотреть программу</a>
             </div>
-            <div class="hero-note"><span class="note-icon" aria-hidden="true">i</span><p>New to the field? Start with the fundamentals and build your skills step by step.</p></div>
           </div>
-
-          <div class="hero-art" aria-hidden="true">
-            <div class="art-grid"></div>
-            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-            <div class="signal signal-a"></div><div class="signal signal-b"></div>
-            <div class="art-card workspace-card">
-              <div class="workspace-top"><span class="window-dots"><i></i><i></i><i></i></span><span>LEARNING SPACE</span><span class="live-dot"></span></div>
-              <div class="workspace-title"><span class="mini-shield">✓</span><div><small>YOUR PROGRAM</small><strong>Cybersecurity foundations</strong></div></div>
-              <div class="lesson-row"><span class="lesson-check">01</span><div><strong>Networks &amp; systems</strong><small>Understand the building blocks</small></div><span class="lesson-arrow">↗</span></div>
-              <div class="lesson-row lesson-current"><span class="lesson-check">02</span><div><strong>Security principles</strong><small>Learn by doing</small></div><span class="lesson-arrow">→</span></div>
-              <div class="workspace-bottom"><span class="progress-line"><i></i></span><span>ONE STEP AT A TIME</span></div>
+          <figure class="cs-network-concept" aria-labelledby="network-title" aria-describedby="network-copy">
+            <figcaption class="cs-network-heading">
+              <div class="cs-network-copy"><p class="cs-eyebrow" data-i18n="networkEyebrow">Инженерная схема</p><h3 id="network-title" data-i18n="networkTitle">Defense in Depth: многоуровневая защита</h3><p id="network-copy" data-i18n="networkDescription">Упрощённая схема показывает, как устройство, узел проверки и защищённая сеть связаны между собой.</p></div>
+            </figcaption>
+            <div class="cs-network-surface" data-network-diagram role="img" aria-label="Схема сетевого соединения с узлом проверки и контурами защиты" data-i18n-aria="networkDiagramLabel">
+              <svg class="cs-network-visual" viewBox="0 0 720 360" aria-hidden="true" focusable="false">
+                <path class="cs-network-link" d="M90 180H360M360 180H620M620 180 545 95M620 180 545 265" />
+                <path class="cs-network-branch" d="M545 95V265M545 95H640M545 265H640" />
+                <circle class="cs-defense-ring cs-defense-ring-outer" cx="360" cy="180" r="112" />
+                <circle class="cs-defense-ring cs-defense-ring-mid" cx="360" cy="180" r="84" />
+                <circle class="cs-defense-ring cs-defense-ring-inner" cx="360" cy="180" r="57" />
+                <g class="cs-net-node cs-net-device"><circle class="cs-net-halo" cx="90" cy="180" r="28" /><circle class="cs-net-point" cx="90" cy="180" r="10" /></g>
+                <g class="cs-net-node cs-net-server"><circle class="cs-net-halo" cx="545" cy="95" r="22" /><circle class="cs-net-point" cx="545" cy="95" r="8" /><circle class="cs-net-halo" cx="545" cy="265" r="22" /><circle class="cs-net-point" cx="545" cy="265" r="8" /><circle class="cs-net-halo" cx="640" cy="95" r="22" /><circle class="cs-net-point" cx="640" cy="95" r="8" /><circle class="cs-net-halo" cx="640" cy="265" r="22" /><circle class="cs-net-point" cx="640" cy="265" r="8" /></g>
+                <g class="cs-net-gateway"><rect x="330" y="150" width="60" height="60" rx="8" /><path d="M348 178v-7a12 12 0 0 1 24 0v7m-27 0h30v20h-30z" /></g>
+                <circle class="cs-network-check-ring" cx="360" cy="180" r="11" />
+                <circle class="cs-network-packet" r="5"><animateMotion dur="8s" repeatCount="indefinite" path="M90 180H360L620 180" /></circle>
+              </svg>
+              <div class="cs-network-legend" aria-hidden="true"><span data-i18n="networkDevice">Устройство</span><span data-i18n="networkGateway">Узел проверки</span><span data-i18n="networkProtected">Защищённая сеть</span></div>
             </div>
-            <div class="floating-label label-top"><span class="label-symbol">⌘</span><span>THINK<br />SECURELY</span></div>
-            <div class="floating-label label-bottom"><span class="label-spark">✳</span><span>CURIOUS<br />BY NATURE</span></div>
-            <span class="art-index">01 <span>—</span> LEARN</span>
-          </div>
+          </figure>
         </div>
-        <div class="hero-edge"><span>FOUNDATIONS</span><span>↓</span><span>FUTURE READY</span></div>
       </section>
 
-      <section class="intro section-pad" id="program" aria-labelledby="program-title">
-        <div class="page-width intro-layout">
-          <div class="section-kicker"><span>01</span><span>THE PROGRAM</span></div>
-          <div class="intro-content">
-            <h2 id="program-title">A clear path into a complex field.</h2>
-            <p class="intro-lead">Cybersecurity is more than tools. It’s careful thinking, good habits, and knowing how systems fit together. Our program is designed to help you learn those skills in a practical, approachable way.</p>
-            <div class="principles">
-              <article class="principle"><span class="principle-number">A</span><h3>Start with the basics</h3><p>Get comfortable with networks, devices, and the language of security.</p></article>
-              <article class="principle"><span class="principle-number">B</span><h3>Practice with purpose</h3><p>Use guided exercises to apply ideas in safe, learning-focused scenarios.</p></article>
-              <article class="principle"><span class="principle-number">C</span><h3>Build your judgment</h3><p>Learn to investigate carefully, explain your thinking, and keep improving.</p></article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="curriculum section-pad" id="curriculum" aria-labelledby="curriculum-title">
-        <div class="page-width">
-          <div class="section-heading">
-            <div><div class="section-kicker"><span>02</span><span>WHAT YOU’LL STUDY</span></div><h2 id="curriculum-title">A curriculum that builds<br class="desktop-break" /> from the ground up.</h2></div>
-            <p>Move from core concepts to hands-on practice, then learn how security teams respond when something goes wrong.</p>
-          </div>
-          <div class="curriculum-groups">
-            <article class="curriculum-group">
-              <div class="group-heading"><span class="group-index">01</span><div><p>GET ORIENTED</p><h3>Foundations</h3></div><span class="group-count">01 — 04</span></div>
-              <ol class="module-list">
-                <li><span>01</span><h4>Digital safety &amp; security mindset</h4><span class="module-plus" aria-hidden="true">+</span></li>
-                <li><span>02</span><h4>Computer systems &amp; operating systems</h4><span class="module-plus" aria-hidden="true">+</span></li>
-                <li><span>03</span><h4>Networks &amp; how the internet works</h4><span class="module-plus" aria-hidden="true">+</span></li>
-                <li><span>04</span><h4>Identity, access &amp; authentication</h4><span class="module-plus" aria-hidden="true">+</span></li>
-              </ol>
-            </article>
-            <article class="curriculum-group group-dark">
-              <div class="group-heading"><span class="group-index">02</span><div><p>LEARN BY DOING</p><h3>Practice</h3></div><span class="group-count">05 — 08</span></div>
-              <ol class="module-list" start="5">
-                <li><span>05</span><h4>Web security essentials</h4><span class="module-plus" aria-hidden="true">+</span></li>
-                <li><span>06</span><h4>Secure configuration &amp; patching</h4><span class="module-plus" aria-hidden="true">+</span></li>
-                <li><span>07</span><h4>Threats, vulnerabilities &amp; risk</h4><span class="module-plus" aria-hidden="true">+</span></li>
-                <li><span>08</span><h4>Ethical testing in safe lab environments</h4><span class="module-plus" aria-hidden="true">+</span></li>
-              </ol>
-            </article>
-            <article class="curriculum-group">
-              <div class="group-heading"><span class="group-index">03</span><div><p>PUT IT TOGETHER</p><h3>Response</h3></div><span class="group-count">09 — 12</span></div>
-              <ol class="module-list" start="9">
-                <li><span>09</span><h4>Security monitoring &amp; logs</h4><span class="module-plus" aria-hidden="true">+</span></li>
-                <li><span>10</span><h4>Incident response fundamentals</h4><span class="module-plus" aria-hidden="true">+</span></li>
-                <li><span>11</span><h4>Threat intelligence &amp; investigation</h4><span class="module-plus" aria-hidden="true">+</span></li>
-                <li><span>12</span><h4>Capstone: secure a small environment</h4><span class="module-plus" aria-hidden="true">+</span></li>
-              </ol>
-            </article>
-          </div>
-          <p class="curriculum-note"><span aria-hidden="true">✳</span> Curriculum topics shown as a program overview. Ask admissions for current course details and availability.</p>
-        </div>
-      </section>
-
-      <section class="faculty section-pad" id="faculty" aria-labelledby="faculty-title">
-        <div class="page-width">
-          <div class="section-heading faculty-heading">
-            <div><div class="section-kicker"><span>03</span><span>MEET YOUR INSTRUCTOR</span></div><h2 id="faculty-title">Learn from someone<br class="desktop-break" /> working in security.</h2></div>
-            <p>Build your foundations with guidance from a practicing cybersecurity professional.</p>
-          </div>
-          <article class="faculty-card">
-            <img class="faculty-photo" src="assets/dastanbek-mazhitov.jpg" alt="Dastanbek Mazhitov, Security Engineer at EPAM Systems" />
-            <div class="faculty-info">
-              <p class="faculty-label">INTRODUCTION TO CYBER SECURITY</p>
-              <h3>Dastanbek Mazhitov</h3>
-              <p class="faculty-role">Security Engineer, EPAM Systems</p>
-              <p class="faculty-bio">Dastanbek is a co-founder of the Kyrgyz Cybersec community and teaches Introduction to Cyber Security. His experience includes roles as Information Security Manager and Chief Information Security Specialist, with work at VEON (Beeline Kyrgyzstan, Uzbekistan, and Kazakhstan), Hayot Bank / Birja, and CQR.</p>
-              <div class="faculty-tags" aria-label="Areas of experience"><span>Information Security</span><span>Security Engineering</span><span>Cybersecurity Community</span></div>
+      <section class="cs-section cs-section-practice" id="practice-path" aria-label="Практическая среда и путь студента" data-i18n-aria="practicePathLabel">
+        <div class="cs-wrap cs-practice-path-grid">
+          <article class="cs-practice-card" aria-labelledby="practice-title">
+            <p class="cs-eyebrow" data-i18n="practiceEyebrow">Учебная среда</p>
+            <h2 id="practice-title" data-i18n="practiceTitle">Практическая среда</h2>
+            <p class="cs-practice-lead" data-i18n="practiceDescription">От анализа сети и настройки систем до автоматизации учебных задач.</p>
+            <div class="cs-practice-modules">
+              <article class="cs-practice-module">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h11m14 0h11M17 24l7-12 7 12-7 12z"/><circle cx="6" cy="24" r="3"/><circle cx="42" cy="24" r="3"/><circle cx="24" cy="12" r="3"/><circle cx="24" cy="36" r="3"/></svg>
+                <div><h3 data-i18n="practiceTrafficTitle">Мониторинг трафика</h3><p data-i18n="practiceTrafficCopy">Разбор пакетов и сетевых потоков, в том числе с помощью Wireshark.</p></div>
+              </article>
+              <article class="cs-practice-module">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4"/><path d="m14 19 5 5-5 5m11 0h9M11 34h26"/></svg>
+                <div><h3 data-i18n="practiceSystemsTitle">Администрирование Linux и Windows</h3><p data-i18n="practiceSystemsCopy">Работа в операционных системах, права доступа и учебные виртуальные среды.</p></div>
+              </article>
+              <article class="cs-practice-module">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m16 12-10 12 10 12m16-24 10 12-10 12m-5-28-6 32"/><circle cx="24" cy="24" r="20"/></svg>
+                <div><h3 data-i18n="practiceAutomationTitle">Автоматизация на Python и Java</h3><p data-i18n="practiceAutomationCopy">Скрипты, программная логика, разработка и объектно-ориентированные принципы.</p></div>
+              </article>
             </div>
           </article>
-          <article class="faculty-card faculty-card-textonly">
-            <div class="faculty-monogram" aria-hidden="true">AB</div>
-            <div class="faculty-info">
-              <p class="faculty-label">PYTHON</p>
+
+          <nav class="cs-student-path" data-student-path aria-labelledby="student-path-title">
+            <p class="cs-eyebrow" data-i18n="studentPathEyebrow">Поступление и обучение</p>
+            <h2 id="student-path-title" data-i18n="studentPathTitle">Путь студента</h2>
+            <p class="cs-practice-lead" data-i18n="studentPathDescription">Пять понятных шагов от выбора программы до практической работы.</p>
+            <ol class="cs-path-list">
+              <li><a href="#program" data-path-step aria-current="step"><span class="cs-path-index">01</span><strong data-i18n="studentPathStep1Title">Выбор программы</strong><span data-i18n="studentPathStep1Copy">Изучите предметы и формат практики.</span></a></li>
+              <li><a href="#inquiry" data-path-step><span class="cs-path-index">02</span><strong data-i18n="studentPathStep2Title">Заявка</strong><span data-i18n="studentPathStep2Copy">Выберите цель и отправьте форму.</span></a></li>
+              <li><a href="#contacts" data-path-step><span class="cs-path-index">03</span><strong data-i18n="studentPathStep3Title">Консультация</strong><span data-i18n="studentPathStep3Copy">Обсудите поступление с колледжем.</span></a></li>
+              <li><a href="login.html" data-path-step><span class="cs-path-index">04</span><strong data-i18n="studentPathStep4Title">Доступ в кабинет</strong><span data-i18n="studentPathStep4Copy">После зачисления аккаунт создаёт администратор.</span></a></li>
+              <li><a href="login.html" data-path-step><span class="cs-path-index">05</span><strong data-i18n="studentPathStep5Title">Практика и результаты</strong><span data-i18n="studentPathStep5Copy">Выполняйте задания и отслеживайте оценку.</span></a></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      </div>
+
+      <section class="cs-section cs-section-muted" id="about" data-view="about" aria-labelledby="about-title" hidden aria-hidden="true">
+        <div class="cs-wrap">
+          <p class="cs-eyebrow" data-i18n="aboutEyebrow">О направлении</p>
+          <h2 id="about-title" data-i18n="aboutTitle">Практическое обучение защите цифровых систем</h2>
+          <p class="cs-section-lead" data-i18n="aboutLead">Осваивайте основы и применяйте их в лабораторных заданиях, чтобы понимать, как находить уязвимости и защищать системы.</p>
+          <div class="cs-feature-grid">
+            <article class="cs-feature-card"><span class="cs-feature-index" aria-hidden="true">01</span><h3 data-i18n="featurePracticeTitle">Лабораторная практика</h3><p data-i18n="featurePracticeCopy">До 70% обучения — практика в лабораторных средах на инструментах и учебных кейсах.</p></article>
+            <article class="cs-feature-card"><span class="cs-feature-index" aria-hidden="true">02</span><h3 data-i18n="featureTeamsTitle">Red Team и Blue Team</h3><p data-i18n="featureTeamsCopy">Изучайте логику поиска уязвимостей и подходы к защите сетей и приложений.</p></article>
+            <article class="cs-feature-card"><span class="cs-feature-index" aria-hidden="true">03</span><h3 data-i18n="featureFoundationTitle">Последовательная основа</h3><p data-i18n="featureFoundationCopy">Программа начинается с операционных систем и сетей и постепенно переходит к профильным задачам.</p></article>
+          </div>
+          <aside class="cs-career-outcomes" aria-labelledby="outcomes-title">
+            <div><p class="cs-eyebrow" data-i18n="outcomesEyebrow">Профессиональные направления</p><h3 id="outcomes-title" data-i18n="outcomesTitle">Стартовые роли выпускника</h3></div>
+            <ul><li data-i18n="rolePentester">Pentester</li><li data-i18n="roleSoc">SOC-аналитик</li><li data-i18n="roleNetwork">Инженер по сетевой безопасности</li><li data-i18n="roleForensics">Специалист по форензике</li></ul>
+          </aside>
+          <div class="cs-detail-grid" aria-label="Формат обучения и кому подходит направление">
+            <article class="cs-detail-card"><p class="cs-eyebrow" data-i18n="learningEyebrow">Формат и результаты</p><h3 data-i18n="learningTitle">От разбора сценария к учебной работе</h3><p data-i18n="learningCopy">Студенты разбирают учебные сценарии, работают с сетями, операционными системами и кодом, выполняют лабораторные и другие учебные задания. Работы оцениваются по 100-балльной системе.</p><p data-i18n="submissionCopy">Результат сдают обязательной ссылкой с адресом, начинающимся на http:// или https://; к ней можно добавить комментарий. Загрузка файлов в кабинете не предусмотрена.</p></article>
+            <article class="cs-detail-card"><p class="cs-eyebrow" data-i18n="fitEyebrow">Кому подойдёт</p><h3 data-i18n="fitTitle">Интерес к тому, как устроены системы</h3><p data-i18n="fitIntro">Направление может подойти тем, кто:</p><ul><li data-i18n="fitItem1">любит разбираться в компьютерах, сетях и программном обеспечении;</li><li data-i18n="fitItem2">предпочитает искать причину проблемы по шагам и проверять гипотезы;</li><li data-i18n="fitItem3">готов регулярно выполнять практические задания и документировать результат.</li></ul><p data-i18n="fitNoExperience">Начать можно без предварительного опыта в IT: программа начинается с основ.</p></article>
+          </div>
+
+          <div class="cs-security-tools">
+            <p class="cs-eyebrow" data-i18n="securityEyebrow">Цифровая безопасность</p>
+            <h3 data-i18n="securityTitle">Базовые привычки защиты</h3>
+            <div class="cs-security-grid">
+              <article><button class="cs-security-toggle" type="button" aria-expanded="false" aria-controls="security-password" data-i18n="passwordTitle">Надёжные пароли</button><div id="security-password" hidden><p data-i18n="passwordCopy">Используйте длинные уникальные пароли и включайте многофакторную аутентификацию, где она доступна.</p></div></article>
+              <article><button class="cs-security-toggle" type="button" aria-expanded="false" aria-controls="security-phishing" data-i18n="phishingTitle">Защита от фишинга</button><div id="security-phishing" hidden><p data-i18n="phishingCopy">Проверяйте отправителя и адрес ссылки; подозрительные сообщения уточняйте через отдельный доверенный канал.</p></div></article>
+              <article><button class="cs-security-toggle" type="button" aria-expanded="false" aria-controls="security-mfa" data-i18n="mfaTitle">Многофакторная аутентификация</button><div id="security-mfa" hidden><p data-i18n="mfaCopy">Дополнительный фактор, например приложение-аутентификатор или ключ безопасности, затрудняет вход с одним только паролем.</p></div></article>
+            </div>
+            <div class="cs-checker"><div><h4 data-i18n="checkerTitle">Проверка вымышленной парольной фразы</h4><p data-i18n="checkerCopy">Проверка выполняется в браузере. Не вводите пароль от своей учётной записи.</p></div>
+              <div class="cs-field"><label for="checker-password" data-i18n="checkerLabel">Тестовая парольная фраза</label><input id="checker-password" type="password" autocomplete="off" /><p id="checker-feedback" aria-live="polite" data-i18n="checkerStart">Введите вымышленную парольную фразу.</p><button class="cs-button cs-button-secondary-dark" id="checker-clear" type="button" data-i18n="checkerClear">Очистить</button></div>
+            </div>
+          </div>
+          <div class="cs-quick-actions"><a class="cs-button" href="#apply" data-i18n="heroCta">Оставить заявку</a><a class="cs-button cs-button-secondary" href="#program" data-i18n="programCta">Смотреть программу</a></div>
+        </div>
+      </section>
+
+      <section class="cs-section" id="program" data-view="program" aria-labelledby="program-title" hidden aria-hidden="true">
+        <div class="cs-wrap">
+          <p class="cs-eyebrow" data-i18n="programEyebrow">Программа обучения</p>
+          <h2 id="program-title" data-i18n="programTitle">Профессиональные предметы</h2>
+          <p class="cs-section-lead" data-i18n="programLead">Базовые и профильные дисциплины направления Cyber Security с упором на лабораторную практику.</p>
+          <ol class="cs-subjects">
+            <li><span aria-hidden="true">01</span><div><strong data-i18n="subject1Title">Introduction to Cyber Security</strong><p data-i18n="subject1Description">Базовые принципы защиты информации (CIA), виды киберугроз и атак, управление доступом и паролями, основы шифрования и разбор инцидентов.</p></div></li>
+            <li><span aria-hidden="true">02</span><div><strong data-i18n="subject2Title">Computer Network</strong><p data-i18n="subject2Description">Модели OSI и TCP/IP, IP-адресация и подсети, настройка коммутаторов и маршрутизаторов, анализ трафика в Wireshark и правила межсетевых экранов.</p></div></li>
+            <li><span aria-hidden="true">03</span><div><strong data-i18n="subject3Title">Operating System</strong><p data-i18n="subject3Description">Администрирование Linux (Ubuntu) и Windows, работа в терминале, права доступа, системные политики безопасности, шифрование дисков и работа в виртуальных машинах.</p></div></li>
+            <li><span aria-hidden="true">04</span><div><strong data-i18n="subject4Title">Python</strong><p data-i18n="subject4Description">Синтаксис и структуры данных, скрипты для автоматизации задач, работа с файлами и сетью, разработка серверной логики веб-приложений на Flask.</p></div></li>
+            <li><span aria-hidden="true">05</span><div><strong data-i18n="subject5Title">Java</strong><p data-i18n="subject5Description">Принципы ООП (инкапсуляция, наследование, полиморфизм), коллекции и обработка исключений, проектирование модульных и надёжных приложений.</p></div></li>
+          </ol>
+          <div class="cs-quick-actions"><a class="cs-button" href="#apply" data-i18n="heroCta">Оставить заявку</a><a class="cs-button cs-button-secondary" href="#career" data-i18n="navCareer">Карьера и практика</a></div>
+        </div>
+      </section>
+
+      <div class="cs-view-screen" id="career" data-view="career" hidden aria-hidden="true">
+      <section class="cs-section cs-section-muted" id="faculty" aria-labelledby="faculty-title">
+        <div class="cs-wrap">
+          <p class="cs-eyebrow" data-i18n="facultyEyebrow">Преподаватели</p>
+          <h2 id="faculty-title" data-i18n="facultyTitle">Опыт и предметы</h2>
+          <div class="cs-faculty-grid">
+            <article class="cs-faculty-card">
+              <img src="assets/dastanbek-mazhitov.jpg" alt="Дастанбек Мажитов" data-i18n-alt="dastanAlt" />
+              <p class="cs-faculty-subject">Introduction to Cyber Security</p>
+              <h3>Дастанбек Мажитов</h3>
+              <p class="cs-faculty-role" data-i18n="dastanRole">Инженер по безопасности, EPAM Systems</p>
+              <p data-i18n="dastanBio">Эксперт по кибербезопасности и сооснователь сообщества Kyrgyz Cybersec. Ранее занимал должности менеджера и главного специалиста по информационной безопасности; работал в VEON, Hayot Bank / Birja и CQR.</p>
+            </article>
+            <article class="cs-faculty-card">
+              <p class="cs-faculty-subject">Python</p>
               <h3>Бердибекова Айзада Бердибековна</h3>
-              <p class="faculty-role">Python Instructor</p>
-              <p class="faculty-bio">A FLEX program finalist whose background includes work at a London startup, plus an internship and work experience at the U.S. Embassy.</p>
-              <div class="faculty-tags" aria-label="Experience"><span>FLEX Program Finalist</span><span>London Startup</span><span>U.S. Embassy</span></div>
-            </div>
-          </article>
-          <article class="faculty-card faculty-card-textonly">
-            <div class="faculty-monogram" aria-hidden="true">DA</div>
-            <div class="faculty-info">
-              <p class="faculty-label">COMPUTER NETWORK · OPERATING SYSTEM</p>
+              <p data-i18n="aizadaBio">Выпускница программы FLEX; работала в стартапе в Лондоне, проходила стажировку и работала в посольстве США.</p>
+            </article>
+            <article class="cs-faculty-card">
+              <p class="cs-faculty-subject">Computer Network · Operating System</p>
               <h3>Доолос Айбек уулу</h3>
-              <p class="faculty-role">Deputy Director for Academic Affairs, Engineering College Light Academy</p>
-              <p class="faculty-bio">He holds a PhD in Electrical Engineering and Computer Engineering from King Abdullah University of Science and Technology (KAUST, Saudi Arabia), a master’s degree in Materials Science and Nanotechnology from Bilkent University, and a bachelor’s degree in Physics from Middle East Technical University (METU, Türkiye). He has taught and conducted research at the University of Central Asia (UCA), teaching physics, mathematics, and astronomy, and has prepared students for SAT Math. At Engineering College Light Academy, he oversees academic processes and the development of educational programs.</p>
-              <div class="faculty-tags" aria-label="Education and teaching experience"><span>PhD, KAUST</span><span>UCA Teaching &amp; Research</span><span>Physics &amp; Mathematics</span></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="security-awareness section-pad" id="security" aria-labelledby="security-title">
-        <div class="page-width">
-          <div class="section-heading security-heading"><div><div class="section-kicker"><span>04</span><span>EVERYDAY SECURITY</span></div><h2 id="security-title">Security for Everyone</h2></div><p>Learn how to protect yourself and your personal information online.</p></div>
-          <div class="security-cards">
-            <article class="security-card"><button class="security-toggle" type="button" aria-expanded="false"><span class="security-icon" aria-hidden="true">⌁</span><span><strong>Password Security</strong><small>Build safer password habits.</small></span><span class="security-chevron" aria-hidden="true">+</span></button><div class="security-details" hidden><p>Strong passwords are long, unique, and difficult to guess. Reusing a password is risky because one data breach can expose several accounts. A password manager can create and remember unique passwords so you do not have to.</p><ul><li>Prefer a long passphrase you can remember.</li><li>Use a different password for every important account.</li><li>Turn on multi-factor authentication where it is available.</li></ul></div></article>
-            <article class="security-card"><button class="security-toggle" type="button" aria-expanded="false"><span class="security-icon" aria-hidden="true">◌</span><span><strong>Phishing Awareness</strong><small>Pause before you click.</small></span><span class="security-chevron" aria-hidden="true">+</span></button><div class="security-details" hidden><p>Phishing messages impersonate trusted people or services to trick you into sharing information or opening something unsafe. Check the sender, urgency, spelling, link destination, and unexpected attachments through a separate trusted channel.</p><div class="phishing-example"><strong>Fictional example</strong><p>“Your study account will close today. Confirm now at <u>example.invalid/verify</u>.”</p></div><p>Do not reply or click. Report the message, delete it, and contact the organization using an address you already trust.</p></div></article>
-            <article class="security-card"><button class="security-toggle" type="button" aria-expanded="false"><span class="security-icon" aria-hidden="true">◎</span><span><strong>Two-Factor Authentication</strong><small>Add another proof of identity.</small></span><span class="security-chevron" aria-hidden="true">+</span></button><div class="security-details" hidden><p>Two-factor authentication (2FA) asks for a password plus a separate factor, such as something you have. Authenticator apps and security keys make it harder for someone with only your password to sign in.</p><p>Email verification during registration confirms that you control an email address; it is not the same as ongoing two-factor authentication for every sign-in.</p></div></article>
-          </div>
-          <div class="password-checker" aria-labelledby="checker-title"><div><p class="eyebrow eyebrow-light"><span class="eyebrow-dot" aria-hidden="true"></span> Private, local analysis</p><h3 id="checker-title">Try the password strength checker</h3><p>Use a fictional test password. This tool never sends, logs, or stores what you type.</p></div><div class="checker-controls"><label for="checker-password">Test password</label><div class="password-input"><input id="checker-password" type="password" autocomplete="off" placeholder="Type a fictional password" /><button type="button" data-toggle-password="checker-password" aria-label="Show password">Show</button></div><div class="strength-meter" aria-live="polite"><span></span><span></span><span></span></div><div class="strength-labels"><span>Weak</span><span>Medium</span><span>Strong</span></div><p id="checker-feedback" class="checker-feedback">Start with a long, unique passphrase.</p><button class="button button-outline checker-clear" type="button" id="checker-clear">Clear</button></div></div>
-        </div>
-      </section>
-
-      <section class="experience section-pad" id="experience" aria-labelledby="experience-title">
-        <div class="page-width experience-layout">
-          <div class="experience-visual" aria-hidden="true">
-            <div class="visual-stamp">LEARN<br /><span>·</span><br />TOGETHER</div>
-            <div class="visual-line line-one"></div><div class="visual-line line-two"></div>
-            <div class="visual-orb"><span>CS</span></div>
-            <div class="visual-caption"><span>FIELD NOTES / 01</span><span>ASK · TEST · LEARN</span></div>
-          </div>
-          <div class="experience-copy">
-            <div class="section-kicker"><span>05</span><span>THE LEARNING EXPERIENCE</span></div>
-            <h2 id="experience-title">Make room for questions.</h2>
-            <p class="experience-lead">Good security work starts with curiosity. Learn to pause, look closer, and explain what you find.</p>
-            <div class="experience-item"><span>01</span><div><h3>Guided practice</h3><p>Work through structured activities that connect lessons to practical security tasks.</p></div></div>
-            <div class="experience-item"><span>02</span><div><h3>Learning with others</h3><p>Share ideas, compare approaches, and build confidence through discussion.</p></div></div>
-            <div class="experience-item"><span>03</span><div><h3>A responsible mindset</h3><p>Practice ethically in authorized learning environments and treat people’s data with care.</p></div></div>
-            <a class="inline-link" href="#admissions">Find out about joining <span aria-hidden="true">↗</span></a>
+              <p class="cs-faculty-role" data-i18n="doolosRole">Заместитель директора по учебной части, Engineering College Light Academy</p>
+              <p data-i18n="doolosBio">PhD в области электротехники и компьютерной инженерии, KAUST; магистр материаловедения и нанотехнологий, Bilkent University; бакалавр физики, METU. Преподавал и проводил исследования в UCA, преподавал физику, математику и астрономию, готовил студентов к SAT Math.</p>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="admissions section-pad" id="admissions" aria-labelledby="admissions-title">
-        <div class="page-width admissions-layout">
-          <div class="section-kicker"><span>06</span><span>YOUR NEXT STEP</span></div>
-          <div class="admissions-main">
-            <p class="eyebrow eyebrow-light"><span class="eyebrow-dot" aria-hidden="true"></span> Admissions</p>
-            <h2 id="admissions-title">Start with a conversation.</h2>
-            <p class="admissions-lead">Course dates, fees, and application steps can change. Contact the college to get the latest information and decide whether the program is right for you.</p>
-            <div class="admissions-steps">
-              <div><span>01</span><p>Explore the program and curriculum.</p></div>
-              <div><span>02</span><p>Ask the college about dates and requirements.</p></div>
-              <div><span>03</span><p>Choose your next step with the right information.</p></div>
-            </div>
-            <p class="contact-note">Confirm current dates, fees, and entry requirements with the college before making a decision.</p>
+      <section class="cs-section cs-career-section" aria-labelledby="career-track-title">
+        <div class="cs-wrap">
+          <p class="cs-eyebrow" data-i18n="careerEyebrow">Практика и профессиональные направления</p>
+          <h2 id="career-track-title" data-i18n="careerTrackTitle">Навыки для технических ролей</h2>
+          <p class="cs-section-lead" data-i18n="careerTrackLead">Предметы дают базу для дальнейшего развития в направлениях защиты систем и сетей.</p>
+          <div class="cs-career-grid">
+            <article class="cs-career-card"><span class="cs-career-tag" data-i18n="careerTagNetwork">Сети · Linux · Wireshark</span><h3 data-i18n="careerSocTitle">SOC Analyst L1</h3><p data-i18n="careerSocCopy">Начальный трек: наблюдение за событиями, чтение сетевых данных и передача подозрительных случаев на разбор.</p></article>
+            <article class="cs-career-card"><span class="cs-career-tag" data-i18n="careerTagNetwork">Сети · Linux · Wireshark</span><h3 data-i18n="careerNetworkTitle">Network Security Engineer</h3><p data-i18n="careerNetworkCopy">Работа с сетевой архитектурой, правилами доступа, сегментацией и базовыми средствами защиты сети.</p></article>
+            <article class="cs-career-card"><span class="cs-career-tag" data-i18n="careerTagCode">Python · Java · Web</span><h3 data-i18n="careerPentestTitle">Junior Pentester / AppSec</h3><p data-i18n="careerPentestCopy">Изучение поверхности веб-приложений и безопасная проверка уязвимостей в разрешённых учебных средах.</p></article>
+            <article class="cs-career-card"><span class="cs-career-tag" data-i18n="careerTagSystems">Linux · Windows · Сети</span><h3 data-i18n="careerSysadminTitle">Linux Systems Administrator</h3><p data-i18n="careerSysadminCopy">Настройка операционных систем, пользователей и разрешений; поддержка надёжной работы систем.</p></article>
           </div>
-          <div class="admissions-mark" aria-hidden="true"><span>CS</span><i>ACADEMY</i></div>
+          <div class="cs-career-note"><h3 data-i18n="careerVisitTitle">Знакомство с телекоммуникационной отраслью</h3><p data-i18n="careerVisitCopy">На сайте колледжа опубликован материал о визите студентов в головной офис мобильного оператора «О!» и знакомстве с телекоммуникациями.</p><a href="https://lace.edupage.org/" target="_blank" rel="noopener noreferrer" data-i18n="careerVisitLink">Материал на сайте колледжа</a></div>
+          <div class="cs-quick-actions"><a class="cs-button" href="#apply" data-i18n="heroCta">Оставить заявку</a><a class="cs-button cs-button-secondary" href="#program" data-i18n="programCta">Смотреть программу</a></div>
         </div>
       </section>
+      </div>
+
+      <section class="cs-section cs-section-muted" id="events" data-view="events" aria-labelledby="events-title" hidden aria-hidden="true">
+        <div class="cs-wrap">
+          <p class="cs-eyebrow" data-i18n="eventsEyebrow">Новости колледжа</p><h2 id="events-title" data-i18n="eventsTitle">События и объявления</h2>
+          <p class="cs-section-lead" data-i18n="eventsLead">Публикуем только подтверждённые материалы; новые записи можно добавлять в каталог событий.</p>
+          <div class="cs-event-filters" role="group" aria-label="Фильтр событий" data-i18n-aria="eventFiltersLabel">
+            <button type="button" data-event-filter="all" aria-pressed="true" data-i18n="eventFilterAll">Все</button><button type="button" data-event-filter="event" aria-pressed="false" data-i18n="eventFilterEvents">События</button><button type="button" data-event-filter="achievement" aria-pressed="false" data-i18n="eventFilterAchievements">Достижения</button><button type="button" data-event-filter="announcement" aria-pressed="false" data-i18n="eventFilterAnnouncements">Анонсы</button>
+          </div>
+          <div class="cs-events-grid" data-events-list></div>
+          <p class="cs-events-empty" data-events-empty hidden data-i18n="eventsEmpty">В этой категории пока нет опубликованных материалов.</p>
+          <div class="cs-quick-actions"><a class="cs-button" href="#apply" data-i18n="heroCta">Оставить заявку</a><a class="cs-button cs-button-secondary" href="#program" data-i18n="programCta">Смотреть программу</a></div>
+        </div>
+      </section>
+
+      <div class="cs-view-screen" id="apply" data-view="apply" hidden aria-hidden="true">
+      <section class="cs-section" id="admissions-info" aria-labelledby="admissions-title">
+        <div class="cs-wrap cs-admissions-grid">
+          <div class="cs-admissions-copy"><p class="cs-eyebrow" data-i18n="admissionsEyebrow">Поступление</p><h2 id="admissions-title" data-i18n="admissionsTitle">Обсудите следующий шаг</h2><p data-i18n="admissionsCopy">Направление подходит выпускникам 9, 10 и 11 классов, новичкам в IT и тем, кому важна безопасность систем. Начать можно с нуля при интересе к технологиям.</p><p data-i18n="admissionsContact">Оставьте заявку на консультацию, чтобы обсудить поступление с приёмной комиссией.</p><a class="cs-button cs-button-dark" href="#inquiry" data-i18n="admissionsCta">Обсудить поступление</a></div>
+
+        </div>
+      </section>
+
+      <section class="cs-section cs-section-muted" id="contacts" aria-labelledby="contacts-title">
+        <div class="cs-wrap cs-contact-grid"><div class="cs-contact-card"><p class="cs-eyebrow" data-i18n="contactsNav">Контакты</p><h2 id="contacts-title" data-i18n="collegeFull">Инженерный колледж Light Academy</h2><p><span data-i18n="addressLabel">Адрес:</span> <span data-i18n="addressValue">г. Бишкек, 6-й мкр., ул. Саякбая Каралаева, 7а/1 (ориентир: ул. Сухэ-Батора, 23)</span></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=6th+microdistrict%2C+Sayakbay+Karalaev+Street+7a%2F1%2C+Bishkek%2C+Kyrgyzstan" target="_blank" rel="noopener noreferrer" data-i18n="mapLink">Открыть карту</a></p><p><span data-i18n="phoneLabelContact">Телефон:</span> <a href="tel:+996500154419">+996 500 154 419</a></p><p><a href="https://wa.me/996500154419" target="_blank" rel="noopener noreferrer" data-i18n="whatsappLink">Написать в WhatsApp</a></p><p><span data-i18n="collegePhonesLabel">&#x0422;&#x0435;&#x043B;&#x0435;&#x0444;&#x043E;&#x043D;&#x044B;&#x0020;&#x043A;&#x043E;&#x043B;&#x043B;&#x0435;&#x0434;&#x0436;&#x0430;&#x003A;</span> <a href="tel:+996501990550">0501 990 550</a>, <a href="tel:+996755990550">0755 990 550</a></p><p><span data-i18n="departmentEmailLabel">&#x0422;&#x0435;&#x0445;&#x043F;&#x043E;&#x0434;&#x0434;&#x0435;&#x0440;&#x0436;&#x043A;&#x0430;&#x003A;</span> <a href="mailto:ITDepartment@college.edu.kg">ITDepartment@college.edu.kg</a></p><p><span data-i18n="websiteLabel">Сайт:</span> <a href="https://lace.edupage.org" target="_blank" rel="noopener noreferrer">lace.edupage.org</a></p><p><span data-i18n="emailLabel">Email:</span> <a href="mailto:info@college.edu.kg">info@college.edu.kg</a></p></div>
+          <div class="cs-inquiry" id="inquiry"><p class="cs-eyebrow" data-i18n="inquiryEyebrow">Связаться с приёмной комиссией</p><h2 data-i18n="inquiryTitle">Заявка на консультацию</h2>
+            <form id="inquiry-form" novalidate>
+              <div class="cs-honeypot" aria-hidden="true"><label for="application-website">Website</label><input id="application-website" name="website" tabindex="-1" autocomplete="off" /></div>
+              <div class="cs-field"><label for="applicant-name" data-i18n="nameLabel">Имя</label><input id="applicant-name" name="name" autocomplete="name" required /></div>
+              <div class="cs-field"><label for="applicant-phone" data-i18n="phoneLabel">Номер телефона</label><input id="applicant-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+              <div class="cs-field"><label for="inquiry-purpose" data-i18n="purposeLabel">Цель обращения</label><select id="inquiry-purpose" name="purpose" required><option value="" data-i18n="purposePlaceholder">Выберите цель</option><option value="admissions_consultation" data-i18n="purposeConsult">Консультация по поступлению</option><option value="open_day" data-i18n="purposeOpenDay">День открытых дверей</option><option value="trial_lesson" data-i18n="purposeTrial">Пробный урок</option></select></div>
+              <div class="cs-field"><label for="contact-messenger" data-i18n="messengerLabel">Предпочтительный способ связи (необязательно)</label><select id="contact-messenger" name="messenger"><option value="" data-i18n="messengerNone">Не выбран</option><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option></select></div>
+              <label class="cs-consent"><input id="consent" name="consent" type="checkbox" required /><span data-i18n="consentLabel">Согласен(на) на обработку персональных данных</span></label>
+              <p class="cs-form-message" id="inquiry-message" role="status" aria-live="polite"></p>
+              <button class="cs-button" id="inquiry-submit" type="submit" data-i18n="submit">Отправить заявку</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="page-width footer-top">
-        <a class="brand footer-brand" href="#home" aria-label="CyberShield Academy, back to top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 27 7v8c0 7-4.4 12-11 15C9.4 27 5 22 5 15V7l11-4Z"/><path d="m11 16 3.2 3.2L21 12"/></svg></span><span class="brand-name">CyberShield <span>Academy</span></span></a>
-        <p>Curiosity is a good place to start.</p>
-        <a class="back-top" href="#home">Back to top ↑</a>
+    <footer class="cs-footer">
+      <div class="cs-wrap cs-footer-main">
+        <a class="cs-brand" href="#home" data-view-link="home" data-i18n-aria="brandHome"><svg class="cs-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8c0 7-4.4 12-11 15C9.4 27 5 22 5 15V7l11-4Z"/><path d="m11 16 3.2 3.2L21 12"/></svg><span data-i18n="brandShort">Инженерный колледж Light Academy | Кибербезопасность</span></a>
+        <div class="cs-footer-tools">
+          <div class="cs-languages" role="group" aria-label="Язык интерфейса" data-i18n-aria="language"><button type="button" data-language="ru" aria-pressed="true">RU</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
+          <a href="#home" data-view-link="home" data-i18n="backHome">На главную ↑</a>
+        </div>
       </div>
-      <div class="page-width footer-bottom"><span>© <span id="year">2026</span> CyberShield Academy</span><span>Learn carefully. Build responsibly.</span></div>
+      <div class="cs-wrap cs-footer-bottom"><span>© <span id="year"></span> <span data-i18n="footerName">Кибербезопасность (Cyber Security) — Инженерный колледж Light Academy</span></span></div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js" defer></script>
-    <script src="auth.js" defer></script>
-    <script src="translations.js" defer></script>
-    <script src="script.js" defer></script>
   </body>
 </html>

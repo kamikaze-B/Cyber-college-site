@@ -1,7 +1,8 @@
 (function () {
   const config = window.CYBERSHIELD_SUPABASE || {};
-  const configured = config.url && config.anonKey && !config.url.includes("YOUR_") && !config.anonKey.includes("YOUR_");
-  const client = configured && window.supabase ? window.supabase.createClient(config.url, config.anonKey) : null;
+  const key = config.publishableKey || config.anonKey || "";
+  const configured = config.url && key && !config.url.includes("YOUR_") && !key.includes("YOUR_");
+  const client = configured && window.supabase ? window.supabase.createClient(config.url, key) : null;
   window.cyberShieldAuth = { client, configured };
 
   window.cyberShieldAuth.getSafeNextPath = function getSafeNextPath(value) {
