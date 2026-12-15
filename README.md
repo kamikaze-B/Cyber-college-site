@@ -1,6 +1,6 @@
-# CyberShield Academy
+# Cyber Security
 
-Static CyberShield Academy website with public cybersecurity education content and Supabase Auth preparation.
+Static Cyber Security website with public cybersecurity education content and Supabase Auth preparation.
 
 ## Local setup
 
