@@ -12,6 +12,7 @@
     <script src="supabase-config.js" defer></script>
     <script src="auth.js" defer></script>
     <script src="translations.js" defer></script>
+    <script src="contact-config.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body class="cs-site">
@@ -316,6 +317,7 @@
               <label class="cs-consent"><input id="consent" name="consent" type="checkbox" required /><span data-i18n="consentLabel">Согласен(на) на обработку персональных данных</span></label>
               <p class="cs-form-message" id="inquiry-message" role="status" aria-live="polite"></p>
               <button class="cs-button" id="inquiry-submit" type="submit" data-i18n="submit">Отправить заявку</button>
+              <a class="cs-button cs-button-whatsapp" id="inquiry-whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.1-3.7-8.3ZM12.1 21.8h-.1a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.1 12c0-5.5 4.5-10 10-10 2.7 0 5.2 1 7.1 2.9a9.9 9.9 0 0 1 2.9 7.1c0 5.4-4.5 9.8-10 9.8Z"/><path d="M17.6 14.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.4.8-1.4.1-.2.1-.4 0-.6l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.7 5.8 5.2.8.3 1.4.5 1.9.7.8.2 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/></svg><span data-i18n="sendWhatsApp">Отправить заявку в WhatsApp</span></a>
             </form>
           </div>
         </div>

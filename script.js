@@ -256,22 +256,46 @@
   const message = document.querySelector("#inquiry-message");
   const submit = document.querySelector("#inquiry-submit");
   if (form && message && submit) {
-    async function logSubmissionFailure(error) {
-      console.error("[application] Supabase submission failed:", error);
-      const response = error?.context;
-      if (response && typeof response.clone === "function") {
-        try {
-          const details = await response.clone().text();
-          console.error("[application] Supabase response:", response.status, details || response.statusText);
-          return;
-        } catch (readError) {
-          console.error("[application] Could not read Supabase error response:", readError);
-        }
-      }
-      if (error?.message) console.error("[application] Error message:", error.message);
-    }
-
     let isSubmitting = false;
+    const whatsappLink = document.querySelector("#inquiry-whatsapp");
+    const contactConfig = window.CYBER_CONTACTS || {};
+    const purposeLabels = {
+      admissions_consultation: "Консультация по поступлению",
+      open_day: "День открытых дверей",
+      trial_lesson: "Пробный урок"
+    };
+    const contactLabels = { whatsapp: "WhatsApp", telegram: "Telegram" };
+    const setWhatsAppLink = (fullName, phoneNumber, purposeValue, preferredContact) => {
+      if (!whatsappLink || !/^\d{8,15}$/.test(String(contactConfig.consultationWhatsApp || ""))) return;
+      const messageText = [
+        contactConfig.collegeName || "Инженерный колледж Light Academy",
+        `Имя: ${fullName}`,
+        `Телефон: ${phoneNumber}`,
+        `Цель обращения: ${purposeLabels[purposeValue] || purposeValue}`,
+        `Предпочтительный способ связи: ${contactLabels[preferredContact] || "Не выбран"}`
+      ].join("\n");
+      whatsappLink.href = `https://wa.me/${contactConfig.consultationWhatsApp}?text=${encodeURIComponent(messageText)}`;
+      whatsappLink.hidden = false;
+    };
+    const consultationPhone = String(contactConfig.consultationWhatsApp || "");
+    const contactCard = document.querySelector(".cs-contact-card");
+    if (contactCard && /^\d{8,15}$/.test(consultationPhone) && !contactCard.querySelector("[data-consultation-contact]")) {
+      const contactParagraph = document.createElement("p");
+      contactParagraph.dataset.consultationContact = "true";
+      const label = document.createElement("span");
+      label.setAttribute("data-i18n", "consultationContactLabel");
+      const phoneLink = document.createElement("a");
+      phoneLink.href = `tel:+${consultationPhone}`;
+      phoneLink.textContent = `+${consultationPhone}`;
+      const separator = document.createTextNode(" · ");
+      const chatLink = document.createElement("a");
+      chatLink.href = `https://wa.me/${consultationPhone}`;
+      chatLink.target = "_blank";
+      chatLink.rel = "noopener noreferrer";
+      chatLink.setAttribute("data-i18n", "consultationWhatsApp");
+      contactParagraph.append(label, document.createTextNode(" "), phoneLink, separator, chatLink);
+      contactCard.append(contactParagraph);
+    }
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (submit.disabled || isSubmitting) return;
@@ -282,7 +306,8 @@
       const consent = form.querySelector('[name="consent"]');
       if (!name || !phone || !purpose || !consent) return;
       const phoneDigits = phone.value.replace(/\D/g, "");
-      const invalid = !name.value.trim() ? [name, "errorName"]
+      if (whatsappLink) { whatsappLink.hidden = true; whatsappLink.href = "#"; }
+      const invalid = name.value.trim().length < 2 || name.value.trim().length > 160 ? [name, "errorName"]
         : (phoneDigits.length < 7 || phoneDigits.length > 15) ? [phone, "errorPhone"]
         : !purpose.value ? [purpose, "errorPurpose"]
         : !consent.checked ? [consent, "errorConsent"] : null;
@@ -297,57 +322,37 @@
       submit.disabled = true;
       const auth = window.cyberShieldAuth;
       if (!auth?.configured || !auth.client) {
-        try {
-          const storageKey = "cyber-security-applications";
-          const previous = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
-          const sameRecentSubmission = previous.some((item) => item.full_name === name.value.trim() &&
-            item.phone === phone.value.trim() && item.purpose === purpose.value &&
-            Date.now() - Date.parse(item.created_at) < 30000);
-          if (sameRecentSubmission) {
-            message.textContent = lookup("successLocal", language);
-            message.classList.add("is-success");
-            form.reset();
-            return;
-          }
-          const application = {
-            id: window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`,
-            full_name: name.value.trim(),
-            phone: phone.value.trim(),
-            purpose: purpose.value,
-            preferred_contact: form.querySelector('[name="messenger"]')?.value || null,
-            consent_given: true,
-            status: "new",
-            created_at: new Date().toISOString(),
-            delivery: "local-demo"
-          };
-          window.localStorage.setItem(storageKey, JSON.stringify([application, ...previous].slice(0, 100)));
-          message.textContent = lookup("successLocal", language);
-          message.classList.add("is-success");
-          form.reset();
-        } catch (_error) {
-          message.textContent = lookup("errorSend", language);
-          message.classList.add("is-error");
-        } finally {
-          submit.disabled = false;
-          isSubmitting = false;
-        }
+        message.textContent = lookup("serviceUnavailable", language);
+        message.classList.add("is-error");
+        submit.disabled = false;
+        isSubmitting = false;
         return;
       }
+      const fullName = name.value.trim();
+      const phoneValue = phone.value.trim();
+      const purposeValue = purpose.value;
+      const preferredContact = form.querySelector('[name="messenger"]')?.value || null;
       try {
         const { data, error } = await auth.client.functions.invoke("submit-application", { body: {
-          full_name: name.value.trim(),
-          purpose: purpose.value,
-          preferred_contact: form.querySelector('[name="messenger"]')?.value || null,
+          full_name: fullName,
+          phone: phoneValue,
+          purpose: purposeValue,
+          preferred_contact: preferredContact,
           consent_given: true,
           website: form.querySelector('[name="website"]')?.value || ""
         } });
         if (error) throw error;
+        if (!data?.ok) throw new Error("application_save_failed");
         message.textContent = data?.emailSent === false ? lookup("successEmailPartial", language) : lookup("successSend", language);
         message.classList.add("is-success");
+        setWhatsAppLink(fullName, phoneValue, purposeValue, preferredContact);
         form.reset();
       } catch (error) {
-        await logSubmissionFailure(error);
-        message.textContent = lookup("errorSend", language);
+        const status = Number(error?.context?.status || error?.status || 0);
+        message.textContent = status === 429 ? lookup("errorRateLimit", language)
+          : status === 403 ? lookup("errorOrigin", language)
+            : status === 503 ? lookup("errorService", language)
+              : lookup("errorSend", language);
         message.classList.add("is-error");
       } finally {
         submit.disabled = false;

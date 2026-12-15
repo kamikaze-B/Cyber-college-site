@@ -358,6 +358,9 @@ h1, h2, h3 { text-wrap: balance; }
 .cs-button:hover { color: var(--cs-white) !important; background: var(--cs-brand-hover); }
 .cs-button:focus-visible { outline-color: var(--cs-ink); }
 .cs-button:disabled { cursor: not-allowed; opacity: .65; }
+.cs-button-whatsapp { margin-top: var(--cs-space-3); color: var(--cs-ink) !important; background: var(--color-melon); }
+.cs-button-whatsapp:hover { color: var(--cs-ink) !important; background: var(--color-sky-cloud); }
+.cs-button-whatsapp svg { width: 1.2em; height: 1.2em; fill: currentColor; }
 .cs-button-secondary { border: 1px solid var(--cs-ink); color: var(--cs-ink) !important; background: var(--color-lychee); }
 .cs-button-secondary:hover { color: var(--cs-ink) !important; background: var(--color-melon); }
 .cs-button-secondary-dark { border: 1px solid var(--cs-ink); color: var(--cs-ink) !important; background: var(--color-lychee); }
