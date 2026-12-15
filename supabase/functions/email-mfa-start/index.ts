@@ -43,6 +43,13 @@ Deno.serve(async (request) => {
     return json({ error: limited ? "rate_limited" : "challenge_unavailable" }, limited ? 429 : 503);
   }
 
+  // Audit metadata intentionally excludes the email address, OTP, token, and IP address.
+  await admin.rpc("write_security_audit_event", {
+    p_actor_user_id: userData.user.id,
+    p_event_type: "mfa.challenge_issued",
+    p_metadata: { channel: "email" },
+  });
+
   const emailResponse = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
@@ -50,6 +57,11 @@ Deno.serve(async (request) => {
   });
   if (!emailResponse.ok) {
     await admin.rpc("cancel_email_mfa_challenge", { p_challenge_id: challengeId });
+    await admin.rpc("write_security_audit_event", {
+      p_actor_user_id: userData.user.id,
+      p_event_type: "mfa.delivery_failed",
+      p_metadata: { channel: "email" },
+    });
     return json({ error: "email_unavailable" }, 503);
   }
   return json({ challengeId, expiresAt });
