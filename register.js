@@ -8,8 +8,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const auth = window.cyberShieldAuth;
   const config = window.CYBERSHIELD_SUPABASE || {};
   let captchaToken = "";
+  if (!form || !message || !password || !meter || !copy || !auth) return;
 
-  auth.mountTurnstile(turnstile, (token) => { captchaToken = token; });
+  auth.mountTurnstile(turnstile, (token) => { captchaToken = token; }).then((ready) => {
+    if (config.turnstileSiteKey && !ready) message.textContent = "The security check could not load. Check the connection and try again.";
+  });
   const update = () => {
     const result = window.passwordScore(password.value);
     meter.dataset.level = result.level;
@@ -32,34 +35,36 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!auth.configured) { message.textContent = "Supabase is not configured yet."; return; }
     if (!auth.isValidDisplayName(name)) { message.textContent = "Enter a name between 1 and 120 characters."; return; }
     if (!auth.isValidEmail(email)) { message.textContent = "Enter a valid email address."; return; }
-    if (config.turnstileSiteKey && !captchaToken) { message.textContent = "Complete the security check before creating an account."; return; }
-    if (result.level === "weak" || password.value.length < 15) { message.textContent = "Choose a stronger password with at least 15 characters."; return; }
+    if (config.turnstileSiteKey && !captchaToken) { auth.retryTurnstile(turnstile); message.textContent = "Complete the security check before creating an account."; return; }
+    if (result.level === "weak" || password.value.length < 12) { message.textContent = "Choose a stronger password with at least 12 characters."; return; }
     if (password.value !== confirm) { message.textContent = "Passwords do not match."; return; }
 
     const button = form.querySelector("button[type=submit]");
     button.disabled = true;
     button.textContent = "Creating account…";
-    const { error } = await auth.client.auth.signUp({
-      email,
-      password: password.value,
-      options: {
-        data: { full_name: name },
-        emailRedirectTo: `${window.location.origin}/verify.html`,
-        captchaToken: captchaToken || undefined
-      }
-    });
-    button.disabled = false;
-    button.innerHTML = "Create account <span aria-hidden=\"true\">↗</span>";
-    auth.resetTurnstile(turnstile);
-    captchaToken = "";
-    if (error) {
+    try {
+      const { error } = await auth.withTimeout(auth.client.auth.signUp({
+        email,
+        password: password.value,
+        options: {
+          data: { full_name: name },
+          emailRedirectTo: `${window.location.origin}/verify.html`,
+          captchaToken: captchaToken || undefined
+        }
+      }));
+      if (error) throw error;
+      message.className = "form-message success";
+      message.textContent = "Check your email for the six-digit verification code.";
+      sessionStorage.setItem("cybershield_pending_email", email);
+      window.setTimeout(() => { window.location.href = "verify.html"; }, 700);
+    } catch (error) {
       message.textContent = auth.describeAuthError(error, "We could not create the account. Check the details and try again.");
-      return;
+    } finally {
+      button.disabled = false;
+      button.innerHTML = "Create account <span aria-hidden=\"true\">↗</span>";
+      auth.resetTurnstile(turnstile);
+      captchaToken = "";
     }
-    message.className = "form-message success";
-    message.textContent = "Check your email for the six-digit verification code.";
-    sessionStorage.setItem("cybershield_pending_email", email);
-    window.setTimeout(() => { window.location.href = "verify.html"; }, 700);
   });
   update();
 });

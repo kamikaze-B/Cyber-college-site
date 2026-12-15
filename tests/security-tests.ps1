@@ -38,6 +38,7 @@ Get-ChildItem -Path $root -Filter '*.html' -File | ForEach-Object {
 $auth = Get-Content -Raw (Join-Path $root 'auth.js')
 $mfaMigration = Get-Content -Raw (Join-Path $root 'supabase/migrations/202612140001_email_mfa.sql')
 $securityMigration = Get-Content -Raw (Join-Path $root 'supabase/migrations/202612150001_security_controls.sql')
+$profilesMigration = Get-Content -Raw (Join-Path $root 'supabase/migrations/202612150002_profiles.sql')
 $mfaStart = Get-Content -Raw (Join-Path $root 'supabase/functions/email-mfa-start/index.ts')
 $mfaVerify = Get-Content -Raw (Join-Path $root 'supabase/functions/email-mfa-verify/index.ts')
 $loginSource = Get-Content -Raw (Join-Path $root 'login.js')
@@ -72,6 +73,16 @@ Assert-Contains 'password recovery preserved' $resetSource 'resetPasswordForEmai
 Assert-Contains 'email OTP verification preserved' $verifySource 'verifyOtp'
 Assert-Contains 'email MFA verification preserved' $mfaClientSource 'email-mfa-verify'
 Assert-Contains 'applications RLS requires MFA' $securityMigration 'Admins can read applications'
+Assert-Contains 'profiles table' $profilesMigration 'public.profiles'
+Assert-Contains 'profiles RLS' $profilesMigration 'enable row level security'
+Assert-Contains 'profiles own-row policy' $profilesMigration 'users can read their own profile'
+Assert-Contains 'server-owned profile progress' $profilesMigration 'revoke all on public.profiles from authenticated'
+Assert-Contains 'Turnstile loader timeout' $auth 'turnstile_timeout'
+Assert-Contains 'direct sign-in captcha token' $loginSource 'options: { captchaToken: captchaToken || undefined }'
+Assert-Contains 'sign-in request timeout' $loginSource 'auth.withTimeout'
+Assert-Contains 'registration request timeout' $registerSource 'auth.withTimeout'
+Assert-Contains 'auth tabs on login' (Get-Content -Raw (Join-Path $root 'login.html')) 'auth-tabs'
+Assert-Contains 'auth tabs on registration' (Get-Content -Raw (Join-Path $root 'register.html')) 'auth-tabs'
 
 if ($failures.Count -gt 0) {
   $failures | ForEach-Object { "FAIL: $_" }

@@ -8,8 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     message.className = "form-message";
-    if (passwordInput.value.length < 15) {
-      message.textContent = "Use a password with at least 15 characters.";
+    const passwordResult = window.passwordScore(passwordInput.value);
+    if (passwordInput.value.length < 12 || passwordResult.level === "weak") {
+      message.textContent = "Use a strong password with at least 12 characters.";
       return;
     }
     const client = window.cyberShieldAuth?.client;
@@ -19,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     button.disabled = true;
     try {
-      const { error } = await client.auth.updateUser({ password: passwordInput.value });
+      const { error } = await window.cyberShieldAuth.withTimeout(client.auth.updateUser({ password: passwordInput.value }));
       if (error) throw error;
       message.className = "form-message success";
       message.textContent = "Password updated. Redirecting to sign in…";

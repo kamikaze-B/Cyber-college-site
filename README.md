@@ -17,7 +17,7 @@ Serve this folder from a local web server (for example, VS Code Live Server). Op
 
 ## Test the flow
 
-- Register with a real email address and a new password of at least 15 characters.
+- Register with a real email address and a new password of at least 12 characters.
 - Confirm that weak/common/repeated passwords are rejected before submission.
 - Use the six-digit code from the email once, then confirm that an incorrect or expired code is rejected.
 - Sign out and sign back in with the same email/password without repeating registration verification.
@@ -72,6 +72,14 @@ This custom email challenge is an application-level second step, not Supabase's 
 ### Release parity check
 
 Before publishing, verify that the deployed static assets include the latest authentication fixes. In particular, `register.js`, `reset.js`, `verify.js`, and `auth.js` must be from the same revision as the local checkout. `signUp`, `resetPasswordForEmail`, and verification-code resend must pass the short-lived Turnstile `captchaToken`; otherwise Supabase Auth rejects the request when CAPTCHA is enabled. Compare the deployed asset contents or deployment source revision with `git rev-parse HEAD` after every publish.
+
+## Auth and Turnstile deployment checklist
+
+- In Cloudflare Turnstile, the public Site Key must be registered for every exact hostname used for testing and production. Add `localhost` and `127.0.0.1` for local testing, plus the final Pages/custom-domain hostname. Do not put the Turnstile Secret Key in this repository.
+- In Supabase Authentication → Bot and Abuse Protection, enable Cloudflare Turnstile and set the matching Site Key and Secret Key. The auth pages pass a fresh `captchaToken` directly to `signInWithPassword`, `signUp`, `resetPasswordForEmail`, and signup-code resend.
+- Keep the response headers in `_headers`; the CSP intentionally allows `https://challenges.cloudflare.com`, the Supabase project origin, and the Supabase JS CDN. If the deployment uses a different host or proxy, preserve these directives when copying the policy.
+- Set Supabase Authentication → Password minimum length to **12** and keep email confirmation enabled. Apply the migrations in timestamp order, including `202612150002_profiles.sql`, only after reviewing them.
+- Add the exact HTTPS URLs for `verify.html`, `update-password.html`, `profile.html`, and `mfa.html` to Supabase Auth redirect allowlists. No Supabase migration, secret update, or external deployment is performed by the local code changes.
 
 ## Integration branch security note
 

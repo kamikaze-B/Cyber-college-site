@@ -39,7 +39,7 @@
 
 В supabase-config.js записаны только публичные значения: URL проекта, publishable key и Turnstile Site Key. Site Key является клиентским идентификатором; Supabase Secret/Service Role key и Cloudflare Turnstile Secret Key в браузерный код не добавлять. Доступа к Supabase Dashboard в этой сессии нет, поэтому серверные параметры ниже нужно проверить и включить владельцу проекта.
 
-1. В Supabase Dashboard откройте Authentication → Settings → Password и установите минимальную длину пароля 15 символов. Клиентская форма дополнительно проверяет длину при обновлении пароля, но серверная настройка обязательна для всех Auth API-вызовов.
+1. В Supabase Dashboard откройте Authentication → Settings → Password и установите минимальную длину пароля 12 символов. Клиентская форма дополнительно проверяет длину при обновлении пароля, но серверная настройка обязательна для всех Auth API-вызовов.
 2. В Authentication → Sign In / Providers → Email включите подтверждение email. Для созданных администратором аккаунтов используйте приглашение/подтверждение через Supabase Auth; неподтверждённые пользователи не допускаются в кабинет.
 3. В Authentication → Bot and Abuse Protection включите CAPTCHA, выберите Cloudflare Turnstile и добавьте Turnstile Secret Key. Site Key уже подключён на страницах входа и восстановления пароля, а одноразовый captchaToken передаётся в Supabase Auth. Без сохранённого Secret Key в Dashboard серверная проверка CAPTCHA не включится.
 4. В Authentication → URL Configuration → Redirect URLs добавьте точные адреса production-сайта и локальной проверки, включая /update-password.html. В Cloudflare Turnstile разрешите те же hostname (локально — localhost при разработке).
