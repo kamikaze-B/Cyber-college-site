@@ -11,8 +11,63 @@ function keyFromEnv(name: string, jsonName: string): string | null {
   try { return JSON.parse(Deno.env.get(jsonName) ?? "{}").default ?? null; } catch { return null; }
 }
 
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character);
+function base64Url(bytes: Uint8Array): string {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+async function sendGmailMessage(recipient: string, otp: string): Promise<boolean> {
+  const clientId = Deno.env.get("GOOGLE_CLIENT_ID");
+  const clientSecret = Deno.env.get("GOOGLE_CLIENT_SECRET");
+  const refreshToken = Deno.env.get("GOOGLE_REFRESH_TOKEN");
+  const sender = Deno.env.get("GMAIL_MFA_FROM");
+  if (!clientId || !clientSecret || !refreshToken || !sender || /[\r\n]/.test(sender) || /[\r\n]/.test(recipient)) return false;
+
+  let tokenResponse: Response;
+  try {
+    tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        client_id: clientId,
+        client_secret: clientSecret,
+        refresh_token: refreshToken,
+        grant_type: "refresh_token",
+      }),
+    });
+  } catch {
+    return false;
+  }
+  if (!tokenResponse.ok) return false;
+  const tokenPayload = await tokenResponse.json().catch(() => null) as { access_token?: string } | null;
+  if (!tokenPayload?.access_token) return false;
+
+  const html = `<p>Your CyberShield sign-in code is <strong>${otp}</strong>.</p><p>It expires in 5 minutes and can be used once.</p>`;
+  const mime = [
+    `From: ${sender}`,
+    `To: ${recipient}`,
+    "Subject: Your CyberShield sign-in code",
+    "MIME-Version: 1.0",
+    "Content-Type: text/html; charset=UTF-8",
+    "",
+    html,
+  ].join("\r\n");
+
+  try {
+    const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${tokenPayload.access_token}`,
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ raw: base64Url(new TextEncoder().encode(mime)) }),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
 }
 
 Deno.serve(async (request) => {
@@ -24,9 +79,7 @@ Deno.serve(async (request) => {
   const publishableKey = keyFromEnv("SUPABASE_ANON_KEY", "SUPABASE_PUBLISHABLE_KEYS");
   const secretKey = keyFromEnv("SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEYS");
   const otpSecret = Deno.env.get("OTP_HASH_SECRET");
-  const resendKey = Deno.env.get("RESEND_API_KEY");
-  const from = Deno.env.get("MFA_EMAIL_FROM");
-  if (!accessToken || !url || !publishableKey || !secretKey || !otpSecret || !resendKey || !from) return json({ error: "server_not_configured" }, 503);
+  if (!accessToken || !url || !publishableKey || !secretKey || !otpSecret) return json({ error: "server_not_configured" }, 503);
 
   const userClient = createClient(url, publishableKey, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: userData, error: userError } = await userClient.auth.getUser(accessToken);
@@ -52,12 +105,7 @@ Deno.serve(async (request) => {
     p_metadata: { channel: "email" },
   });
 
-  const emailResponse = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [userData.user.email], subject: "Your CyberShield sign-in code", html: `<p>Your sign-in code is <strong>${otp}</strong>.</p><p>It expires in 5 minutes and can be used once.</p>` }),
-  });
-  if (!emailResponse.ok) {
+  if (!(await sendGmailMessage(userData.user.email, otp))) {
     await admin.rpc("cancel_email_mfa_challenge", { p_challenge_id: challengeId });
     await admin.rpc("write_security_audit_event", {
       p_actor_user_id: userData.user.id,

@@ -31,6 +31,8 @@
   assert("server generates a six-digit OTP", startSource.includes("generateOtp()"));
   assert("server hashes OTP before storage", startSource.includes("hashOtp(otp, otpSecret)"));
   assert("server never returns the OTP", !startSource.includes("otp, expiresAt"));
+  assert("MFA delivery uses Gmail OAuth over HTTPS", startSource.includes("oauth2.googleapis.com/token") && startSource.includes("gmail.googleapis.com/gmail/v1/users/me/messages/send"));
+  assert("MFA delivery no longer depends on Resend", !startSource.includes("api.resend.com"));
   assert("verification is server-side", verifySource.includes("consume_email_mfa_challenge"));
   assert("database expires challenges after server-provided expiry", migration.includes("expires_at timestamptz"));
   assert("database consumes a code once", migration.includes("consumed_at = now()"));

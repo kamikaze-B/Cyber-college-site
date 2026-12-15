@@ -6,7 +6,7 @@ The login MFA is a separate server-side email challenge. It is not the email-con
 
 The Gmail SMTP settings configured for Supabase Auth are used by the Auth service for confirmation, recovery, and Auth OTP messages. They are not exposed as a send-mail API to application Edge Functions.
 
-The current MFA function uses Resend over HTTPS (`fetch`), which is a native and supported Edge Runtime integration. Gmail SMTP could be used only by implementing a separate SMTP/OAuth client and storing additional Gmail credentials; that would not reuse the existing Supabase Auth SMTP setting and would add unnecessary credential and delivery complexity.
+The MFA function now uses the Gmail API over HTTPS (`fetch`). It refreshes a server-held OAuth 2.0 token and calls `users.messages.send`, so it does not depend on Resend's `onboarding@resend.dev` sender restriction. Gmail SMTP could also be used only by implementing a separate SMTP/OAuth client; the existing Supabase Auth SMTP setting is not exposed to application Edge Functions.
 
 ## Apply the database migrations
 
@@ -24,12 +24,16 @@ The last migration replaces only the service-role-only OTP issue function. It ad
 
 Open **Project → Edge Functions → Secrets**. Add these names without committing their values:
 
-- `RESEND_API_KEY`
-- `MFA_EMAIL_FROM`
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+- `GOOGLE_REFRESH_TOKEN`
+- `GMAIL_MFA_FROM` — the authorized Gmail mailbox used as the sender.
 - `OTP_HASH_SECRET`
 - `ALLOWED_ORIGIN` — `http://127.0.0.1:5500` for the current local test, or the exact production origin without a path.
 
 Supabase supplies the function runtime values `SUPABASE_URL`, `SUPABASE_ANON_KEY`/publishable key, and `SUPABASE_SERVICE_ROLE_KEY`/secret key. Never copy a secret key into frontend files.
+
+The Google OAuth client must have the Gmail API enabled and the `https://www.googleapis.com/auth/gmail.send` scope. Obtain `GOOGLE_REFRESH_TOKEN` with offline OAuth consent for the sender mailbox. The refresh token is the only long-lived Google credential stored in Supabase Secrets.
 
 ## Deploy `email-mfa-start`
 
@@ -57,4 +61,15 @@ If the Dashboard editor does not provide a multi-file source tree, copy the thre
 Only after both functions return non-404 responses should the browser flow be tested:
 
 `password → email-mfa-start → six-digit email code → email-mfa-verify → RLS-protected profile`.
+
+## Google Cloud OAuth setup
+
+1. Open Google Cloud Console and create/select a project for the MFA sender mailbox.
+2. Enable **Gmail API** under **APIs & Services → Library**.
+3. Configure **OAuth consent screen**. Add the sender Gmail account as a test user while the application is in testing mode.
+4. Create an **OAuth client ID** under **APIs & Services → Credentials**.
+5. Complete one offline authorization for the sender mailbox with the `gmail.send` scope and save the returned refresh token as `GOOGLE_REFRESH_TOKEN`.
+6. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, and `GMAIL_MFA_FROM` in Supabase Edge Function Secrets.
+
+Google's testing-mode refresh tokens can expire after seven days for some scopes. For a continuously running service, publish/verify the OAuth consent configuration as required by Google or plan a controlled re-authorization before expiry. Gmail also retains its own sending quotas and anti-abuse checks; no implementation can guarantee delivery to every address.
 
