@@ -22,5 +22,5 @@ This file is a topic-by-topic summary of the team's answers provided in the proj
 | Notifications | MVP in-cabinet notifications: student events for new materials/assignments, approaching deadlines, grades/comments, schedule changes; teacher event for a new submission. Email/Telegram delivery is deferred. |
 | Languages and accessibility | Russian is the initial language; the product requirements include Kyrgyz, Russian, and English. Mobile-first responsive layout and basic WCAG 2.1 AA requirements were requested. Translation fallbacks must not invent unknown translations. |
 | Exclusions | No public self-registration, online payment, own video hosting, real-time chat, native mobile apps, or in-browser cloud virtual machines. The mini-game is a separate post-MVP stage and Won't for the first release. |
-| Unknowns | Exact semester/hour plan, upcoming intake dates, tuition, final document type, confirmed partners/internship terms, named certifications, data retention/deletion rules, mandatory consent, grade scale, application statuses, and approved translations remain unknown until confirmed. |
+| Unknowns | Exact semester/hour plan, final document type, confirmed partners/internship terms, named certifications, data retention/deletion rules, mandatory consent, grade scale, application statuses, and approved translations remain unknown until confirmed. |
 

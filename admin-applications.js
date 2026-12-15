@@ -105,12 +105,9 @@
     const client = window.cyberShieldAuth?.client;
     if (!client) { readLocalDemo(); return; }
     try {
-      const { data: authData, error: authError } = await client.auth.getUser();
-      if (authError || !authData?.user) {
-        window.location.href = "login.html";
-        return;
-      }
-      const { data: roleRow, error: roleError } = await client.from("user_roles").select("role").eq("user_id", authData.user.id).maybeSingle();
+      const user = await window.requireAuth?.();
+      if (!user) return;
+      const { data: roleRow, error: roleError } = await client.from("user_roles").select("role").eq("user_id", user.id).maybeSingle();
       if (roleError || roleRow?.role !== "admin") {
         message.textContent = "Доступ разрешён только администратору.";
         return;
