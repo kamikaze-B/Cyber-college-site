@@ -23,24 +23,58 @@ document.addEventListener("DOMContentLoaded", () => {
     const next = auth.getSafeNextPath(new URLSearchParams(window.location.search).get("next"));
     button.disabled = true;
     button.textContent = "Signing in…";
+    let passwordAuthenticated = false;
+    const flowError = (code, stage, cause) => {
+      const error = new Error(code);
+      error.code = code;
+      error.stage = stage;
+      error.cause = cause;
+      return error;
+    };
     try {
-      const { data, error } = await auth.withTimeout(auth.client.auth.signInWithPassword({
-        email,
-        password,
-        options: { captchaToken: captchaToken || undefined }
-      }));
-      if (error || !data?.user) throw error || new Error("invalid_credentials");
+      let signInResult;
+      try {
+        signInResult = await auth.withTimeout(auth.client.auth.signInWithPassword({
+          email,
+          password,
+          options: { captchaToken: captchaToken || undefined }
+        }));
+      } catch (error) {
+        throw flowError(error?.code === "request_timeout" ? "request_timeout" : "network_error", "password", error);
+      }
+      const { data, error } = signInResult || {};
+      if (error) {
+        error.stage = "password";
+        throw error;
+      }
+      if (!data?.user || !data?.session) throw flowError("auth_session_missing", "password");
+      passwordAuthenticated = true;
       if (!data.user.email_confirmed_at) { window.location.href = "verify.html"; return; }
 
-      const { data: challenge, error: challengeError } = await auth.withTimeout(auth.client.functions.invoke("email-mfa-start"));
-      if (challengeError || !challenge?.challengeId) throw challengeError || new Error("mfa_start_failed");
+      let mfaResult;
+      try {
+        mfaResult = await auth.withTimeout(auth.client.functions.invoke("email-mfa-start"));
+      } catch (error) {
+        throw flowError(error?.code === "request_timeout" ? "mfa_start_timeout" : "mfa_start_network_error", "mfa", error);
+      }
+      const { data: challenge, error: challengeError } = mfaResult || {};
+      if (challengeError) throw flowError("mfa_start_failed", "mfa", challengeError);
+      if (!challenge?.challengeId) throw flowError("mfa_start_failed", "mfa");
       sessionStorage.setItem("cybershield_mfa_challenge_id", challenge.challengeId);
       sessionStorage.setItem("cybershield_mfa_next", next);
       window.location.href = "mfa.html";
     } catch (error) {
-      try { await auth.withTimeout(auth.client?.auth.signOut(), 2000); } catch { /* Best-effort cleanup. */ }
+      if (passwordAuthenticated) {
+        // A password session is never usable until the server-side MFA check succeeds.
+        try { await auth.withTimeout(auth.client?.auth.signOut(), 2000); } catch { /* Best-effort cleanup. */ }
+      }
       const transportError = ["request_timeout", "network_error"].includes(error?.code || error?.message) || error instanceof TypeError;
-      message.textContent = auth.describeAuthError(error, transportError ? "We could not complete sign-in. Check your connection and try again." : "Sign-in was not successful. Check your email and password, then try again.");
+      const fallback = error?.stage === "mfa"
+        ? "Your password was accepted, but the additional verification could not start. No access was granted. Please try again later."
+        : transportError
+          ? "We could not complete sign-in. Check your connection and try again."
+          : "Sign-in was not successful. Check your email and password, then try again.";
+      message.textContent = auth.describeAuthError(error, fallback);
     } finally {
       button.disabled = false;
       button.innerHTML = "Sign in <span aria-hidden=\"true\">↗</span>";

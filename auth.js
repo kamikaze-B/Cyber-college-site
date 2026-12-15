@@ -93,6 +93,10 @@
     const code = error?.code || error?.name || "";
     if (code === "captcha_failed") return "The security check was rejected by Supabase. Verify the Turnstile secret and site key match in Supabase Auth settings.";
     if (code === "invalid_credentials") return "Sign-in was not successful. Check your email and password, then try again.";
+    if (code === "auth_session_missing") return "Sign-in did not return a valid session. Please try again.";
+    if (code === "mfa_start_failed") return "Your password was accepted, but the additional verification service is unavailable. No access was granted. Please try again later.";
+    if (code === "mfa_start_timeout") return "Your password was accepted, but the additional verification took too long to start. No access was granted. Please try again.";
+    if (code === "mfa_start_network_error") return "Your password was accepted, but the additional verification could not connect. No access was granted. Check your connection and try again.";
     if (code === "redirect_not_allowed") return "The recovery redirect is not allowlisted in Supabase Auth URL Configuration.";
     if (code === "email_address_invalid") return "This email address cannot receive mail from the configured provider.";
     if (code === "over_request_rate_limit" || code === "over_email_send_rate_limit") return "Too many requests. Wait a few minutes and try again.";
