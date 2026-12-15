@@ -1,0 +1,51 @@
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$failures = [System.Collections.Generic.List[string]]::new()
+
+function Assert-Contains([string]$name, [string]$text, [string]$pattern) {
+  if ($text -notmatch [regex]::Escape($pattern)) { $failures.Add($name) }
+}
+
+function Assert-NotContains([string]$name, [string]$text, [string]$pattern) {
+  if ($text -match $pattern) { $failures.Add($name) }
+}
+
+$headers = Get-Content -Raw (Join-Path $root '_headers')
+foreach ($header in @(
+  'X-Content-Type-Options: nosniff',
+  'X-Frame-Options: DENY',
+  'Referrer-Policy: strict-origin-when-cross-origin',
+  'Permissions-Policy:',
+  'Strict-Transport-Security:',
+  'Content-Security-Policy:'
+)) { Assert-Contains "security header: $header" $headers $header }
+
+$csp = ($headers -split 'Content-Security-Policy: ', 2)[1]
+foreach ($directive in @('default-src', 'base-uri', 'object-src', 'frame-ancestors', 'form-action', 'script-src', 'connect-src', 'frame-src')) {
+  Assert-Contains "CSP directive: $directive" $csp "$directive "
+}
+
+$config = Get-Content -Raw (Join-Path $root 'supabase-config.js')
+Assert-NotContains 'browser config contains a service-role key' $config '(?i)service[_-]?role'
+Assert-NotContains 'browser config contains an SMTP secret' $config '(?i)(smtp|resend|otp[_-]?hash|secret[_-]?key)'
+
+Get-ChildItem -Path $root -Filter '*.html' -File | ForEach-Object {
+  $html = Get-Content -Raw $_.FullName
+  Assert-NotContains "inline event handler in $($_.Name)" $html '(?is)\son[a-z]+\s*='
+}
+
+$auth = Get-Content -Raw (Join-Path $root 'auth.js')
+$mfaMigration = Get-Content -Raw (Join-Path $root 'supabase/migrations/202612140001_email_mfa.sql')
+Assert-Contains 'safe redirect validation' $auth 'getSafeNextPath'
+Assert-Contains 'MFA access check' $auth 'email_mfa_access'
+Assert-Contains 'MFA cooldown' $mfaMigration 'otp_cooldown'
+Assert-Contains 'MFA hourly rate limit' $mfaMigration 'otp_rate_limited'
+Assert-Contains 'MFA table RLS' $mfaMigration 'enable row level security'
+Assert-Contains 'MFA access policy' $mfaMigration 'users can read their current email mfa access'
+
+if ($failures.Count -gt 0) {
+  $failures | ForEach-Object { "FAIL: $_" }
+  exit 1
+}
+
+Write-Output 'PASS: security static checks'
