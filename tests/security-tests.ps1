@@ -17,7 +17,8 @@ foreach ($header in @(
   'Referrer-Policy: strict-origin-when-cross-origin',
   'Permissions-Policy:',
   'Strict-Transport-Security:',
-  'Content-Security-Policy:'
+  'Content-Security-Policy:',
+  'Cache-Control: no-store'
 )) { Assert-Contains "security header: $header" $headers $header }
 
 $csp = ($headers -split 'Content-Security-Policy: ', 2)[1]
