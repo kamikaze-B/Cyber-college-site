@@ -46,6 +46,8 @@ $registerSource = Get-Content -Raw (Join-Path $root 'register.js')
 $resetSource = Get-Content -Raw (Join-Path $root 'reset.js')
 $verifySource = Get-Content -Raw (Join-Path $root 'verify.js')
 $mfaClientSource = Get-Content -Raw (Join-Path $root 'mfa.js')
+$siteSource = Get-Content -Raw (Join-Path $root 'script.js')
+$contactConfig = Get-Content -Raw (Join-Path $root 'contact-config.js')
 Assert-Contains 'safe redirect validation' $auth 'getSafeNextPath'
 Assert-Contains 'MFA access check' $auth 'email_mfa_access'
 Assert-Contains 'session idle timeout' $auth 'SESSION_IDLE_TIMEOUT_MS'
@@ -77,6 +79,13 @@ Assert-Contains 'profiles table' $profilesMigration 'public.profiles'
 Assert-Contains 'profiles RLS' $profilesMigration 'enable row level security'
 Assert-Contains 'profiles own-row policy' $profilesMigration 'users can read their own profile'
 Assert-Contains 'server-owned profile progress' $profilesMigration 'revoke all on public.profiles from authenticated'
+Assert-Contains 'inquiry sends full name' $siteSource 'full_name: fullName'
+Assert-Contains 'inquiry sends phone' $siteSource 'phone: phoneValue'
+Assert-Contains 'inquiry requires server response' $siteSource 'if (!data?.ok)'
+Assert-Contains 'WhatsApp uses encoded message' $siteSource 'encodeURIComponent(messageText)'
+Assert-Contains 'WhatsApp number is public configuration' $contactConfig 'consultationWhatsApp'
+Assert-NotContains 'inquiry stores personal data locally' $siteSource 'cyber-security-applications'
+Assert-NotContains 'inquiry logs personal data' $siteSource 'console\.log'
 Assert-Contains 'Turnstile loader timeout' $auth 'turnstile_timeout'
 Assert-Contains 'direct sign-in captcha token' $loginSource 'options: { captchaToken: captchaToken || undefined }'
 Assert-Contains 'sign-in request timeout' $loginSource 'auth.withTimeout'
