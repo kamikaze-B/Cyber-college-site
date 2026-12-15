@@ -14,6 +14,10 @@
     return typeof value === "string" ? value.trim().toLowerCase() : "";
   };
 
+  window.cyberShieldAuth.getPageUrl = function getPageUrl(filename) {
+    return new URL(filename, window.location.href).href;
+  };
+
   window.cyberShieldAuth.isValidEmail = function isValidEmail(value) {
     return typeof value === "string" && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   };
@@ -47,13 +51,20 @@
         const widgetId = turnstile.render(container, {
           sitekey: config.turnstileSiteKey,
           callback: (token) => onChange(token),
-          "expired-callback": () => onChange(""),
-          "error-callback": () => onChange("")
+          "expired-callback": () => { delete container.dataset.turnstileError; onChange(""); },
+          "error-callback": (errorCode) => { container.dataset.turnstileError = String(errorCode || "turnstile_error"); onChange(""); }
         });
         container.dataset.widgetId = widgetId;
         resolve(true);
       } catch (error) { reject(error); }
-    })).catch(() => false);
+    })).catch((error) => { container.dataset.turnstileError = error?.message || "turnstile_mount_error"; return false; });
+  };
+
+  window.cyberShieldAuth.getTurnstileError = function getTurnstileError(container) {
+    const code = container?.dataset.turnstileError;
+    if (code === "110200") return "This local hostname is not allowlisted for the production Turnstile key. Add 127.0.0.1 in Cloudflare, or open this page with ?turnstile=test using the matching test server configuration.";
+    if (code === "200500") return "Cloudflare Turnstile could not load its iframe. Check blockers and the network connection.";
+    return code ? `Cloudflare Turnstile error: ${code}. Reload the page and try again.` : "The security check could not load. Check the connection and try again.";
   };
 
   window.cyberShieldAuth.retryTurnstile = function retryTurnstile(container) {
