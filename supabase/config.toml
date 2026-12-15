@@ -1,3 +1,11 @@
 [functions.submit-application]
 # Public inquiry form endpoint: validates origin/input, honeypot, and server-side rate limits.
 verify_jwt = false
+
+[functions.email-mfa-start]
+# The login session must be validated by Supabase before an OTP can be issued.
+verify_jwt = true
+
+[functions.email-mfa-verify]
+# The login session must be validated by Supabase before an OTP can be consumed.
+verify_jwt = true

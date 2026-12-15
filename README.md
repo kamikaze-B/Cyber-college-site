@@ -64,10 +64,15 @@ This custom email challenge is an application-level second step, not Supabase's 
 
 1. In Supabase SQL Editor, apply `supabase/migrations/202612140001_email_mfa.sql`.
 2. In Resend (or an equivalent transactional email provider), verify the sending domain and create an API key.
-3. In Supabase **Edge Functions → Secrets**, set `RESEND_API_KEY`, `MFA_EMAIL_FROM`, `OTP_HASH_SECRET` (a long random value), and `ALLOWED_ORIGIN` (the exact HTTPS site origin). Supabase provides the project URL and server key to Edge Functions; never copy the server key into browser files.
-4. Deploy `email-mfa-start` and `email-mfa-verify` with the Supabase CLI. Do not use `--no-verify-jwt` for these functions; they require the user's `Authorization` JWT.
-5. Enable the Email provider, confirm the site URL/redirect URLs, and configure Turnstile CAPTCHA in Supabase Auth. The existing Turnstile public key must be valid for the deployed hostname; replace it in `supabase-config.js` if Cloudflare reports error `110200`.
-6. Add `public.has_email_mfa_access()` to RLS policies for every private table. Without that policy, an authenticated AAL1 session could still query data directly even if the UI shows the MFA screen.
+3. In Supabase **Edge Functions → Secrets**, set `RESEND_API_KEY`, `MFA_EMAIL_FROM`, `OTP_HASH_SECRET` (a long random value), and `ALLOWED_ORIGIN` (the exact origin, without a path). For the current local server use `http://127.0.0.1:5500`; use the exact HTTPS origin for production. Supabase provides the project URL and server key to Edge Functions; never copy the server key into browser files.
+4. From `Cyber-college-site`, link the existing project and deploy both functions:
+   `supabase link --project-ref duaxxiwqdwqpdbnwstgu`
+   `supabase functions deploy email-mfa-start`
+   `supabase functions deploy email-mfa-verify`
+   Do not use `--no-verify-jwt`; both functions require the user's `Authorization` JWT. Confirm both functions appear under **Edge Functions** and have status **Deployed**.
+5. Verify the endpoints before testing the browser flow. An unauthenticated request should return `401`/`503`, not `404`; a browser request from the configured origin must include `Access-Control-Allow-Origin` for that origin. Check **Edge Functions → Logs** for invocation status without recording OTPs or tokens.
+6. Enable the Email provider, confirm the site URL/redirect URLs, and configure Turnstile CAPTCHA in Supabase Auth. The existing Turnstile public key must be valid for the deployed hostname; replace it in `supabase-config.js` if Cloudflare reports error `110200`.
+7. Add `public.has_email_mfa_access()` to RLS policies for every private table. Without that policy, an authenticated AAL1 session could still query data directly even if the UI shows the MFA screen.
 
 ### Release parity check
 
