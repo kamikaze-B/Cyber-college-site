@@ -75,8 +75,6 @@
       id: "dastanbek-mazhitov",
       existing: true,
       name: { ru: "Дастанбек Мажитов", en: "Dastanbek Mazhitov" },
-      photo: "assets/dastanbek-mazhitov.jpg",
-      photoAlt: { ru: "Дастанбек Мажитов", en: "Dastanbek Mazhitov" },
       role: {
         ru: "Инженер по безопасности, EPAM Systems",
         en: "Security Engineer, EPAM Systems"
@@ -99,7 +97,7 @@
           "Industry background with VEON, Hayot Bank / Birja, and CQR."
         ]
       },
-      subjectIds: ["intro-cyber-security"]
+      subjectIds: ["intro-cyber-security", "ethical-hacking-1"]
     },
     {
       id: "aizada-berdibekova",
@@ -258,15 +256,6 @@
       },
       linkedinUrl: "https://kg.linkedin.com/in/dastankozhomuratov",
       subjectIds: ["intro-devsecops"]
-    },
-    {
-      id: "dastan-mazhitov",
-      existing: false,
-      name: { ru: "Дастан Мажитов", en: "Dastan Mazhitov" },
-      role: null,
-      bio: null,
-      highlights: null,
-      subjectIds: ["ethical-hacking-1"]
     }
   ];
 
@@ -675,7 +664,7 @@
           "Writing clear findings reports for defense and engineering teams"
         ]
       },
-      teacherId: "dastan-mazhitov"
+      teacherId: "dastanbek-mazhitov"
     },
     {
       id: "computer-network-operation",

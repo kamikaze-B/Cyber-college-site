@@ -609,10 +609,16 @@ h1, h2, h3 { text-wrap: balance; }
 .cs-event-filters { display: flex; flex-wrap: wrap; width: fit-content; gap: var(--cs-space-2); margin: 0 0 var(--cs-space-5); }
 .cs-event-filters button { min-height: var(--cs-space-7); padding: var(--cs-space-2) var(--cs-space-4); border: 1px solid var(--cs-brand); border-radius: var(--cs-radius-sm); color: var(--cs-ink); background: var(--color-lychee); font: inherit; font-size: var(--cs-text-sm); cursor: pointer; }
 .cs-event-filters button:hover, .cs-event-filters button[aria-pressed="true"] { border-color: var(--cs-accent-dark); color: var(--cs-ink); background: var(--color-melon); }
-.cs-events-grid, .cs-career-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cs-space-4); }
-.cs-event-card, .cs-career-card, .cs-career-note { padding: var(--cs-space-5); border: 1px solid var(--cs-border); border-radius: var(--cs-radius-md); color: var(--cs-ink); background: var(--color-lychee); box-shadow: var(--cs-shadow-card); }
-.cs-event-card h3, .cs-career-card h3, .cs-career-note h3 { margin: 0 0 var(--cs-space-3); color: var(--cs-ink); font-size: var(--cs-text-lg); line-height: 1.35; }
+.cs-events-grid, .cs-career-grid, .cs-students-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cs-space-4); }
+.cs-event-card, .cs-career-card, .cs-career-note, .cs-student-card { padding: var(--cs-space-5); border: 1px solid var(--cs-border); border-radius: var(--cs-radius-md); color: var(--cs-ink); background: var(--color-lychee); box-shadow: var(--cs-shadow-card); }
+.cs-event-card h3, .cs-career-card h3, .cs-career-note h3, .cs-student-card h3 { margin: 0 0 var(--cs-space-3); color: var(--cs-ink); font-size: var(--cs-text-lg); line-height: 1.35; }
 .cs-event-card p, .cs-career-card p, .cs-career-note p { margin: 0 0 var(--cs-space-4); color: var(--cs-ink-soft); }
+.cs-student-card { display: flex; flex-direction: column; gap: var(--cs-space-3); }
+.cs-student-card h3 { margin: 0; font-size: var(--cs-text-xl); }
+.cs-student-badge { display: inline-flex; width: fit-content; margin: 0; padding: var(--cs-space-1) var(--cs-space-2); border-radius: var(--cs-radius-sm); color: var(--cs-ink); background: var(--color-melon); font-size: var(--cs-text-xs); font-weight: 700; }
+.cs-student-block h4 { margin: 0 0 var(--cs-space-2); color: var(--cs-ink); font-size: var(--cs-text-sm); font-weight: 700; }
+.cs-student-list { margin: 0; padding-left: var(--cs-space-4); display: grid; gap: var(--cs-space-1); color: var(--cs-ink-soft); font-size: var(--cs-text-sm); }
+.cs-student-note { margin: auto 0 0; padding: var(--cs-space-3); border-left: 3px solid var(--cs-brand); background: var(--color-sky-cloud); color: var(--cs-ink); font-size: var(--cs-text-xs); font-weight: 600; }
 .cs-event-card a, .cs-career-note a { color: var(--cs-accent-dark); font-weight: 600; text-underline-offset: var(--cs-space-1); }
 .cs-events-empty { padding: var(--cs-space-5); border: 1px dashed var(--cs-brand); border-radius: var(--cs-radius-md); color: var(--cs-ink-soft); background: var(--color-sky-cloud); }
 .cs-career-tag { display: inline-flex; margin-bottom: var(--cs-space-3); padding: var(--cs-space-1) var(--cs-space-2); border: 1px solid var(--cs-accent-dark); border-radius: var(--cs-radius-sm); color: var(--cs-ink); background: var(--color-melon); font-size: var(--cs-text-xs); font-weight: 700; }
@@ -640,7 +646,7 @@ h1, h2, h3 { text-wrap: balance; }
 .cs-hero { background: linear-gradient(125deg, color-mix(in srgb, var(--color-sky-cloud) 34%, transparent), color-mix(in srgb, var(--color-lychee) 24%, transparent)); }
 .cs-section, .cs-section-muted, .cs-section-practice { background: transparent; }
 .cs-section-muted { background: color-mix(in srgb, var(--color-sky-cloud) 24%, transparent); }
-.cs-network-concept, .cs-hero-outcomes, .cs-feature-card, .cs-detail-card, .cs-faculty-card, .cs-contact-card, .cs-inquiry, .cs-practice-card, .cs-student-path, .cs-event-card, .cs-career-card, .cs-career-note, .cs-security-grid article, .cs-checker, .cs-subjects li {
+.cs-network-concept, .cs-hero-outcomes, .cs-feature-card, .cs-detail-card, .cs-faculty-card, .cs-contact-card, .cs-inquiry, .cs-practice-card, .cs-student-path, .cs-event-card, .cs-career-card, .cs-career-note, .cs-student-card, .cs-security-grid article, .cs-checker, .cs-subjects li {
   border-color: var(--cs-glass-border);
   border-radius: var(--cs-radius-lg);
   background: var(--color-lychee);
@@ -654,7 +660,7 @@ h1, h2, h3 { text-wrap: balance; }
 .cs-button, .cs-button-secondary, .cs-button-dark { border-radius: var(--cs-radius-md); }
 
 @supports not (backdrop-filter: blur(1px)) {
-  .cs-header, .cs-network-concept, .cs-hero-outcomes, .cs-feature-card, .cs-detail-card, .cs-faculty-card, .cs-contact-card, .cs-inquiry, .cs-practice-card, .cs-student-path, .cs-event-card, .cs-career-card, .cs-career-note, .cs-security-grid article, .cs-checker, .cs-subjects li { background: var(--color-lychee); }
+  .cs-header, .cs-network-concept, .cs-hero-outcomes, .cs-feature-card, .cs-detail-card, .cs-faculty-card, .cs-contact-card, .cs-inquiry, .cs-practice-card, .cs-student-path, .cs-event-card, .cs-career-card, .cs-career-note, .cs-student-card, .cs-security-grid article, .cs-checker, .cs-subjects li { background: var(--color-lychee); }
 }
 
 @media (max-width: 1180px) {
@@ -675,7 +681,7 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 900px) {
   .cs-site { background-attachment: scroll; }
   .cs-hero-grid, .cs-contact-grid { grid-template-columns: 1fr; gap: var(--cs-space-5); }
-  .cs-career-grid, .cs-events-grid, .cs-subjects { grid-template-columns: 1fr; }
+  .cs-career-grid, .cs-events-grid, .cs-students-grid, .cs-subjects { grid-template-columns: 1fr; }
   .cs-catalog-controls { grid-template-columns: 1fr; }
   .cs-catalog-count { justify-self: start; }
   .cs-network-concept, .cs-detail-grid, .cs-career-outcomes, .cs-checker { grid-template-columns: 1fr; }
@@ -701,7 +707,7 @@ h1, h2, h3 { text-wrap: balance; }
   .cs-brand { max-width: calc(100% - 56px); gap: var(--cs-space-2); font-size: var(--cs-text-xs); }
   .cs-mark { width: 28px; height: 28px; }
   .cs-wrap { width: calc(100% - var(--cs-space-4)); }
-  .cs-inquiry, .cs-contact-card, .cs-faculty-card, .cs-feature-card, .cs-detail-card, .cs-event-card, .cs-career-card, .cs-career-note { padding: var(--cs-space-4); }
+  .cs-inquiry, .cs-contact-card, .cs-faculty-card, .cs-feature-card, .cs-detail-card, .cs-event-card, .cs-career-card, .cs-career-note, .cs-student-card { padding: var(--cs-space-4); }
   .cs-hero h1 { font-size: clamp(1.75rem, 8.5vw, var(--cs-text-2xl)); }
   .cs-section h2 { font-size: clamp(1.5rem, 6.8vw, 1.875rem); }
   .cs-hero-actions { align-items: stretch; flex-direction: column; }
