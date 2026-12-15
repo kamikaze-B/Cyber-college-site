@@ -36,6 +36,7 @@ Get-ChildItem -Path $root -Filter '*.html' -File | ForEach-Object {
 
 $auth = Get-Content -Raw (Join-Path $root 'auth.js')
 $mfaMigration = Get-Content -Raw (Join-Path $root 'supabase/migrations/202612140001_email_mfa.sql')
+$securityMigration = Get-Content -Raw (Join-Path $root 'supabase/migrations/202612150001_security_controls.sql')
 Assert-Contains 'safe redirect validation' $auth 'getSafeNextPath'
 Assert-Contains 'MFA access check' $auth 'email_mfa_access'
 Assert-Contains 'session idle timeout' $auth 'SESSION_IDLE_TIMEOUT_MS'
@@ -46,6 +47,12 @@ Assert-Contains 'MFA cooldown' $mfaMigration 'otp_cooldown'
 Assert-Contains 'MFA hourly rate limit' $mfaMigration 'otp_rate_limited'
 Assert-Contains 'MFA table RLS' $mfaMigration 'enable row level security'
 Assert-Contains 'MFA access policy' $mfaMigration 'users can read their current email mfa access'
+Assert-Contains 'RBAC role table' $securityMigration 'create table if not exists public.user_roles'
+Assert-Contains 'RBAC helper' $securityMigration 'public.has_role(required_role text)'
+Assert-Contains 'audit log table' $securityMigration 'public.security_audit_log'
+Assert-Contains 'audit log service-only write' $securityMigration 'to service_role'
+Assert-Contains 'security notifications table' $securityMigration 'public.security_notifications'
+Assert-Contains 'notification RLS' $securityMigration 'users can read their own security notifications after MFA'
 
 if ($failures.Count -gt 0) {
   $failures | ForEach-Object { "FAIL: $_" }
