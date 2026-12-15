@@ -7,14 +7,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!form || !message || !auth) return;
 
   const captchaContainer = document.querySelector("#login-captcha") || form;
-  auth.mountTurnstile(captchaContainer, (token) => { captchaToken = token; }).then((ready) => {
-    if (config.turnstileSiteKey && !ready) message.textContent = "The security check could not load. Check the connection and try again.";
+  auth.mountTurnstile(captchaContainer, (token) => { captchaToken = token; if (!token && captchaContainer?.dataset.turnstileError) message.textContent = auth.getTurnstileError(captchaContainer); }).then((ready) => {
+    if (config.turnstileSiteKey && !ready) message.textContent = auth.getTurnstileError(captchaContainer);
   });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!auth.configured) { message.textContent = "Supabase is not configured yet."; return; }
-    if (config.turnstileSiteKey && !captchaToken) { auth.retryTurnstile(captchaContainer); message.textContent = "Complete the security check before signing in."; return; }
+    if (config.turnstileSiteKey && !captchaToken) { auth.retryTurnstile(captchaContainer); message.textContent = captchaContainer?.dataset.turnstileError ? auth.getTurnstileError(captchaContainer) : "Complete the security check before signing in."; return; }
 
     const button = form.querySelector("button[type=submit]");
     const email = auth.normalizeEmail(document.querySelector("#email").value);
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sessionStorage.setItem("cybershield_mfa_next", next);
       window.location.href = "mfa.html";
     } catch (error) {
-      try { await auth.withTimeout(auth.client?.auth.signOut(), 8000); } catch { /* Best-effort cleanup. */ }
+      try { await auth.withTimeout(auth.client?.auth.signOut(), 2000); } catch { /* Best-effort cleanup. */ }
       const transportError = ["request_timeout", "network_error"].includes(error?.code || error?.message) || error instanceof TypeError;
       message.textContent = auth.describeAuthError(error, transportError ? "We could not complete sign-in. Check your connection and try again." : "Sign-in was not successful. Check your email and password, then try again.");
     } finally {

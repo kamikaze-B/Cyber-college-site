@@ -10,8 +10,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!email || !form || !message || !resend || !auth) return;
 
   email.value = auth.normalizeEmail(sessionStorage.getItem("cybershield_pending_email") || "");
-  auth.mountTurnstile(turnstile, (token) => { captchaToken = token; }).then((ready) => {
-    if (config.turnstileSiteKey && !ready) message.textContent = "The security check could not load. Check the connection and try again.";
+  auth.mountTurnstile(turnstile, (token) => { captchaToken = token; if (!token && turnstile?.dataset.turnstileError) message.textContent = auth.getTurnstileError(turnstile); }).then((ready) => {
+    if (config.turnstileSiteKey && !ready) message.textContent = auth.getTurnstileError(turnstile);
   });
 
   form.addEventListener("submit", async (event) => {
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
         type: "signup",
         email: auth.normalizeEmail(email.value),
         options: {
-          emailRedirectTo: `${window.location.origin}/verify.html`,
+          emailRedirectTo: auth.getPageUrl("verify.html"),
           captchaToken: captchaToken || undefined
         }
       }));

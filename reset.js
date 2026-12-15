@@ -7,8 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let captchaToken = "";
   if (!form || !message || !auth) return;
 
-  auth.mountTurnstile(turnstile, (token) => { captchaToken = token; }).then((ready) => {
-    if (config.turnstileSiteKey && !ready) message.textContent = "The security check could not load. Check the connection and try again.";
+  auth.mountTurnstile(turnstile, (token) => { captchaToken = token; if (!token && turnstile?.dataset.turnstileError) message.textContent = auth.getTurnstileError(turnstile); }).then((ready) => {
+    if (config.turnstileSiteKey && !ready) message.textContent = auth.getTurnstileError(turnstile);
   });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!auth.isValidEmail(email)) { button.disabled = false; message.textContent = "Enter a valid email address."; return; }
     try {
       const { error } = await auth.withTimeout(auth.client.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/update-password.html`,
+        redirectTo: auth.getPageUrl("update-password.html"),
         captchaToken: captchaToken || undefined
       }));
       if (error) throw error;

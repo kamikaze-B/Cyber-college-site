@@ -10,8 +10,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let captchaToken = "";
   if (!form || !message || !password || !meter || !copy || !auth) return;
 
-  auth.mountTurnstile(turnstile, (token) => { captchaToken = token; }).then((ready) => {
-    if (config.turnstileSiteKey && !ready) message.textContent = "The security check could not load. Check the connection and try again.";
+  auth.mountTurnstile(turnstile, (token) => { captchaToken = token; if (!token && turnstile?.dataset.turnstileError) message.textContent = auth.getTurnstileError(turnstile); }).then((ready) => {
+    if (config.turnstileSiteKey && !ready) message.textContent = auth.getTurnstileError(turnstile);
   });
   const update = () => {
     const result = window.passwordScore(password.value);
@@ -35,9 +35,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!auth.configured) { message.textContent = "Supabase is not configured yet."; return; }
     if (!auth.isValidDisplayName(name)) { message.textContent = "Enter a name between 1 and 120 characters."; return; }
     if (!auth.isValidEmail(email)) { message.textContent = "Enter a valid email address."; return; }
-    if (config.turnstileSiteKey && !captchaToken) { auth.retryTurnstile(turnstile); message.textContent = "Complete the security check before creating an account."; return; }
     if (result.level === "weak" || password.value.length < 12) { message.textContent = "Choose a stronger password with at least 12 characters."; return; }
     if (password.value !== confirm) { message.textContent = "Passwords do not match."; return; }
+    if (config.turnstileSiteKey && !captchaToken) { auth.retryTurnstile(turnstile); message.textContent = turnstile?.dataset.turnstileError ? auth.getTurnstileError(turnstile) : "Complete the security check before creating an account."; return; }
 
     const button = form.querySelector("button[type=submit]");
     button.disabled = true;
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
         password: password.value,
         options: {
           data: { full_name: name },
-          emailRedirectTo: `${window.location.origin}/verify.html`,
+          emailRedirectTo: auth.getPageUrl("verify.html"),
           captchaToken: captchaToken || undefined
         }
       }));
