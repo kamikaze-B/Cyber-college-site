@@ -62,6 +62,8 @@ This custom email challenge is an application-level second step, not Supabase's 
 
 ### Edge Function and email setup
 
+For a Dashboard-only deployment, follow [docs/email-mfa-dashboard-deploy.md](docs/email-mfa-dashboard-deploy.md).
+
 1. In Supabase SQL Editor, apply `supabase/migrations/202612140001_email_mfa.sql`, then `202612160001_email_mfa_account_rate_limit.sql` (after the security/profile migrations or as the latest migration).
 2. In Resend (or an equivalent transactional email provider), verify the sending domain and create an API key.
 3. In Supabase **Edge Functions → Secrets**, set `RESEND_API_KEY`, `MFA_EMAIL_FROM`, `OTP_HASH_SECRET` (a long random value), and `ALLOWED_ORIGIN` (the exact origin, without a path). For the current local server use `http://127.0.0.1:5500`; use the exact HTTPS origin for production. Supabase provides the project URL and server key to Edge Functions; never copy the server key into browser files.
