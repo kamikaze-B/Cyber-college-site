@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" role="img" aria-labelledby="title desc">
+  <title id="title">Original cyber mentor illustration</title>
+  <desc id="desc">A stylized original technology mentor with magenta hair, lavender suit and mint circuit wings.</desc>
+  <defs>
+    <linearGradient id="wing" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#bff7dc"/><stop offset=".55" stop-color="#c8a6f0"/><stop offset="1" stop-color="#f1cee1"/></linearGradient>
+    <linearGradient id="suit" x1="0" x2="1"><stop stop-color="#9b67cf"/><stop offset="1" stop-color="#aa357e"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g opacity=".9" filter="url(#glow)" fill="url(#wing)" stroke="#f8f7f2" stroke-width="3">
+    <path d="M190 250C98 172 18 174 32 246c8 39 55 69 137 65-67 34-86 89-46 102 40 12 82-35 98-103Z"/>
+    <path d="M230 250c92-78 172-76 158-4-8 39-55 69-137 65 67 34 86 89 46 102-40 12-82-35-98-103Z"/>
+  </g>
+  <g fill="none" stroke="#123c3b" stroke-width="4" opacity=".55"><path d="M48 226h78l50 31"/><path d="M372 226h-78l-50 31"/><circle cx="48" cy="226" r="7"/><circle cx="372" cy="226" r="7"/><path d="M60 286h84"/><path d="M360 286h-84"/></g>
+  <path fill="#f6c4c8" d="M154 124c5-62 109-67 119 6v87c-8 64-107 63-119 0Z"/>
+  <path fill="#c52a86" d="M150 151c-21-85 35-125 95-95 47 23 37 89 18 118l-20-52c-22 24-54 35-91 29l-2 51c-18-13-23-30-20-51Z"/>
+  <path fill="#123c3b" d="M177 183q12-10 24 0M221 183q12-10 24 0" fill-opacity="0" stroke="#123c3b" stroke-width="5" stroke-linecap="round"/>
+  <path fill="#aa357e" d="M174 226h72l42 158-63 42-63-42Z"/>
+  <path fill="url(#suit)" d="M164 235h92l31 155-77 38-77-38Z"/>
+  <path fill="#bff7dc" d="m210 263 18 33-18 55-18-55Z"/>
+  <path fill="none" stroke="#f8f7f2" stroke-width="4" d="M210 350v54M176 279l34 22 34-22M146 390l-42 74M274 390l42 74"/>
+  <circle cx="104" cy="474" r="9" fill="#bff7dc"/><circle cx="316" cy="474" r="9" fill="#bff7dc"/>
+  <g fill="none" stroke="#f8f7f2" stroke-width="3"><path d="M104 474h-34v-26"/><path d="M316 474h34v-26"/></g>
+</svg>

@@ -107,7 +107,7 @@
     try {
       const user = await window.requireAuth?.();
       if (!user) return;
-      const { data: roleRow, error: roleError } = await client.from("user_roles").select("role").eq("user_id", user.id).maybeSingle();
+      const { data: roleRow, error: roleError } = await client.from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").limit(1).maybeSingle();
       if (roleError || roleRow?.role !== "admin") {
         message.textContent = "Доступ разрешён только администратору.";
         return;

@@ -257,22 +257,95 @@
   const message = document.querySelector("#inquiry-message");
   const submit = document.querySelector("#inquiry-submit");
   if (form && message && submit) {
-    async function logSubmissionFailure(error) {
-      console.error("[application] Supabase submission failed:", error);
-      const response = error?.context;
-      if (response && typeof response.clone === "function") {
-        try {
-          const details = await response.clone().text();
-          console.error("[application] Supabase response:", response.status, details || response.statusText);
-          return;
-        } catch (readError) {
-          console.error("[application] Could not read Supabase error response:", readError);
-        }
-      }
-      if (error?.message) console.error("[application] Error message:", error.message);
-    }
-
     let isSubmitting = false;
+    const whatsappLink = document.querySelector("#inquiry-whatsapp");
+    const telegramLink = document.querySelector("#inquiry-telegram");
+    const copyMessageButton = document.querySelector("#inquiry-copy-message");
+    const contactConfig = window.CYBER_CONTACTS || {};
+    const purposeLabels = {
+      admissions_consultation: "Консультация по поступлению",
+      open_day: "День открытых дверей",
+      trial_lesson: "Пробный урок"
+    };
+    const contactLabels = { whatsapp: "WhatsApp", telegram: "Telegram" };
+    const messengerIcons = {
+      whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.1-3.7-8.3Z"/><path d="M17.6 14.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.4.8-1.4.1-.2.1-.4 0-.6l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.7 5.8 5.2.8.3 1.4.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4Z"/></svg>',
+      telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.4 2.8 10.7c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.5c.2.6.1.9.7.9.5 0 .7-.2.9-.7l2.3-2.2 4.8 3.5c.9.5 1.6.3 1.8-.8l3.1-14.6c.3-1.4-.5-2-1.3-1.6ZM8.1 13.4l10.7-6.7c.5-.3 1-.1.6.2l-8.7 7.8-.3 3.9-1.6-5.2-.7-.2Z"/></svg>'
+    };
+    const buildMessage = (fullName, phoneNumber, purposeValue, preferredContact) => [
+        contactConfig.collegeName || "Инженерный колледж Light Academy",
+        `Имя: ${fullName}`,
+        `Телефон: ${phoneNumber}`,
+        `Цель обращения: ${purposeLabels[purposeValue] || purposeValue}`,
+        `Предпочтительный способ связи: ${contactLabels[preferredContact] || "Не выбран"}`
+      ].join("\n");
+    const buildWhatsAppUrl = (messageText) => {
+      const phone = String(contactConfig.consultationWhatsApp || "");
+      return /^\d{8,15}$/.test(phone) ? `https://wa.me/${phone}?text=${encodeURIComponent(messageText)}` : null;
+    };
+    const buildTelegramUrl = (messageText) => {
+      const username = String(contactConfig.consultationTelegram || "").replace(/^@/, "");
+      return /^[A-Za-z0-9_]{5,32}$/.test(username) ? `https://t.me/${username}?text=${encodeURIComponent(messageText)}` : null;
+    };
+    const setMessengerLink = (link, url) => {
+      if (!link) return;
+      link.href = url || "#";
+      link.hidden = !url;
+    };
+    const openMessenger = (url) => {
+      if (!url) return false;
+      const popup = window.open(url, "_blank", "noopener,noreferrer");
+      return Boolean(popup);
+    };
+    let preparedMessage = "";
+    const consultationPhone = String(contactConfig.consultationWhatsApp || "");
+    const consultationTelegram = String(contactConfig.consultationTelegram || "").replace(/^@/, "");
+    const contactCard = document.querySelector(".cs-contact-card");
+    if (contactCard && /^\d{8,15}$/.test(consultationPhone) && !contactCard.querySelector("[data-consultation-contact]")) {
+      const contactParagraph = document.createElement("p");
+      contactParagraph.dataset.consultationContact = "true";
+      const label = document.createElement("span");
+      label.setAttribute("data-i18n", "consultationContactLabel");
+      const phoneLink = document.createElement("a");
+      phoneLink.href = `tel:+${consultationPhone}`;
+      phoneLink.textContent = `+${consultationPhone}`;
+      contactParagraph.append(label, document.createTextNode(" "), phoneLink);
+      contactCard.append(contactParagraph);
+    }
+    const contactMessengers = document.querySelector("#consultation-messengers");
+    const contactWhatsApp = document.querySelector("#consultation-whatsapp");
+    const contactTelegram = document.querySelector("#consultation-telegram");
+    if (contactMessengers && /^\d{8,15}$/.test(consultationPhone) && /^[A-Za-z0-9_]{5,32}$/.test(consultationTelegram)) {
+      contactWhatsApp.href = `https://wa.me/${consultationPhone}`;
+      contactTelegram.href = `https://t.me/${consultationTelegram}`;
+      const telegramLabel = contactTelegram.querySelector("[data-i18n='consultationTelegram']");
+      if (telegramLabel) {
+        telegramLabel.textContent = `@${consultationTelegram}`;
+        telegramLabel.removeAttribute("data-i18n");
+      }
+      contactWhatsApp.querySelector(".cs-messenger-icon")?.replaceChildren();
+      contactWhatsApp.querySelector(".cs-messenger-icon")?.insertAdjacentHTML("afterbegin", messengerIcons.whatsapp);
+      contactTelegram.querySelector(".cs-messenger-icon")?.replaceChildren();
+      contactTelegram.querySelector(".cs-messenger-icon")?.insertAdjacentHTML("afterbegin", messengerIcons.telegram);
+      contactMessengers.hidden = false;
+    }
+    telegramLink?.querySelector(".cs-messenger-icon")?.replaceChildren();
+    telegramLink?.querySelector(".cs-messenger-icon")?.insertAdjacentHTML("afterbegin", messengerIcons.telegram);
+    const resetMessengerLinks = () => {
+      setMessengerLink(whatsappLink, null);
+      setMessengerLink(telegramLink, null);
+      if (copyMessageButton) copyMessageButton.hidden = true;
+    };
+    resetMessengerLinks();
+    copyMessageButton?.addEventListener("click", async () => {
+      if (!preparedMessage) return;
+      try {
+        await navigator.clipboard.writeText(preparedMessage);
+        message.textContent = lookup("copySuccess", getLanguage());
+      } catch {
+        message.textContent = lookup("copyError", getLanguage());
+      }
+    });
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (submit.disabled || isSubmitting) return;
@@ -283,7 +356,8 @@
       const consent = form.querySelector('[name="consent"]');
       if (!name || !phone || !purpose || !consent) return;
       const phoneDigits = phone.value.replace(/\D/g, "");
-      const invalid = !name.value.trim() ? [name, "errorName"]
+      resetMessengerLinks();
+      const invalid = name.value.trim().length < 2 || name.value.trim().length > 160 ? [name, "errorName"]
         : (phoneDigits.length < 7 || phoneDigits.length > 15) ? [phone, "errorPhone"]
         : !purpose.value ? [purpose, "errorPurpose"]
         : !consent.checked ? [consent, "errorConsent"] : null;
@@ -298,57 +372,45 @@
       submit.disabled = true;
       const auth = window.cyberShieldAuth;
       if (!auth?.configured || !auth.client) {
-        try {
-          const storageKey = "cyber-security-applications";
-          const previous = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
-          const sameRecentSubmission = previous.some((item) => item.full_name === name.value.trim() &&
-            item.phone === phone.value.trim() && item.purpose === purpose.value &&
-            Date.now() - Date.parse(item.created_at) < 30000);
-          if (sameRecentSubmission) {
-            message.textContent = lookup("successLocal", language);
-            message.classList.add("is-success");
-            form.reset();
-            return;
-          }
-          const application = {
-            id: window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`,
-            full_name: name.value.trim(),
-            phone: phone.value.trim(),
-            purpose: purpose.value,
-            preferred_contact: form.querySelector('[name="messenger"]')?.value || null,
-            consent_given: true,
-            status: "new",
-            created_at: new Date().toISOString(),
-            delivery: "local-demo"
-          };
-          window.localStorage.setItem(storageKey, JSON.stringify([application, ...previous].slice(0, 100)));
-          message.textContent = lookup("successLocal", language);
-          message.classList.add("is-success");
-          form.reset();
-        } catch (_error) {
-          message.textContent = lookup("errorSend", language);
-          message.classList.add("is-error");
-        } finally {
-          submit.disabled = false;
-          isSubmitting = false;
-        }
+        message.textContent = lookup("serviceUnavailable", language);
+        message.classList.add("is-error");
+        submit.disabled = false;
+        isSubmitting = false;
         return;
       }
+      const fullName = name.value.trim();
+      const phoneValue = phone.value.trim();
+      const purposeValue = purpose.value;
+      const preferredContact = form.querySelector('[name="messenger"]')?.value || null;
       try {
         const { data, error } = await auth.client.functions.invoke("submit-application", { body: {
-          full_name: name.value.trim(),
-          purpose: purpose.value,
-          preferred_contact: form.querySelector('[name="messenger"]')?.value || null,
+          full_name: fullName,
+          phone: phoneValue,
+          purpose: purposeValue,
+          preferred_contact: preferredContact,
           consent_given: true,
           website: form.querySelector('[name="website"]')?.value || ""
         } });
         if (error) throw error;
-        message.textContent = data?.emailSent === false ? lookup("successEmailPartial", language) : lookup("successSend", language);
+        if (!data?.ok) throw new Error("application_save_failed");
+        preparedMessage = buildMessage(fullName, phoneValue, purposeValue, preferredContact);
+        const whatsappUrl = buildWhatsAppUrl(preparedMessage);
+        const telegramUrl = buildTelegramUrl(preparedMessage);
+        const selectedUrl = preferredContact === "telegram" ? telegramUrl : whatsappUrl;
+        setMessengerLink(whatsappLink, preferredContact === "telegram" ? null : whatsappUrl);
+        setMessengerLink(telegramLink, preferredContact === "whatsapp" ? null : telegramUrl);
+        if (copyMessageButton) copyMessageButton.hidden = preferredContact === "whatsapp";
+        const openedMessenger = preferredContact ? openMessenger(selectedUrl) : false;
+        message.textContent = preferredContact ? lookup("successWhatsApp", language) : lookup("chooseMessenger", language);
+        if (preferredContact && !openedMessenger && selectedUrl) message.textContent += ` ${lookup("whatsappManual", language)}`;
         message.classList.add("is-success");
         form.reset();
       } catch (error) {
-        await logSubmissionFailure(error);
-        message.textContent = lookup("errorSend", language);
+        const status = Number(error?.context?.status || error?.status || 0);
+        message.textContent = status === 429 ? lookup("errorRateLimit", language)
+          : status === 403 ? lookup("errorOrigin", language)
+            : status === 503 ? lookup("errorService", language)
+              : lookup("errorSend", language);
         message.classList.add("is-error");
       } finally {
         submit.disabled = false;

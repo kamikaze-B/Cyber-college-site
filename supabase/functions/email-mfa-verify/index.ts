@@ -33,6 +33,20 @@ Deno.serve(async (request) => {
   const result = await admin.rpc("consume_email_mfa_challenge", { p_user_id: userData.user.id, p_session_id: sessionId, p_challenge_id: body.challengeId, p_otp_hash: await hashOtp(body.code!, otpSecret) });
   if (result.error) return json({ error: "verification_unavailable" }, 503);
   const status = result.data;
+  const eventType = status === "verified" ? "mfa.challenge_verified" : status === "locked" ? "mfa.challenge_locked" : `mfa.challenge_${status}`;
+  await admin.rpc("write_security_audit_event", {
+    p_actor_user_id: userData.user.id,
+    p_event_type: eventType,
+    p_metadata: { channel: "email" },
+  });
+  if (status === "locked") {
+    await admin.rpc("create_security_notification", {
+      p_user_id: userData.user.id,
+      p_notification_type: "mfa.challenge_locked",
+      p_title: "Sign-in verification locked",
+      p_body: "An email sign-in code reached its maximum number of attempts. Request a new code if this was you.",
+    });
+  }
   if (status === "verified") return json({ verified: true });
   if (status === "expired") return json({ error: "expired_code" }, 400);
   if (status === "reused") return json({ error: "code_already_used" }, 400);

@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const adminLink = document.querySelector("#admin-applications-link");
   if (adminLink) {
     try {
-      const { data, error } = await client.from("user_roles").select("role").eq("user_id", user.id).maybeSingle();
+      const { data, error } = await client.from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").limit(1).maybeSingle();
       if (!error && data?.role === "admin") adminLink.hidden = false;
     } catch { adminLink.hidden = true; }
   }

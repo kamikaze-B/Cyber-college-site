@@ -18,12 +18,13 @@
   assert("registration invokes validatePassword", registerHtml.includes("password-validation.js"));
   assert("registration includes a public Turnstile site key hook", registerHtml.includes("turnstile-register"));
 
-  const [resetHtml, resetSource, registerSource, verifyHtml, verifySource] = await Promise.all([
+  const [resetHtml, resetSource, registerSource, verifyHtml, verifySource, loginSource] = await Promise.all([
     fetch("../reset.html").then((response) => response.text()),
     fetch("../reset.js").then((response) => response.text()),
     fetch("../register.js").then((response) => response.text()),
     fetch("../verify.html").then((response) => response.text()),
-    fetch("../verify.js").then((response) => response.text())
+    fetch("../verify.js").then((response) => response.text()),
+    fetch("../login.js").then((response) => response.text())
   ]);
   assert("password reset markup contains a Turnstile hook", resetHtml.includes("turnstile-reset"));
   assert("password reset passes captchaToken", resetSource.includes("captchaToken"));
@@ -32,6 +33,9 @@
   assert("email verification has a Turnstile hook", verifyHtml.includes("turnstile-verify"));
   assert("resend uses signup confirmation, not passwordless login", verifySource.includes('auth.resend({') && verifySource.includes('type: "signup"') && !verifySource.includes("signInWithOtp"));
   assert("resend passes captchaToken", verifySource.includes("captchaToken: captchaToken || undefined"));
+  assert("login checks both user and session", loginSource.includes("!data?.user || !data?.session"));
+  assert("login separates password and MFA failures", loginSource.includes('"password", error') && loginSource.includes('flowError("mfa_start_failed", "mfa"'));
+  assert("login does not grant access before MFA", loginSource.includes('auth.client?.auth.signOut()') && loginSource.includes('No access was granted'));
 
   tests.forEach(({ name, passed }) => {
     const item = document.createElement("li");

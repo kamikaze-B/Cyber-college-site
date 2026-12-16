@@ -7,47 +7,56 @@ document.addEventListener("DOMContentLoaded", () => {
   const auth = window.cyberShieldAuth;
   const config = window.CYBERSHIELD_SUPABASE || {};
   let captchaToken = "";
+  if (!email || !form || !message || !resend || !auth) return;
 
-  email.value = sessionStorage.getItem("cybershield_pending_email") || "";
-  auth.mountTurnstile(turnstile, (token) => { captchaToken = token; });
+  email.value = auth.normalizeEmail(sessionStorage.getItem("cybershield_pending_email") || "");
+  auth.mountTurnstile(turnstile, (token) => { captchaToken = token; if (!token && turnstile?.dataset.turnstileError) message.textContent = auth.getTurnstileError(turnstile); }).then((ready) => {
+    if (config.turnstileSiteKey && !ready) message.textContent = auth.getTurnstileError(turnstile);
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!auth.configured) { message.textContent = "Supabase is not configured yet."; return; }
-    const { error } = await auth.client.auth.verifyOtp({
-      email: email.value.trim(),
-      token: document.querySelector("#code").value.trim(),
-      type: "email"
-    });
-    if (error) {
-      message.textContent = "That code is invalid or expired. Request a new code and try again.";
-      return;
+    if (!auth.isValidEmail(auth.normalizeEmail(email.value))) { message.textContent = "Enter a valid email address."; return; }
+    try {
+      const { error } = await auth.withTimeout(auth.client.auth.verifyOtp({
+        email: auth.normalizeEmail(email.value),
+        token: document.querySelector("#code").value.trim(),
+        type: "email"
+      }));
+      if (error) throw error;
+      sessionStorage.removeItem("cybershield_pending_email");
+      message.className = "form-message success";
+      message.textContent = "Email verified. Redirecting to sign in…";
+      window.setTimeout(() => { window.location.href = "login.html"; }, 700);
+    } catch (error) {
+      message.textContent = auth.describeAuthError(error, "That code is invalid or expired. Request a new code and try again.");
     }
-    sessionStorage.removeItem("cybershield_pending_email");
-    message.className = "form-message success";
-    message.textContent = "Email verified. Redirecting to sign in…";
-    window.setTimeout(() => { window.location.href = "login.html"; }, 700);
   });
 
   resend.addEventListener("click", async () => {
     if (!auth.configured) { message.textContent = "Supabase is not configured yet."; return; }
-    if (config.turnstileSiteKey && !captchaToken) { message.textContent = "Complete the security check before requesting another code."; return; }
+    if (config.turnstileSiteKey && !captchaToken) { auth.retryTurnstile(turnstile); message.textContent = "Complete the security check before requesting another code."; return; }
     resend.disabled = true;
-    const { error } = await auth.client.auth.resend({
-      type: "signup",
-      email: email.value.trim(),
-      options: {
-        emailRedirectTo: `${window.location.origin}/verify.html`,
-        captchaToken: captchaToken || undefined
-      }
-    });
-    auth.resetTurnstile(turnstile);
-    captchaToken = "";
-    if (error) {
+    try {
+      const { error } = await auth.withTimeout(auth.client.auth.resend({
+        type: "signup",
+        email: auth.normalizeEmail(email.value),
+        options: {
+          emailRedirectTo: auth.getPageUrl("verify.html"),
+          captchaToken: captchaToken || undefined
+        }
+      }));
+      if (error) throw error;
+    } catch (error) {
       resend.disabled = false;
       message.textContent = auth.describeAuthError(error, "We could not resend the verification code. Please wait and try again.");
+      auth.resetTurnstile(turnstile);
+      captchaToken = "";
       return;
     }
+    auth.resetTurnstile(turnstile);
+    captchaToken = "";
     let seconds = 30;
     resend.textContent = `Resend in ${seconds}s`;
     const timer = window.setInterval(() => {
