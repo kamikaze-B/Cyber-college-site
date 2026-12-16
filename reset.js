@@ -1,34 +1,31 @@
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("#reset-form");
   const message = document.querySelector("#form-message");
-  const email = document.querySelector("#email");
-  const button = form?.querySelector('button[type="submit"]');
-  if (!form || !message || !email || !button) return;
+  const turnstile = document.querySelector("#turnstile-reset");
+  const auth = window.cyberShieldAuth;
+  const config = window.CYBERSHIELD_SUPABASE || {};
+  let captchaToken = "";
 
-  let captcha;
-  try { captcha = await window.mountAuthCaptcha?.(document.querySelector("#reset-captcha")); }
-  catch { message.textContent = "Security check is unavailable. Refresh the page and try again."; }
-
+  auth.mountTurnstile(turnstile, (token) => { captchaToken = token; });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     message.textContent = "";
-    const auth = window.cyberShieldAuth;
-    if (!auth?.configured || !auth.client || !captcha) { message.textContent = "Password recovery is temporarily unavailable."; return; }
+    if (!auth.configured) { message.textContent = "Supabase is not configured yet."; return; }
+    if (config.turnstileSiteKey && !captchaToken) { message.textContent = "Complete the security check before requesting a recovery link."; return; }
+
+    const button = form.querySelector("button[type=submit]");
     button.disabled = true;
-    try {
-      const captchaToken = await captcha.token();
-      const { error } = await auth.client.auth.resetPasswordForEmail(email.value.trim(), {
-        redirectTo: `${window.location.origin}/update-password.html`,
-        captchaToken
-      });
-      captcha.reset();
-      if (error) throw error;
-      message.className = "form-message success";
-      message.textContent = "If the address is registered, a recovery link has been sent.";
-    } catch {
-      captcha?.reset();
-      message.className = "form-message";
-      message.textContent = "If the address is registered, a recovery link has been sent. If it does not arrive, try again later.";
-    } finally { button.disabled = false; }
+    const email = document.querySelector("#email").value.trim();
+    const { error } = await auth.client.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/update-password.html`,
+      captchaToken: captchaToken || undefined
+    });
+    button.disabled = false;
+    auth.resetTurnstile(turnstile);
+    captchaToken = "";
+    message.className = `form-message ${error ? "" : "success"}`;
+    message.textContent = error
+      ? auth.describeAuthError(error, "We could not send the recovery link. Please try again.")
+      : "If the address is registered, a recovery link has been sent.";
   });
 });

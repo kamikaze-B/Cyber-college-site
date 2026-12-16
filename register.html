@@ -1,19 +1,56 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Account access | Cyber Security — Engineering College Light Academy</title>
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="auth-pages.css" />
-  </head>
-  <body class="auth-page">
-    <main class="auth-shell">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✓</span><span class="brand-name">Cyber Security <span>Light Academy</span></span></a>
-      <h1>Account access</h1>
-      <p class="auth-lead">Student and teacher accounts are created by the college administrator. Contact the college if you need access.</p>
-      <a class="button button-lime" href="login.html">Sign in</a>
-      <a class="back-home" href="index.html">← Back to homepage</a>
-    </main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | CyberShield Academy</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth-pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="auth.js" defer></script>
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span class="brand-name">CyberShield <span>Academy</span></span>
+    </a>
+    <h1>Create your account.</h1>
+    <p class="auth-lead">Use your email to create an account for the learning profile.</p>
+    <form class="auth-form" id="register-form">
+      <div class="field">
+        <label for="full-name">Full name</label>
+        <input id="full-name" type="text" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" type="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-input">
+          <input id="password" type="password" required autocomplete="new-password" minlength="12">
+          <button type="button" data-toggle-password="password">Show</button>
+        </div>
+        <div class="strength-meter" id="password-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="strength-copy" id="password-copy">Use at least 15 characters with varied character types.</p>
+      </div>
+      <div class="field">
+        <label for="confirm-password">Confirm password</label>
+        <div class="password-input">
+          <input id="confirm-password" type="password" required autocomplete="new-password" minlength="12">
+          <button type="button" data-toggle-password="confirm-password">Show</button>
+        </div>
+      </div>
+      <div class="turnstile-widget" id="turnstile-register" aria-label="Security check"></div>
+      <p class="form-message" id="form-message" role="alert"></p>
+      <button class="button button-lime" type="submit">Create account <span aria-hidden="true">↗</span></button>
+    </form>
+    <p class="auth-footer">Already have an account? <a href="login.html">Sign in</a></p>
+    <a class="back-home" href="index.html">← Back to homepage</a>
+  </main>
+  <script src="password-validation.js" defer></script>
+  <script src="register.js" defer></script>
+</body>
 </html>

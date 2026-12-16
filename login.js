@@ -1,47 +1,49 @@
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("#login-form");
   const message = document.querySelector("#form-message");
-  const emailInput = document.querySelector("#email");
-  const passwordInput = document.querySelector("#password");
-  const button = form?.querySelector('button[type="submit"]');
-  if (!form || !message || !emailInput || !passwordInput || !button) return;
+  let captchaToken = "";
+  const auth = window.cyberShieldAuth;
+  const config = window.CYBERSHIELD_SUPABASE || {};
+  const originalSignIn = auth.client?.auth.signInWithPassword?.bind(auth.client.auth);
 
-  let captcha;
-  try { captcha = await window.mountAuthCaptcha?.(document.querySelector("#login-captcha")); }
-  catch { message.textContent = "Security check is unavailable. Refresh the page and try again."; }
+  auth.mountTurnstile(form, (token) => { captchaToken = token; });
+  if (originalSignIn) {
+    auth.client.auth.signInWithPassword = (credentials) => originalSignIn({
+      ...credentials,
+      options: { ...credentials.options, captchaToken: captchaToken || undefined }
+    });
+  }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    message.textContent = "";
-    const auth = window.cyberShieldAuth;
-    if (!auth?.configured || !auth.client || !captcha) { message.textContent = "Sign-in is temporarily unavailable. Please try again later."; return; }
+    if (!auth.configured) { message.textContent = "Supabase is not configured yet."; return; }
+    if (config.turnstileSiteKey && !captchaToken) { message.textContent = "Complete the security check before signing in."; return; }
+
+    const button = form.querySelector("button[type=submit]");
+    const email = document.querySelector("#email").value.trim();
+    const password = document.querySelector("#password").value;
+    const next = auth.getSafeNextPath(new URLSearchParams(window.location.search).get("next"));
     button.disabled = true;
-    button.textContent = "Checking…";
-    try {
-      const captchaToken = await captcha.token();
-      const { data, error } = await auth.client.auth.signInWithPassword({
-        email: emailInput.value.trim(),
-        password: passwordInput.value,
-        options: { captchaToken }
-      });
-      captcha.reset();
-      if (error || !data?.user) { message.textContent = "Sign-in was not successful. Check your email and password, then try again."; return; }
-      if (!data.user.email_confirmed_at) { window.location.href = "verify.html"; return; }
-      const { data: assurance, error: assuranceError } = await auth.client.auth.mfa.getAuthenticatorAssuranceLevel();
-      if (assuranceError) throw assuranceError;
-      const next = new URLSearchParams(window.location.search).get("next") || "profile.html";
-      const safeNext = /^[a-zA-Z0-9_-]+\.html(?:\?[a-zA-Z0-9_=&%-]*)?$/.test(next) ? next : "profile.html";
-      if (assurance?.nextLevel === "aal2" && assurance.currentLevel !== "aal2") {
-        window.location.href = `mfa.html?next=${encodeURIComponent(safeNext)}`;
-        return;
-      }
-      window.location.href = safeNext;
-    } catch {
-      captcha?.reset();
-      message.textContent = "Sign-in is temporarily unavailable. Refresh the security check and try again.";
-    } finally {
+    button.textContent = "Signing in…";
+    const { data, error } = await auth.client.auth.signInWithPassword({ email, password });
+    if (error || !data.user) {
       button.disabled = false;
-      button.innerHTML = 'Sign in <span aria-hidden="true">↗</span>';
+      button.innerHTML = "Sign in <span aria-hidden=\"true\">↗</span>";
+      message.textContent = "Sign-in was not successful. Check your email and password, then try again.";
+      return;
     }
+    if (!data.user.email_confirmed_at) { window.location.href = "verify.html"; return; }
+
+    const { data: challenge, error: challengeError } = await auth.client.functions.invoke("email-mfa-start");
+    if (challengeError || !challenge?.challengeId) {
+      await auth.client.auth.signOut();
+      button.disabled = false;
+      button.innerHTML = "Sign in <span aria-hidden=\"true\">↗</span>";
+      message.textContent = challengeError?.context?.error || "We could not send a sign-in code. Please try again.";
+      return;
+    }
+    sessionStorage.setItem("cybershield_mfa_challenge_id", challenge.challengeId);
+    sessionStorage.setItem("cybershield_mfa_next", next);
+    window.location.href = "mfa.html";
   });
 });

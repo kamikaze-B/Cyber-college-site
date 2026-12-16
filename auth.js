@@ -1,25 +1,65 @@
 (function () {
-  "use strict";
-
   const config = window.CYBERSHIELD_SUPABASE || {};
-  const key = config.publishableKey || config.anonKey || "";
-  const configured = Boolean(config.url && key && !config.url.includes("YOUR_") && !key.includes("YOUR_"));
-  const client = configured && window.supabase ? window.supabase.createClient(config.url, key) : null;
+  const configured = config.url && config.anonKey && !config.url.includes("YOUR_") && !config.anonKey.includes("YOUR_");
+  const client = configured && window.supabase ? window.supabase.createClient(config.url, config.anonKey) : null;
   window.cyberShieldAuth = { client, configured };
+
+  window.cyberShieldAuth.getSafeNextPath = function getSafeNextPath(value) {
+    if (typeof value !== "string" || !value || value.startsWith("//") || /^[a-z][a-z\d+.-]*:/i.test(value)) return "profile.html";
+    return value.replace(/^\/+/, "") || "profile.html";
+  };
+
+  if (config.turnstileSiteKey && !window.turnstile) {
+    const turnstileScript = document.createElement("script");
+    turnstileScript.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    turnstileScript.defer = true;
+    document.head.appendChild(turnstileScript);
+  }
+
+  window.cyberShieldAuth.mountTurnstile = function mountTurnstile(container, onChange) {
+    if (!container || !config.turnstileSiteKey) return Promise.resolve(false);
+    return new Promise((resolve) => {
+      const startedAt = Date.now();
+      const tryRender = () => {
+        if (window.turnstile) {
+          const widgetId = window.turnstile.render(container, {
+            sitekey: config.turnstileSiteKey,
+            callback: (token) => onChange(token),
+            "expired-callback": () => onChange(""),
+            "error-callback": () => onChange("")
+          });
+          container.dataset.widgetId = widgetId;
+          resolve(true);
+          return;
+        }
+        if (Date.now() - startedAt >= 10000) { resolve(false); return; }
+        window.setTimeout(tryRender, 100);
+      };
+      tryRender();
+    });
+  };
+
+  window.cyberShieldAuth.resetTurnstile = function resetTurnstile(container) {
+    const widgetId = container?.dataset.widgetId;
+    if (widgetId && window.turnstile) window.turnstile.reset(widgetId);
+  };
+
+  window.cyberShieldAuth.describeAuthError = function describeAuthError(error, fallback) {
+    const code = error?.code || error?.name || "";
+    if (code === "captcha_failed") return "The security check was rejected by Supabase. Verify the Turnstile secret and site key match in Supabase Auth settings.";
+    if (code === "redirect_not_allowed") return "The recovery redirect is not allowlisted in Supabase Auth URL Configuration.";
+    if (code === "email_address_invalid") return "This email address cannot receive mail from the configured provider.";
+    if (code === "over_request_rate_limit" || code === "over_email_send_rate_limit") return "Too many requests. Wait a few minutes and try again.";
+    return fallback;
+  };
 
   const guestLinks = document.querySelectorAll("[data-auth-guest]");
   const userLinks = document.querySelectorAll("[data-auth-user]");
   async function syncNavigation() {
-    if (!client || !guestLinks.length && !userLinks.length) return;
-    try {
-      const { data, error } = await client.auth.getUser();
-      const signedIn = !error && Boolean(data?.user);
-      guestLinks.forEach((link) => { link.hidden = signedIn; });
-      userLinks.forEach((link) => { link.hidden = !signedIn; });
-    } catch {
-      guestLinks.forEach((link) => { link.hidden = false; });
-      userLinks.forEach((link) => { link.hidden = true; });
-    }
+    if (!client) return;
+    const { data } = await client.auth.getUser();
+    guestLinks.forEach((link) => { link.hidden = Boolean(data.user); });
+    userLinks.forEach((link) => { link.hidden = !data.user; });
   }
   syncNavigation();
 
@@ -54,63 +94,23 @@
     });
   });
 
-  let turnstileLoader;
-  function loadTurnstile() {
-    if (window.turnstile) return Promise.resolve(window.turnstile);
-    if (turnstileLoader) return turnstileLoader;
-    turnstileLoader = new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      script.async = true;
-      script.defer = true;
-      script.onload = () => window.turnstile ? resolve(window.turnstile) : reject(new Error("Turnstile unavailable"));
-      script.onerror = () => reject(new Error("Turnstile could not load"));
-      document.head.append(script);
-    });
-    return turnstileLoader;
-  }
-
-  window.mountAuthCaptcha = async function mountAuthCaptcha(container) {
-    if (!container || !config.turnstileSiteKey) throw new Error("CAPTCHA is not configured.");
-    const turnstile = await loadTurnstile();
-    return new Promise((resolve, reject) => {
-      let latestToken = "";
-      let pendingResolve;
-      let pending = new Promise((done) => { pendingResolve = done; });
-      const widgetId = turnstile.render(container, {
-        sitekey: config.turnstileSiteKey,
-        callback: (token) => { latestToken = token; if (pendingResolve) pendingResolve(token); pendingResolve = null; },
-        "expired-callback": () => { latestToken = ""; pending = new Promise((done) => { pendingResolve = done; }); },
-        "error-callback": () => { latestToken = ""; pending = new Promise((done) => { pendingResolve = done; }); }
-      });
-      resolve({
-        token: async () => latestToken || pending,
-        reset: () => { latestToken = ""; pending = new Promise((done) => { pendingResolve = done; }); turnstile.reset(widgetId); },
-        destroy: () => turnstile.remove(widgetId)
-      });
-    });
-  };
-
-  window.authErrorMessage = function authErrorMessage() {
-    return "Не удалось выполнить запрос. Проверьте введённые данные и повторите попытку.";
-  };
-
   window.requireAuth = async function requireAuth() {
-    if (!client) return null;
-    try {
-      const { data, error } = await client.auth.getUser();
-      if (error || !data?.user) { window.location.href = "login.html?next=" + encodeURIComponent(window.location.pathname.split("/").pop() || "profile.html"); return null; }
-      if (!data.user.email_confirmed_at) { window.location.href = "verify.html"; return null; }
-      const { data: assurance, error: assuranceError } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-      if (assuranceError) return null;
-      if (assurance?.nextLevel === "aal2" && assurance.currentLevel !== "aal2") {
-        const target = new URLSearchParams(window.location.search).get("next") || (window.location.pathname.split("/").pop() || "profile.html");
-        window.location.href = "mfa.html?next=" + encodeURIComponent(target);
-        return null;
-      }
-      return data.user;
-    } catch {
+    if (!client) {
+      window.location.replace("login.html?next=profile.html");
       return null;
     }
+    const { data } = await client.auth.getUser();
+    if (!data.user) { window.location.href = "login.html?next=profile.html"; return null; }
+    if (!data.user.email_confirmed_at) { window.location.href = "verify.html"; return null; }
+    const { data: mfaAccess, error: mfaError } = await client
+      .from("email_mfa_access")
+      .select("verified_until")
+      .eq("user_id", data.user.id)
+      .maybeSingle();
+    if (mfaError || !mfaAccess || Date.parse(mfaAccess.verified_until) <= Date.now()) {
+      window.location.replace(`mfa.html?next=${encodeURIComponent(window.cyberShieldAuth.getSafeNextPath(window.location.pathname.split("/").pop()))}`);
+      return null;
+    }
+    return data.user;
   };
 })();
