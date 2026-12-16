@@ -266,8 +266,8 @@
       trial_lesson: "Пробный урок"
     };
     const contactLabels = { whatsapp: "WhatsApp", telegram: "Telegram" };
-    const setWhatsAppLink = (fullName, phoneNumber, purposeValue, preferredContact) => {
-      if (!whatsappLink || !/^\d{8,15}$/.test(String(contactConfig.consultationWhatsApp || ""))) return;
+    const buildWhatsAppUrl = (fullName, phoneNumber, purposeValue, preferredContact) => {
+      if (!/^\d{8,15}$/.test(String(contactConfig.consultationWhatsApp || ""))) return null;
       const messageText = [
         contactConfig.collegeName || "Инженерный колледж Light Academy",
         `Имя: ${fullName}`,
@@ -275,8 +275,17 @@
         `Цель обращения: ${purposeLabels[purposeValue] || purposeValue}`,
         `Предпочтительный способ связи: ${contactLabels[preferredContact] || "Не выбран"}`
       ].join("\n");
-      whatsappLink.href = `https://wa.me/${contactConfig.consultationWhatsApp}?text=${encodeURIComponent(messageText)}`;
+      return `https://wa.me/${contactConfig.consultationWhatsApp}?text=${encodeURIComponent(messageText)}`;
+    };
+    const setWhatsAppLink = (whatsappUrl) => {
+      if (!whatsappLink || !whatsappUrl) return;
+      whatsappLink.href = whatsappUrl;
       whatsappLink.hidden = false;
+    };
+    const openWhatsApp = (whatsappUrl) => {
+      if (!whatsappUrl) return false;
+      const popup = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      return Boolean(popup);
     };
     const consultationPhone = String(contactConfig.consultationWhatsApp || "");
     const contactCard = document.querySelector(".cs-contact-card");
@@ -344,9 +353,12 @@
         } });
         if (error) throw error;
         if (!data?.ok) throw new Error("application_save_failed");
-        message.textContent = data?.emailSent === false ? lookup("successEmailPartial", language) : lookup("successSend", language);
+        const whatsappUrl = buildWhatsAppUrl(fullName, phoneValue, purposeValue, preferredContact);
+        setWhatsAppLink(whatsappUrl);
+        const openedWhatsApp = openWhatsApp(whatsappUrl);
+        message.textContent = lookup("successWhatsApp", language);
+        if (!openedWhatsApp && whatsappUrl) message.textContent += ` ${lookup("whatsappManual", language)}`;
         message.classList.add("is-success");
-        setWhatsAppLink(fullName, phoneValue, purposeValue, preferredContact);
         form.reset();
       } catch (error) {
         const status = Number(error?.context?.status || error?.status || 0);

@@ -11,7 +11,9 @@ window.CYBER_TRANSLATIONS?.ru && Object.assign(window.CYBER_TRANSLATIONS.ru, {
   serviceUnavailable: "Сервис заявок временно недоступен. Свяжитесь с колледжем по телефону.",
   errorRateLimit: "Слишком много заявок. Попробуйте позже.",
   errorOrigin: "Заявка отправлена с неподдерживаемого адреса сайта.",
-  errorService: "Сервис заявок временно недоступен. Попробуйте позже."
+  errorService: "Сервис заявок временно недоступен. Попробуйте позже.",
+  successWhatsApp: "Заявка сохранена. Подтвердите отправку подготовленного сообщения в WhatsApp.",
+  whatsappManual: "Если WhatsApp не открылся автоматически, нажмите кнопку ниже."
 });
 window.CYBER_TRANSLATIONS?.en && Object.assign(window.CYBER_TRANSLATIONS.en, {
   sendWhatsApp: "Send inquiry in WhatsApp",
@@ -20,5 +22,7 @@ window.CYBER_TRANSLATIONS?.en && Object.assign(window.CYBER_TRANSLATIONS.en, {
   serviceUnavailable: "The inquiry service is temporarily unavailable. Please call the college.",
   errorRateLimit: "Too many inquiries. Try again later.",
   errorOrigin: "This site address is not allowed to submit inquiries.",
-  errorService: "The inquiry service is temporarily unavailable. Try again later."
+  errorService: "The inquiry service is temporarily unavailable. Try again later.",
+  successWhatsApp: "Your inquiry was saved. Confirm sending the prepared message in WhatsApp.",
+  whatsappManual: "If WhatsApp did not open automatically, use the button below."
 });
