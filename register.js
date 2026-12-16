@@ -37,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!auth.isValidEmail(email)) { message.textContent = "Enter a valid email address."; return; }
     if (result.level === "weak" || password.value.length < 12) { message.textContent = "Choose a stronger password with at least 12 characters."; return; }
     if (password.value !== confirm) { message.textContent = "Passwords do not match."; return; }
+    captchaToken = captchaToken || auth.getTurnstileToken(turnstile);
     if (config.turnstileSiteKey && !captchaToken) { auth.retryTurnstile(turnstile); message.textContent = turnstile?.dataset.turnstileError ? auth.getTurnstileError(turnstile) : "Complete the security check before creating an account."; return; }
 
     const button = form.querySelector("button[type=submit]");

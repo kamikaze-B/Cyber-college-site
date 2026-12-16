@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!auth.configured) { message.textContent = "Supabase is not configured yet."; return; }
+    captchaToken = captchaToken || auth.getTurnstileToken(captchaContainer);
     if (config.turnstileSiteKey && !captchaToken) { auth.retryTurnstile(captchaContainer); message.textContent = captchaContainer?.dataset.turnstileError ? auth.getTurnstileError(captchaContainer) : "Complete the security check before signing in."; return; }
 
     const button = form.querySelector("button[type=submit]");

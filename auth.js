@@ -89,6 +89,12 @@
     if (widgetId && window.turnstile) window.turnstile.reset(widgetId);
   };
 
+  window.cyberShieldAuth.getTurnstileToken = function getTurnstileToken(container) {
+    const widgetId = container?.dataset.widgetId;
+    if (!widgetId || !window.turnstile || typeof window.turnstile.getResponse !== "function") return "";
+    return window.turnstile.getResponse(widgetId) || "";
+  };
+
   window.cyberShieldAuth.describeAuthError = function describeAuthError(error, fallback) {
     const code = error?.code || error?.name || "";
     if (code === "captcha_failed") return "The security check was rejected by Supabase. Verify the Turnstile secret and site key match in Supabase Auth settings.";

@@ -9,3 +9,4 @@
 .auth-shell .button-outline:hover { color: var(--cs-ink); background: var(--color-sky-cloud); }
 
 .turnstile-widget { min-height: 65px; }
+#login-captcha { min-height: 65px; }
