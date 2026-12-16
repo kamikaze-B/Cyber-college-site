@@ -259,6 +259,8 @@
   if (form && message && submit) {
     let isSubmitting = false;
     const whatsappLink = document.querySelector("#inquiry-whatsapp");
+    const telegramLink = document.querySelector("#inquiry-telegram");
+    const copyMessageButton = document.querySelector("#inquiry-copy-message");
     const contactConfig = window.CYBER_CONTACTS || {};
     const purposeLabels = {
       admissions_consultation: "Консультация по поступлению",
@@ -266,28 +268,38 @@
       trial_lesson: "Пробный урок"
     };
     const contactLabels = { whatsapp: "WhatsApp", telegram: "Telegram" };
-    const buildWhatsAppUrl = (fullName, phoneNumber, purposeValue, preferredContact) => {
-      if (!/^\d{8,15}$/.test(String(contactConfig.consultationWhatsApp || ""))) return null;
-      const messageText = [
+    const messengerIcons = {
+      whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.1-3.7-8.3Z"/><path d="M17.6 14.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.4.8-1.4.1-.2.1-.4 0-.6l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.7 5.8 5.2.8.3 1.4.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4Z"/></svg>',
+      telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.4 2.8 10.7c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.5c.2.6.1.9.7.9.5 0 .7-.2.9-.7l2.3-2.2 4.8 3.5c.9.5 1.6.3 1.8-.8l3.1-14.6c.3-1.4-.5-2-1.3-1.6ZM8.1 13.4l10.7-6.7c.5-.3 1-.1.6.2l-8.7 7.8-.3 3.9-1.6-5.2-.7-.2Z"/></svg>'
+    };
+    const buildMessage = (fullName, phoneNumber, purposeValue, preferredContact) => [
         contactConfig.collegeName || "Инженерный колледж Light Academy",
         `Имя: ${fullName}`,
         `Телефон: ${phoneNumber}`,
         `Цель обращения: ${purposeLabels[purposeValue] || purposeValue}`,
         `Предпочтительный способ связи: ${contactLabels[preferredContact] || "Не выбран"}`
       ].join("\n");
-      return `https://wa.me/${contactConfig.consultationWhatsApp}?text=${encodeURIComponent(messageText)}`;
+    const buildWhatsAppUrl = (messageText) => {
+      const phone = String(contactConfig.consultationWhatsApp || "");
+      return /^\d{8,15}$/.test(phone) ? `https://wa.me/${phone}?text=${encodeURIComponent(messageText)}` : null;
     };
-    const setWhatsAppLink = (whatsappUrl) => {
-      if (!whatsappLink || !whatsappUrl) return;
-      whatsappLink.href = whatsappUrl;
-      whatsappLink.hidden = false;
+    const buildTelegramUrl = (messageText) => {
+      const username = String(contactConfig.consultationTelegram || "").replace(/^@/, "");
+      return /^[A-Za-z0-9_]{5,32}$/.test(username) ? `https://t.me/${username}?text=${encodeURIComponent(messageText)}` : null;
     };
-    const openWhatsApp = (whatsappUrl) => {
-      if (!whatsappUrl) return false;
-      const popup = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    const setMessengerLink = (link, url) => {
+      if (!link) return;
+      link.href = url || "#";
+      link.hidden = !url;
+    };
+    const openMessenger = (url) => {
+      if (!url) return false;
+      const popup = window.open(url, "_blank", "noopener,noreferrer");
       return Boolean(popup);
     };
+    let preparedMessage = "";
     const consultationPhone = String(contactConfig.consultationWhatsApp || "");
+    const consultationTelegram = String(contactConfig.consultationTelegram || "").replace(/^@/, "");
     const contactCard = document.querySelector(".cs-contact-card");
     if (contactCard && /^\d{8,15}$/.test(consultationPhone) && !contactCard.querySelector("[data-consultation-contact]")) {
       const contactParagraph = document.createElement("p");
@@ -297,15 +309,43 @@
       const phoneLink = document.createElement("a");
       phoneLink.href = `tel:+${consultationPhone}`;
       phoneLink.textContent = `+${consultationPhone}`;
-      const separator = document.createTextNode(" · ");
-      const chatLink = document.createElement("a");
-      chatLink.href = `https://wa.me/${consultationPhone}`;
-      chatLink.target = "_blank";
-      chatLink.rel = "noopener noreferrer";
-      chatLink.setAttribute("data-i18n", "consultationWhatsApp");
-      contactParagraph.append(label, document.createTextNode(" "), phoneLink, separator, chatLink);
+      contactParagraph.append(label, document.createTextNode(" "), phoneLink);
       contactCard.append(contactParagraph);
     }
+    const contactMessengers = document.querySelector("#consultation-messengers");
+    const contactWhatsApp = document.querySelector("#consultation-whatsapp");
+    const contactTelegram = document.querySelector("#consultation-telegram");
+    if (contactMessengers && /^\d{8,15}$/.test(consultationPhone) && /^[A-Za-z0-9_]{5,32}$/.test(consultationTelegram)) {
+      contactWhatsApp.href = `https://wa.me/${consultationPhone}`;
+      contactTelegram.href = `https://t.me/${consultationTelegram}`;
+      const telegramLabel = contactTelegram.querySelector("[data-i18n='consultationTelegram']");
+      if (telegramLabel) {
+        telegramLabel.textContent = `@${consultationTelegram}`;
+        telegramLabel.removeAttribute("data-i18n");
+      }
+      contactWhatsApp.querySelector(".cs-messenger-icon")?.replaceChildren();
+      contactWhatsApp.querySelector(".cs-messenger-icon")?.insertAdjacentHTML("afterbegin", messengerIcons.whatsapp);
+      contactTelegram.querySelector(".cs-messenger-icon")?.replaceChildren();
+      contactTelegram.querySelector(".cs-messenger-icon")?.insertAdjacentHTML("afterbegin", messengerIcons.telegram);
+      contactMessengers.hidden = false;
+    }
+    telegramLink?.querySelector(".cs-messenger-icon")?.replaceChildren();
+    telegramLink?.querySelector(".cs-messenger-icon")?.insertAdjacentHTML("afterbegin", messengerIcons.telegram);
+    const resetMessengerLinks = () => {
+      setMessengerLink(whatsappLink, null);
+      setMessengerLink(telegramLink, null);
+      if (copyMessageButton) copyMessageButton.hidden = true;
+    };
+    resetMessengerLinks();
+    copyMessageButton?.addEventListener("click", async () => {
+      if (!preparedMessage) return;
+      try {
+        await navigator.clipboard.writeText(preparedMessage);
+        message.textContent = lookup("copySuccess", getLanguage());
+      } catch {
+        message.textContent = lookup("copyError", getLanguage());
+      }
+    });
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (submit.disabled || isSubmitting) return;
@@ -316,7 +356,7 @@
       const consent = form.querySelector('[name="consent"]');
       if (!name || !phone || !purpose || !consent) return;
       const phoneDigits = phone.value.replace(/\D/g, "");
-      if (whatsappLink) { whatsappLink.hidden = true; whatsappLink.href = "#"; }
+      resetMessengerLinks();
       const invalid = name.value.trim().length < 2 || name.value.trim().length > 160 ? [name, "errorName"]
         : (phoneDigits.length < 7 || phoneDigits.length > 15) ? [phone, "errorPhone"]
         : !purpose.value ? [purpose, "errorPurpose"]
@@ -353,11 +393,16 @@
         } });
         if (error) throw error;
         if (!data?.ok) throw new Error("application_save_failed");
-        const whatsappUrl = buildWhatsAppUrl(fullName, phoneValue, purposeValue, preferredContact);
-        setWhatsAppLink(whatsappUrl);
-        const openedWhatsApp = openWhatsApp(whatsappUrl);
-        message.textContent = lookup("successWhatsApp", language);
-        if (!openedWhatsApp && whatsappUrl) message.textContent += ` ${lookup("whatsappManual", language)}`;
+        preparedMessage = buildMessage(fullName, phoneValue, purposeValue, preferredContact);
+        const whatsappUrl = buildWhatsAppUrl(preparedMessage);
+        const telegramUrl = buildTelegramUrl(preparedMessage);
+        const selectedUrl = preferredContact === "telegram" ? telegramUrl : whatsappUrl;
+        setMessengerLink(whatsappLink, preferredContact === "telegram" ? null : whatsappUrl);
+        setMessengerLink(telegramLink, preferredContact === "whatsapp" ? null : telegramUrl);
+        if (copyMessageButton) copyMessageButton.hidden = preferredContact === "whatsapp";
+        const openedMessenger = preferredContact ? openMessenger(selectedUrl) : false;
+        message.textContent = preferredContact ? lookup("successWhatsApp", language) : lookup("chooseMessenger", language);
+        if (preferredContact && !openedMessenger && selectedUrl) message.textContent += ` ${lookup("whatsappManual", language)}`;
         message.classList.add("is-success");
         form.reset();
       } catch (error) {
