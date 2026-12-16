@@ -13,6 +13,7 @@
     <script src="auth.js" defer></script>
     <script src="translations.js" defer></script>
     <script src="contact-config.js" defer></script>
+    <script src="catalog.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body class="cs-site">
@@ -29,7 +30,7 @@
           <a href="#about" data-view-link="about" data-i18n="aboutNav">О направлении</a>
           <a href="#program" data-view-link="program" data-i18n="programNav">Программа</a>
           <a href="#career" data-view-link="career" data-i18n="navCareer">Карьера и практика</a>
-          <a href="#events" data-view-link="events" data-i18n="navEvents">События</a>
+          <a href="#achievements" data-view-link="achievements" data-i18n="navAchievements">Достижения</a>
           <a href="#apply" data-view-link="apply" data-i18n="navApply">Заявка и контакты</a>
           <a class="cs-login" href="cyber-quest.html">Кибер-квест</a>
           <a class="cs-login" href="register.html" data-auth-guest>Создать аккаунт</a>
@@ -203,7 +204,7 @@
             <ul><li data-i18n="rolePentester">Pentester</li><li data-i18n="roleSoc">SOC-аналитик</li><li data-i18n="roleNetwork">Инженер по сетевой безопасности</li><li data-i18n="roleForensics">Специалист по форензике</li></ul>
           </aside>
           <div class="cs-detail-grid" aria-label="Формат обучения и кому подходит направление">
-            <article class="cs-detail-card"><p class="cs-eyebrow" data-i18n="learningEyebrow">Формат и результаты</p><h3 data-i18n="learningTitle">От разбора сценария к учебной работе</h3><p data-i18n="learningCopy">Студенты разбирают учебные сценарии, работают с сетями, операционными системами и кодом, выполняют лабораторные и другие учебные задания. Работы оцениваются по 100-балльной системе.</p><p data-i18n="submissionCopy">Результат сдают обязательной ссылкой с адресом, начинающимся на http:// или https://; к ней можно добавить комментарий. Загрузка файлов в кабинете не предусмотрена.</p></article>
+            <article class="cs-detail-card"><p class="cs-eyebrow" data-i18n="learningEyebrow">Формат и результаты</p><h3 data-i18n="learningTitle">От разбора сценария к учебной работе</h3><p data-i18n="learningCopy">Студенты разбирают учебные сценарии, работают с сетями, операционными системами и кодом, выполняют лабораторные и другие учебные задания. Работы оцениваются по 100-балльной системе.</p></article>
             <article class="cs-detail-card"><p class="cs-eyebrow" data-i18n="fitEyebrow">Кому подойдёт</p><h3 data-i18n="fitTitle">Интерес к тому, как устроены системы</h3><p data-i18n="fitIntro">Направление может подойти тем, кто:</p><ul><li data-i18n="fitItem1">любит разбираться в компьютерах, сетях и программном обеспечении;</li><li data-i18n="fitItem2">предпочитает искать причину проблемы по шагам и проверять гипотезы;</li><li data-i18n="fitItem3">готов регулярно выполнять практические задания и документировать результат.</li></ul><p data-i18n="fitNoExperience">Начать можно без предварительного опыта в IT: программа начинается с основ.</p></article>
           </div>
 
@@ -246,8 +247,7 @@
           <h2 id="faculty-title" data-i18n="facultyTitle">Опыт и предметы</h2>
           <div class="cs-faculty-grid">
             <article class="cs-faculty-card">
-              <img src="assets/dastanbek-mazhitov.jpg" alt="Дастанбек Мажитов" data-i18n-alt="dastanAlt" />
-              <p class="cs-faculty-subject">Introduction to Cyber Security</p>
+              <p class="cs-faculty-subject">Introduction to Cyber Security · Ethical Hacking 1</p>
               <h3>Дастанбек Мажитов</h3>
               <p class="cs-faculty-role" data-i18n="dastanRole">Инженер по безопасности, EPAM Systems</p>
               <p data-i18n="dastanBio">Эксперт по кибербезопасности и сооснователь сообщества Kyrgyz Cybersec. Ранее занимал должности менеджера и главного специалиста по информационной безопасности; работал в VEON, Hayot Bank / Birja и CQR.</p>
@@ -284,15 +284,57 @@
       </section>
       </div>
 
-      <section class="cs-section cs-section-muted" id="events" data-view="events" aria-labelledby="events-title" hidden aria-hidden="true">
+      <section class="cs-section cs-section-muted cs-students-section" id="achievements" data-view="achievements" aria-labelledby="achievements-title" hidden aria-hidden="true">
         <div class="cs-wrap">
-          <p class="cs-eyebrow" data-i18n="eventsEyebrow">Новости колледжа</p><h2 id="events-title" data-i18n="eventsTitle">События и объявления</h2>
-          <p class="cs-section-lead" data-i18n="eventsLead">Публикуем только подтверждённые материалы; новые записи можно добавлять в каталог событий.</p>
-          <div class="cs-event-filters" role="group" aria-label="Фильтр событий" data-i18n-aria="eventFiltersLabel">
-            <button type="button" data-event-filter="all" aria-pressed="true" data-i18n="eventFilterAll">Все</button><button type="button" data-event-filter="event" aria-pressed="false" data-i18n="eventFilterEvents">События</button><button type="button" data-event-filter="achievement" aria-pressed="false" data-i18n="eventFilterAchievements">Достижения</button><button type="button" data-event-filter="announcement" aria-pressed="false" data-i18n="eventFilterAnnouncements">Анонсы</button>
+          <p class="cs-eyebrow" data-i18n="achievementsEyebrow">Достижения</p>
+          <h2 id="achievements-title" data-i18n="achievementsTitle">Достижения</h2>
+          <p class="cs-section-lead" data-i18n="achievementsLead">Успехи, стажировки и практический опыт студентов 3-го курса направления «Кибербезопасность» (Cyber Security).</p>
+          <div class="cs-students-grid">
+            <article class="cs-student-card">
+              <p class="cs-student-badge" data-i18n="studentNikitaBadge">Студент 3-го курса · Кибербезопасность</p>
+              <h3 data-i18n="studentNikitaName">Никита Ундуск</h3>
+              <div class="cs-student-block">
+                <h4 data-i18n="studentLearnedTitle">Чему научился</h4>
+                <ul class="cs-student-list">
+                  <li data-i18n="studentNikitaLearn1">SOC-мониторинг, анализ журналов безопасности (логов) и работа с SIEM.</li>
+                  <li data-i18n="studentNikitaLearn2">Практики DevSecOps, сканирование уязвимостей, базовый пентестинг и оценка рисков.</li>
+                  <li data-i18n="studentNikitaLearn3">Анализ сетевого трафика (pcap, tcpdump, Wi-Fi handshakes), безопасность Wi-Fi и основы OWASP.</li>
+                  <li data-i18n="studentNikitaLearn4">Разработка на Python и React (TS/JS), REST API, Linux, Git / GitHub и основы CI/CD.</li>
+                </ul>
+              </div>
+              <div class="cs-student-block">
+                <h4 data-i18n="studentExperienceTitle">Стажировки и опыт работы</h4>
+                <ul class="cs-student-list">
+                  <li data-i18n="studentNikitaExp1">APRD — DevSecOps &amp; Pentest Intern (2026 – н.в.): производственная практика и стажировка, тестирование безопасности, усиление CI/CD-пайплайнов и отчёты об уязвимостях.</li>
+                  <li data-i18n="studentNikitaExp2">Beeline — Cybersecurity Department — Monitoring Specialist (февраль – июнь 2026): анализ логов безопасности, мониторинг событий, разработка сканера уязвимостей и участие во внедрении SIEM.</li>
+                  <li data-i18n="studentNikitaExp3">DevClub — Project Manager (2025 – н.в.): разработка интранет-системы для инфраструктуры колледжа и внутренних веб-решений.</li>
+                  <li data-i18n="studentNikitaExp4">Independent Research — Cybersecurity Researcher (2025 – н.в.): исследования безопасности Wi-Fi и анализа трафика, разбор инцидента (SolarWinds SUNBURST).</li>
+                </ul>
+              </div>
+              <p class="cs-student-note" data-i18n="studentNikitaAchievements">Достижения: 1-е место на Digital Transformation of Gov Services Hackathon, финалист Startup Nation Hackathon, выпускник Accelerate Inspire Cup, участник ETH Bishkek и Vibe Hackathons.</p>
+            </article>
+
+            <article class="cs-student-card">
+              <p class="cs-student-badge" data-i18n="studentOyatilloBadge">Студент 3-го курса · Кибербезопасность</p>
+              <h3 data-i18n="studentOyatilloName">Оятилло Сидиков</h3>
+              <div class="cs-student-block">
+                <h4 data-i18n="studentLearnedTitle">Чему научился</h4>
+                <ul class="cs-student-list">
+                  <li data-i18n="studentOyatilloLearn1">Основы сетевой безопасности и анализ сетевого трафика.</li>
+                  <li data-i18n="studentOyatilloLearn2">Работа в Kali Linux, основы SOC и мониторинга событий безопасности.</li>
+                  <li data-i18n="studentOyatilloLearn3">Практическая работа с инструментами Nmap, Wireshark и Metasploit.</li>
+                  <li data-i18n="studentOyatilloLearn4">Выполнение лабораторных заданий и участие в CTF-соревнованиях.</li>
+                </ul>
+              </div>
+              <div class="cs-student-block">
+                <h4 data-i18n="studentExperienceTitle">Стажировки</h4>
+                <ul class="cs-student-list">
+                  <li data-i18n="studentOyatilloExp1">KRJC — прохождение стажировки.</li>
+                  <li data-i18n="studentOyatilloExp2">APRD — текущая стажировка в компании в настоящее время.</li>
+                </ul>
+              </div>
+            </article>
           </div>
-          <div class="cs-events-grid" data-events-list></div>
-          <p class="cs-events-empty" data-events-empty hidden data-i18n="eventsEmpty">В этой категории пока нет опубликованных материалов.</p>
           <div class="cs-quick-actions"><a class="cs-button" href="#apply" data-i18n="heroCta">Оставить заявку</a><a class="cs-button cs-button-secondary" href="#program" data-i18n="programCta">Смотреть программу</a></div>
         </div>
       </section>
@@ -306,7 +348,7 @@
       </section>
 
       <section class="cs-section cs-section-muted" id="contacts" aria-labelledby="contacts-title">
-        <div class="cs-wrap cs-contact-grid"><div class="cs-contact-card"><p class="cs-eyebrow" data-i18n="contactsNav">Контакты</p><h2 id="contacts-title" data-i18n="collegeFull">Инженерный колледж Light Academy</h2><p><span data-i18n="addressLabel">Адрес:</span> <span data-i18n="addressValue">г. Бишкек, 6-й мкр., ул. Саякбая Каралаева, 7а/1 (ориентир: ул. Сухэ-Батора, 23)</span></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=6th+microdistrict%2C+Sayakbay+Karalaev+Street+7a%2F1%2C+Bishkek%2C+Kyrgyzstan" target="_blank" rel="noopener noreferrer" data-i18n="mapLink">Открыть карту</a></p><p><span data-i18n="phoneLabelContact">Телефон:</span> <a href="tel:+996500154419">+996 500 154 419</a></p><p><a href="https://wa.me/996500154419" target="_blank" rel="noopener noreferrer" data-i18n="whatsappLink">Написать в WhatsApp</a></p><p><span data-i18n="collegePhonesLabel">&#x0422;&#x0435;&#x043B;&#x0435;&#x0444;&#x043E;&#x043D;&#x044B;&#x0020;&#x043A;&#x043E;&#x043B;&#x043B;&#x0435;&#x0434;&#x0436;&#x0430;&#x003A;</span> <a href="tel:+996501990550">0501 990 550</a>, <a href="tel:+996755990550">0755 990 550</a></p><p><span data-i18n="departmentEmailLabel">&#x0422;&#x0435;&#x0445;&#x043F;&#x043E;&#x0434;&#x0434;&#x0435;&#x0440;&#x0436;&#x043A;&#x0430;&#x003A;</span> <a href="mailto:ITDepartment@college.edu.kg">ITDepartment@college.edu.kg</a></p><p><span data-i18n="websiteLabel">Сайт:</span> <a href="https://lace.edupage.org" target="_blank" rel="noopener noreferrer">lace.edupage.org</a></p><p><span data-i18n="emailLabel">Email:</span> <a href="mailto:info@college.edu.kg">info@college.edu.kg</a></p></div>
+        <div class="cs-wrap cs-contact-grid"><div class="cs-contact-card"><p class="cs-eyebrow" data-i18n="contactsNav">Контакты</p><h2 id="contacts-title" data-i18n="collegeFull">Инженерный колледж Light Academy</h2><p><span data-i18n="addressLabel">Адрес:</span> <span data-i18n="addressValue">г. Бишкек, 6-й мкр., ул. Саякбая Каралаева, 7а/1 (ориентир: ул. Сухэ-Батора, 23)</span></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=42.829108%2C74.629779" target="_blank" rel="noopener noreferrer" data-i18n="mapLink">Открыть карту</a></p><p><span data-i18n="collegePhonesLabel">Телефоны колледжа:</span> <a href="tel:+996501990550">0501 990 550</a>, <a href="tel:+996755990550">0755 990 550</a></p><p><span data-i18n="departmentEmailLabel">Техподдержка:</span> <a href="mailto:ITDepartment@college.edu.kg">ITDepartment@college.edu.kg</a></p><p><span data-i18n="websiteLabel">Сайт:</span> <a href="https://lace.edupage.org" target="_blank" rel="noopener noreferrer">lace.edupage.org</a></p><p><span data-i18n="emailLabel">Email:</span> <a href="mailto:info@college.edu.kg">info@college.edu.kg</a></p></div>
           <div class="cs-inquiry" id="inquiry"><p class="cs-eyebrow" data-i18n="inquiryEyebrow">Связаться с приёмной комиссией</p><h2 data-i18n="inquiryTitle">Заявка на консультацию</h2>
             <form id="inquiry-form" novalidate>
               <div class="cs-honeypot" aria-hidden="true"><label for="application-website">Website</label><input id="application-website" name="website" tabindex="-1" autocomplete="off" /></div>

@@ -32,6 +32,7 @@
     const description = document.querySelector('meta[name="description"]');
     if (description && meta.description) description.setAttribute("content", meta.description);
     languageButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.language === language)));
+    if (window.CyberCatalog?.setLanguage) window.CyberCatalog.setLanguage(language);
     try { window.localStorage.setItem("cyber-security-language", language); } catch (_error) { /* Storage is optional. */ }
   }
 

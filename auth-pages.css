@@ -7,3 +7,5 @@
 .security-panel { display: grid; gap: 12px; margin: 24px 0; padding: 18px; border: 1px solid var(--line); background: var(--white); }.security-panel h2 { margin: 0; font-size: 20px; }.security-panel p { margin: 0; }.security-panel .button { width: 100%; }.security-panel img { width: min(100%, 220px); height: auto; background: var(--white); }.session-actions { display: grid; gap: 10px; }
 .auth-shell .button-outline { border: 1px solid var(--cs-ink-soft); color: var(--cs-ink); background: transparent; }
 .auth-shell .button-outline:hover { color: var(--cs-ink); background: var(--color-sky-cloud); }
+
+.turnstile-widget { min-height: 65px; }
